@@ -1,206 +1,202 @@
 [
   {
-    "name": "001_HafPlazaCollege",
+    "name": "哈佛商学院（Harvard Business School）",
     "file": "Global-Top-Business-Schools-Top50/001_HafPlazaCollege.md"
   },
   {
-    "name": "002_wdPlazaCollege",
+    "name": "沃顿商学院（Wharton School）",
     "file": "Global-Top-Business-Schools-Top50/002_wdPlazaCollege.md"
   },
   {
-    "name": "003_stfPlazaCollege",
+    "name": "斯坦福商学院（Stanford Graduate School of Business）",
     "file": "Global-Top-Business-Schools-Top50/003_stfPlazaCollege.md"
   },
   {
-    "name": "004_maProvinceligongslguanliCollege",
+    "name": "麻省理工斯隆管理学院（MIT Sloan School of Management）",
     "file": "Global-Top-Business-Schools-Top50/004_maProvinceligongslguanliCollege.md"
   },
   {
-    "name": "005_UChicagobsPlazaCollege",
+    "name": "芝加哥大学布斯商学院（Chicago Booth School of Business）",
     "file": "Global-Top-Business-Schools-Top50/005_UChicagobsPlazaCollege.md"
   },
   {
-    "name": "006_NWUklgPlazaCollege",
+    "name": "西北大学凯洛格商学院（Kellogg School of Management）",
     "file": "Global-Top-Business-Schools-Top50/006_NWUklgPlazaCollege.md"
   },
   {
-    "name": "007_LondonPlazaCollege",
+    "name": "伦敦商学院（London Business School）",
     "file": "Global-Top-Business-Schools-Top50/007_LondonPlazaCollege.md"
   },
   {
-    "name": "008_oContinentgongPlazaguanliCollege",
+    "name": "欧洲工商管理学院（INSEAD）",
     "file": "Global-Top-Business-Schools-Top50/008_oContinentgongPlazaguanliCollege.md"
   },
   {
-    "name": "009_glbyPlazaCollege",
+    "name": "哥伦比亚商学院（Columbia Business School）",
     "file": "Global-Top-Business-Schools-Top50/009_glbyPlazaCollege.md"
   },
   {
-    "name": "010_UC-BerkeleyHasPlazaCollege",
+    "name": "加州大学伯克利分校哈斯商学院（UC Berkeley Haas School of Business）",
     "file": "Global-Top-Business-Schools-Top50/010_UC-BerkeleyHasPlazaCollege.md"
   },
   {
-    "name": "011_ylguanliCollege",
+    "name": "耶鲁管理学院（Yale School of Management）",
     "file": "Global-Top-Business-Schools-Top50/011_ylguanliCollege.md"
   },
   {
-    "name": "012_dTemaosCollegeTowerKePlazaCollege",
+    "name": "达特茅斯学院塔克商学院（Dartmouth Tuck School of Business）",
     "file": "Global-Top-Business-Schools-Top50/012_dTemaosCollegeTowerKePlazaCollege.md"
   },
   {
-    "name": "013_CambridgejiaqPlazaCollege",
+    "name": "剑桥大学贾奇商学院（Cambridge Judge Business School）",
     "file": "Global-Top-Business-Schools-Top50/013_CambridgejiaqPlazaCollege.md"
   },
   {
-    "name": "014_OxfordsdePlazaCollege",
+    "name": "牛津大学赛德商学院（Saïd Business School）",
     "file": "Global-Top-Business-Schools-Top50/014_OxfordsdePlazaCollege.md"
   },
   {
-    "name": "015_IESEPlazaCollege",
+    "name": "IESE商学院（IESE Business School）",
     "file": "Global-Top-Business-Schools-Top50/015_IESEPlazaCollege.md"
   },
   {
-    "name": "016_bKenUniversityPlazaCollege",
+    "name": "博科尼大学商学院（Bocconi University）",
     "file": "Global-Top-Business-Schools-Top50/016_bKenUniversityPlazaCollege.md"
   },
   {
-    "name": "017_HECParisPlazaCollege",
+    "name": "HEC巴黎商学院（HEC Paris）",
     "file": "Global-Top-Business-Schools-Top50/017_HECParisPlazaCollege.md"
   },
   {
-    "name": "018_IMDPlazaCollege",
+    "name": "IMD商学院（IMD Business School）",
     "file": "Global-Top-Business-Schools-Top50/018_IMDPlazaCollege.md"
   },
   {
-    "name": "019_ZhongoInternationalgongPlazaCollege",
+    "name": "中欧国际工商学院（CEIBS）",
     "file": "Global-Top-Business-Schools-Top50/019_ZhongoInternationalgongPlazaCollege.md"
   },
   {
-    "name": "020_Hong-KongTechUniversityPlazaCollege",
+    "name": "香港科技大学商学院（HKUST Business School）",
     "file": "Global-Top-Business-Schools-Top50/020_Hong-KongTechUniversityPlazaCollege.md"
   },
   {
-    "name": "021_NUSPlazaCollege",
+    "name": "新加坡国立大学商学院（NUS Business School）",
     "file": "Global-Top-Business-Schools-Top50/021_NUSPlazaCollege.md"
   },
   {
-    "name": "022_moerbPlazaCollege",
+    "name": "墨尔本商学院（Melbourne Business School）",
     "file": "Global-Top-Business-Schools-Top50/022_moerbPlazaCollege.md"
   },
   {
-    "name": "023_UofTLuoTeManguanliCollege",
+    "name": "多伦多大学罗特曼管理学院（Rotman School of Management）",
     "file": "Global-Top-Business-Schools-Top50/023_UofTLuoTeManguanliCollege.md"
   },
   {
-    "name": "024_ParisGaodengPlazaCollege",
+    "name": "巴黎高等商学院（ESSEC Business School）",
     "file": "Global-Top-Business-Schools-Top50/024_ParisGaodengPlazaCollege.md"
   },
   {
-    "name": "025_ManSeamPlazaCollege",
+    "name": "曼海姆商学院（Mannheim Business School）",
     "file": "Global-Top-Business-Schools-Top50/025_ManSeamPlazaCollege.md"
   },
   {
-    "name": "026_ESADEPlazaCollege",
+    "name": "ESADE商学院（ESADE Business School）",
     "file": "Global-Top-Business-Schools-Top50/026_ESADEPlazaCollege.md"
   },
   {
-    "name": "027_hwPlazaCollege",
+    "name": "华威商学院（Warwick Business School）",
     "file": "Global-Top-Business-Schools-Top50/027_hwPlazaCollege.md"
   },
   {
-    "name": "028_MichiganUniversityLuosPlazaCollege",
+    "name": "密歇根大学罗斯商学院（Michigan Ross School of Business）",
     "file": "Global-Top-Business-Schools-Top50/028_MichiganUniversityLuosPlazaCollege.md"
   },
   {
-    "name": "029_DuKeUniversityfkPlazaCollege",
+    "name": "杜克大学福库商学院（Duke Fuqua School of Business）",
     "file": "Global-Top-Business-Schools-Top50/029_DuKeUniversityfkPlazaCollege.md"
   },
   {
-    "name": "030_New-YorkUniversitysTenPlazaCollege",
+    "name": "纽约大学斯特恩商学院（NYU Stern School of Business）",
     "file": "Global-Top-Business-Schools-Top50/030_New-YorkUniversitysTenPlazaCollege.md"
   },
   {
-    "name": "031_CornellJohnXunPlazaCollege",
+    "name": "康奈尔大学约翰逊商学院（Cornell Johnson School of Business）",
     "file": "Global-Top-Business-Schools-Top50/031_CornellJohnXunPlazaCollege.md"
   },
   {
-    "name": "032_CaliforniaUniversitylshanyanCampusAndeSenPlazaCollege",
+    "name": "加州大学洛杉矶分校安德森商学院（UCLA Anderson School of Business）",
     "file": "Global-Top-Business-Schools-Top50/032_CaliforniaUniversitylshanyanCampusAndeSenPlazaCollege.md"
   },
   {
-    "name": "033_fjnyUniversityddPlazaCollege",
+    "name": "弗吉尼亚大学达顿商学院（UVA Darden School of Business）",
     "file": "Global-Top-Business-Schools-Top50/033_fjnyUniversityddPlazaCollege.md"
   },
   {
-    "name": "034_bKaLuolaiNaUniversitykn-fLagLePlazaCollege",
+    "name": "北卡罗来纳大学凯南-弗拉格勒商学院（UNC Kenan-Flagler Business School）",
     "file": "Global-Top-Business-Schools-Top50/034_bKaLuolaiNaUniversitykn-fLagLePlazaCollege.md"
   },
   {
-    "name": "035_deKessUniversityAostingCampusmKekmsPlazaCollege",
+    "name": "德克萨斯大学奥斯汀分校麦克库姆斯商学院（UT Austin McCombs School of Business）",
     "file": "Global-Top-Business-Schools-Top50/035_deKessUniversityAostingCampusmKekmsPlazaCollege.md"
   },
   {
-    "name": "036_KanjmlUniversitytpoPlazaCollege",
+    "name": "卡内基梅隆大学泰珀商学院（CMU Tepper School of Business）",
     "file": "Global-Top-Business-Schools-Top50/036_KanjmlUniversitytpoPlazaCollege.md"
   },
   {
-    "name": "037_GeorgeCityUniversitymKednPlazaCollege",
+    "name": "乔治城大学麦克多诺商学院（Georgetown McDonough School of Business）",
     "file": "Global-Top-Business-Schools-Top50/037_GeorgeCityUniversitymKednPlazaCollege.md"
   },
   {
-    "name": "038_hshengdUniversityfsTePlazaCollege",
+    "name": "华盛顿大学福斯特商学院（University of Washington Foster School of Business）",
     "file": "Global-Top-Business-Schools-Top50/038_hshengdUniversityfsTePlazaCollege.md"
   },
   {
-    "name": "039_bsdCollegeKaLuoerguanliCollege",
+    "name": "波士顿学院卡罗尔管理学院（Boston College Carroll School of Management）",
     "file": "Global-Top-Business-Schools-Top50/039_bsdCollegeKaLuoerguanliCollege.md"
   },
   {
-    "name": "040_yinNoAnNaUniversityklPlazaCollege",
+    "name": "印第安纳大学凯莱商学院（Indiana University Kelley School of Business）",
     "file": "Global-Top-Business-Schools-Top50/040_yinNoAnNaUniversityklPlazaCollege.md"
   },
   {
-    "name": "041_deKessUniversitydLasCampusjderguanliCollege",
+    "name": "德克萨斯大学达拉斯分校金达尔管理学院（UT Dallas Jindal School of Management）",
     "file": "Global-Top-Business-Schools-Top50/041_deKessUniversitydLasCampusjderguanliCollege.md"
   },
   {
-    "name": "042_pduUniversityKelNaTeguanliCollege",
+    "name": "普渡大学克兰纳特管理学院（Purdue Krannert School of Management）",
     "file": "Global-Top-Business-Schools-Top50/042_pduUniversityKelNaTeguanliCollege.md"
   },
   {
-    "name": "043_MingnSudUniversityKarlSenguanliCollege",
+    "name": "明尼苏达大学卡尔森管理学院（University of Minnesota Carlson School of Management）",
     "file": "Global-Top-Business-Schools-Top50/043_MingnSudUniversityKarlSenguanliCollege.md"
   },
   {
-    "name": "044_bxifnyzhouliUniversitysmerPlazaCollege",
+    "name": "宾夕法尼亚州立大学斯米尔商学院（Penn State Smeal College of Business）",
     "file": "Global-Top-Business-Schools-Top50/044_bxifnyzhouliUniversitysmerPlazaCollege.md"
   },
   {
-    "name": "045_nfangweilighuiUniversitykaoKesPlazaCollege",
+    "name": "南方卫理公会大学考克斯商学院（SMU Cox School of Business）",
     "file": "Global-Top-Business-Schools-Top50/045_nfangweilighuiUniversitykaoKesPlazaCollege.md"
   },
   {
-    "name": "046_CambridgejiaqPlazaCollege",
+    "name": "剑桥大学贾奇商学院（Judge Business School）",
     "file": "Global-Top-Business-Schools-Top50/046_CambridgejiaqPlazaCollege.md"
   },
   {
-    "name": "047_LausanneInternationalguanliCollege",
+    "name": "洛桑国际管理学院（IMD）",
     "file": "Global-Top-Business-Schools-Top50/047_LausanneInternationalguanliCollege.md"
   },
   {
-    "name": "048_nyangligongUniversityPlazaCollege",
+    "name": "南洋理工大学商学院（Nanyang Business School）",
     "file": "Global-Top-Business-Schools-Top50/048_nyangligongUniversityPlazaCollege.md"
   },
   {
-    "name": "049_HKUEconomyjigongPlazaguanliCollege",
+    "name": "香港大学经济及工商管理学院（HKU Business School）",
     "file": "Global-Top-Business-Schools-Top50/049_HKUEconomyjigongPlazaguanliCollege.md"
   },
   {
-    "name": "050_Tsinghua-UniversityEconomyguanliCollege",
+    "name": "清华大学经济管理学院（Tsinghua SEM）",
     "file": "Global-Top-Business-Schools-Top50/050_Tsinghua-UniversityEconomyguanliCollege.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "Global-Top-Business-Schools-Top50/INDEX.md"
   }
 ]

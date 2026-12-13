@@ -1,58 +1,58 @@
 [
   {
-    "name": "Galileo",
+    "name": "伽利略",
     "file": "entities/T1/Galileo.md"
   },
   {
-    "name": "Gaos",
+    "name": "高斯",
     "file": "entities/T1/Gaos.md"
   },
   {
-    "name": "HaRay",
+    "name": "埃德蒙·哈雷",
     "file": "entities/T1/HaRay.md"
   },
   {
-    "name": "Hawking",
+    "name": "斯蒂芬·霍金",
     "file": "entities/T1/Hawking.md"
   },
   {
-    "name": "Henry·pangJial",
+    "name": "亨利·庞加莱",
     "file": "entities/T1/Henry·pangJial.md"
   },
   {
-    "name": "Kelde·xiangnong",
+    "name": "克劳德·香农",
     "file": "entities/T1/Kelde·xiangnong.md"
   },
   {
-    "name": "Lee4guang",
+    "name": "李四光",
     "file": "entities/T1/Lee4guang.md"
   },
   {
-    "name": "Max·Planck",
+    "name": "马克斯·普朗克",
     "file": "entities/T1/Max·Planck.md"
   },
   {
-    "name": "Max·wb",
+    "name": "马克斯·韦伯",
     "file": "entities/T1/Max·wb.md"
   },
   {
-    "name": "Newton",
+    "name": "艾萨克·牛顿",
     "file": "entities/T1/Newton.md"
   },
   {
-    "name": "Robert·Oppenheimer",
+    "name": "罗伯特·奥本海默",
     "file": "entities/T1/Robert·Oppenheimer.md"
   },
   {
-    "name": "Wilhelm-Roentgen",
+    "name": "威廉·伦琴",
     "file": "entities/T1/Wilhelm-Roentgen.md"
   },
   {
-    "name": "fm",
+    "name": "皮埃尔·德·费马",
     "file": "entities/T1/fm.md"
   },
   {
-    "name": "kerTe·gdeer",
+    "name": "库尔特·哥德尔",
     "file": "entities/T1/kerTe·gdeer.md"
   }
 ]

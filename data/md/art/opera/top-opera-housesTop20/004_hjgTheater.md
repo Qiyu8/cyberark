@@ -1,6 +1,5 @@
 # 皇家歌剧院（Royal Opera House）
 
-![皇家歌剧院](../images/004_皇家歌剧院.jpg)
 
 ## 简介
 

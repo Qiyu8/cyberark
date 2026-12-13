@@ -1,406 +1,402 @@
 [
   {
-    "name": "01_sunwu",
+    "name": "孙武 Sun Tzu",
     "file": "01_sunwu.md"
   },
   {
-    "name": "02_AlexanderDae",
+    "name": "亚历山大大帝 Alexander the Great",
     "file": "02_AlexanderDae.md"
   },
   {
-    "name": "03_hnba·bKa",
+    "name": "汉尼拔·巴卡 Hannibal Barca",
     "file": "03_hnba·bKa.md"
   },
   {
-    "name": "04_xbiA",
+    "name": "西庇阿 Scipio Africanus",
     "file": "04_xbiA.md"
   },
   {
-    "name": "05_Julius·ksa",
+    "name": "尤利乌斯·凯撒 Julius Caesar",
     "file": "05_Julius·ksa.md"
   },
   {
-    "name": "06_wuqi",
+    "name": "吴起 Wu Qi",
     "file": "06_wuqi.md"
   },
   {
-    "name": "07_sunBing",
+    "name": "孙膑 Sun Bin",
     "file": "07_sunBing.md"
   },
   {
-    "name": "08_Baiqi",
+    "name": "白起 Bai Qi",
     "file": "08_Baiqi.md"
   },
   {
-    "name": "09_hanxin",
+    "name": "韩信 Han Xin",
     "file": "09_hanxin.md"
   },
   {
-    "name": "100_licha1s",
+    "name": "理查一世 Richard the Lionheart",
     "file": "100_licha1s.md"
   },
   {
-    "name": "10_zhugeLiang",
+    "name": "诸葛亮 Zhuge Liang",
     "file": "10_zhugeLiang.md"
   },
   {
-    "name": "11_caocao",
+    "name": "曹操 Cao Cao",
     "file": "11_caocao.md"
   },
   {
-    "name": "12_Leejing",
+    "name": "李靖 Li Jing",
     "file": "12_Leejing.md"
   },
   {
-    "name": "13_yuefei",
+    "name": "岳飞 Yue Fei",
     "file": "13_yuefei.md"
   },
   {
-    "name": "14_chengjsihan",
+    "name": "成吉思汗 Genghis Khan",
     "file": "14_chengjsihan.md"
   },
   {
-    "name": "15_Kelswc",
+    "name": "克劳塞维茨 Carl von Clausewitz",
     "file": "15_Kelswc.md"
   },
   {
-    "name": "16_napolun·bnab",
+    "name": "拿破仑·波拿巴 Napoleon Bonaparte",
     "file": "16_napolun·bnab.md"
   },
   {
-    "name": "17_sLad",
+    "name": "萨拉丁 Saladin",
     "file": "17_sLad.md"
   },
   {
-    "name": "18_zhende",
+    "name": "贞德 Joan of Arc",
     "file": "18_zhende.md"
   },
   {
-    "name": "19_GusTowerov2s",
+    "name": "古斯塔夫二世 Gustavus Adolphus",
     "file": "19_GusTowerov2s.md"
   },
   {
-    "name": "20_blsliu",
+    "name": "贝利萨留 Belisarius",
     "file": "20_blsliu.md"
   },
   {
-    "name": "21_wlingdgjue",
+    "name": "威灵顿公爵 Duke of Wellington",
     "file": "21_wlingdgjue.md"
   },
   {
-    "name": "22_Suwlov",
+    "name": "苏沃洛夫 Alexander Suvorov",
     "file": "22_Suwlov.md"
   },
   {
-    "name": "23_ktzuoov",
+    "name": "库图佐夫 Mikhail Kutuzov",
     "file": "23_ktzuoov.md"
   },
   {
-    "name": "24_NaerXun",
+    "name": "纳尔逊 Horatio Nelson",
     "file": "24_NaerXun.md"
   },
   {
-    "name": "25_maoq",
+    "name": "毛奇 Helmuth von Moltke",
     "file": "25_maoq.md"
   },
   {
-    "name": "26_lmer",
+    "name": "隆美尔 Erwin Rommel",
     "file": "26_lmer.md"
   },
   {
-    "name": "27_mgml",
+    "name": "蒙哥马利 Bernard Montgomery",
     "file": "27_mgml.md"
   },
   {
-    "name": "28_bd",
+    "name": "巴顿 George S. Patton",
     "file": "28_bd.md"
   },
   {
-    "name": "29_zkeov",
+    "name": "朱可夫 Georgy Zhukov",
     "file": "29_zkeov.md"
   },
   {
-    "name": "30_aSenhaower",
+    "name": "艾森豪威尔 Dwight Eisenhower",
     "file": "30_aSenhaower.md"
   },
   {
-    "name": "31_mKeArthur",
+    "name": "麦克阿瑟 Douglas MacArthur",
     "file": "31_mKeArthur.md"
   },
   {
-    "name": "32_Mansty",
+    "name": "曼施坦因 Erich von Manstein",
     "file": "32_Mansty.md"
   },
   {
-    "name": "33_gdeLiAn",
+    "name": "古德里安 Heinz Guderian",
     "file": "33_gdeLiAn.md"
   },
   {
-    "name": "34_nmz",
+    "name": "尼米兹 Chester Nimitz",
     "file": "34_nmz.md"
   },
   {
-    "name": "35_sLif",
+    "name": "施里芬 Alfred von Schlieffen",
     "file": "35_sLif.md"
   },
   {
-    "name": "36_ymn",
+    "name": "约米尼 Antoine-Henri Jomini",
     "file": "36_ymn.md"
   },
   {
-    "name": "37_LeeShunMinister",
+    "name": "李舜臣 Yi Sun-sin",
     "file": "37_LeeShunMinister.md"
   },
   {
-    "name": "38_wutianxinxuan",
+    "name": "武田信玄 Takeda Shingen",
     "file": "38_wutianxinxuan.md"
   },
   {
-    "name": "39_zhitianxinChang",
+    "name": "织田信长 Oda Nobunaga",
     "file": "39_zhitianxinChang.md"
   },
   {
-    "name": "40_Tiemuer",
+    "name": "帖木儿 Timur",
     "file": "40_Tiemuer.md"
   },
   {
-    "name": "41_qijiguang",
+    "name": "戚继光 Qi Jiguang",
     "file": "41_qijiguang.md"
   },
   {
-    "name": "42_liubw",
+    "name": "刘伯温 Liu Bowen",
     "file": "42_liubw.md"
   },
   {
-    "name": "43_zuozongtang",
+    "name": "左宗棠 Zuo Zongtang",
     "file": "43_zuozongtang.md"
   },
   {
-    "name": "44_kyangMing",
+    "name": "王阳明 Wang Yangming",
     "file": "44_kyangMing.md"
   },
   {
-    "name": "45_tiblue",
+    "name": "提比略 Tiberius",
     "file": "45_tiblue.md"
   },
   {
-    "name": "46_DaxbiA·amlAnns",
+    "name": "大西庇阿·埃米利安努斯 Scipio Aemilianus",
     "file": "46_DaxbiA·amlAnns.md"
   },
   {
-    "name": "47_dexwus",
+    "name": "德西乌斯 Decius",
     "file": "47_dexwus.md"
   },
   {
-    "name": "48_xuexs1s",
+    "name": "薛西斯一世 Xerxes I",
     "file": "48_xuexs1s.md"
   },
   {
-    "name": "49_FrederickTeLieDae",
+    "name": "腓特烈大帝 Frederick the Great",
     "file": "49_FrederickTeLieDae.md"
   },
   {
-    "name": "50_mxieer",
+    "name": "马歇尔 George C. Marshall",
     "file": "50_mxieer.md"
   },
   {
-    "name": "51_ldestTe",
+    "name": "伦德施泰特 Gerd von Rundstedt",
     "file": "51_ldestTe.md"
   },
   {
-    "name": "52_tHaqovski",
+    "name": "图哈切夫斯基 Mikhail Tukhachevsky",
     "file": "52_tHaqovski.md"
   },
   {
-    "name": "53_fulongzhi",
+    "name": "伏龙芝 Mikhail Frunze",
     "file": "53_fulongzhi.md"
   },
   {
-    "name": "54_liuyu",
+    "name": "刘裕 Liu Yu",
     "file": "54_liuyu.md"
   },
   {
-    "name": "55_Leesmin",
+    "name": "李世民 Li Shimin",
     "file": "55_Leesmin.md"
   },
   {
-    "name": "56_weiqing",
+    "name": "卫青 Wei Qing",
     "file": "56_weiqing.md"
   },
   {
-    "name": "57_hoqubing",
+    "name": "霍去病 Huo Qubing",
     "file": "57_hoqubing.md"
   },
   {
-    "name": "58_xud",
+    "name": "徐达 Xu Da",
     "file": "58_xud.md"
   },
   {
-    "name": "59_changyuchun",
+    "name": "常遇春 Chang Yuchun",
     "file": "59_changyuchun.md"
   },
   {
-    "name": "60_xiangFeather",
+    "name": "项羽 Xiang Yu",
     "file": "60_xiangFeather.md"
   },
   {
-    "name": "61_Leemu",
+    "name": "李牧 Li Mu",
     "file": "61_Leemu.md"
   },
   {
-    "name": "62_mPeaceful",
+    "name": "蒙恬 Meng Tian",
     "file": "62_mPeaceful.md"
   },
   {
-    "name": "63_luXun",
+    "name": "陆逊 Lu Xun",
     "file": "63_luXun.md"
   },
   {
-    "name": "64_xieAn",
+    "name": "谢安 Xie An",
     "file": "64_xieAn.md"
   },
   {
-    "name": "65_murongHanging",
+    "name": "慕容垂 Murong Chui",
     "file": "65_murongHanging.md"
   },
   {
-    "name": "66_guoziyi",
+    "name": "郭子仪 Guo Ziyi",
     "file": "66_guoziyi.md"
   },
   {
-    "name": "67_diqing",
+    "name": "狄青 Di Qing",
     "file": "67_diqing.md"
   },
   {
-    "name": "68_xusAchievement",
+    "name": "徐世绩 Xu Shiji",
     "file": "68_xusAchievement.md"
   },
   {
-    "name": "69_Bathey",
+    "name": "沐英 Mu Ying",
     "file": "69_Bathey.md"
   },
   {
-    "name": "70_zhengchenggong",
+    "name": "郑成功 Zheng Chenggong",
     "file": "70_zhengchenggong.md"
   },
   {
-    "name": "71_bchao",
+    "name": "班超 Ban Chao",
     "file": "71_bchao.md"
   },
   {
-    "name": "72_Sudingfang",
+    "name": "苏定方 Su Dingfang",
     "file": "72_Sudingfang.md"
   },
   {
-    "name": "73_simAbundantCoarse",
+    "name": "司马穰苴 Sima Rangju",
     "file": "73_simAbundantCoarse.md"
   },
   {
-    "name": "74_wu3gui",
+    "name": "吴三桂 Wu Sangui",
     "file": "74_wu3gui.md"
   },
   {
-    "name": "75_sdkai",
+    "name": "石达开 Shi Dakai",
     "file": "75_sdkai.md"
   },
   {
-    "name": "76_DuHei",
+    "name": "杜黑 Giulio Douhet",
     "file": "76_DuHei.md"
   },
   {
-    "name": "77_mh",
+    "name": "马汉 Alfred Thayer Mahan",
     "file": "77_mh.md"
   },
   {
-    "name": "78_simqian（junshishi）",
+    "name": "司马迁（军事史） Sima Qian (Military)",
     "file": "78_simqian（junshishi）.md"
   },
   {
-    "name": "79_simyi",
+    "name": "司马懿 Sima Yi",
     "file": "79_simyi.md"
   },
   {
-    "name": "80_leyi",
+    "name": "乐毅 Yue Yi",
     "file": "80_leyi.md"
   },
   {
-    "name": "81_pangStream",
+    "name": "庞涓 Pang Juan",
     "file": "81_pangStream.md"
   },
   {
-    "name": "82_zhouJade",
+    "name": "周瑜 Zhou Yu",
     "file": "82_zhouJade.md"
   },
   {
-    "name": "83_zhangliao",
+    "name": "张辽 Zhang Liao",
     "file": "83_zhangliao.md"
   },
   {
-    "name": "84_simyi",
+    "name": "司马懿 Sima Yi II",
     "file": "84_simyi.md"
   },
   {
-    "name": "85_zhaoyun",
+    "name": "赵云 Zhao Yun",
     "file": "85_zhaoyun.md"
   },
   {
-    "name": "86_kJian",
+    "name": "王翦 Wang Jian",
     "file": "86_kJian.md"
   },
   {
-    "name": "87_mgml-ALaManxiuzhengEdition",
+    "name": "蒙哥马利-阿拉曼修正版 Montgomery of Alamein",
     "file": "87_mgml-ALaManxiuzhengEdition.md"
   },
   {
-    "name": "88_Dalius3s",
+    "name": "大流士三世 Darius III",
     "file": "88_Dalius3s.md"
   },
   {
-    "name": "89_xbiAo·NaxKa",
+    "name": "西庇奥·纳西卡 Scipio Nasica",
     "file": "89_xbiAo·NaxKa.md"
   },
   {
-    "name": "90_wlst",
+    "name": "瓦伦斯坦 Albrecht von Wallenstein",
     "file": "90_wlst.md"
   },
   {
-    "name": "91_merbLegjue",
+    "name": "马尔伯勒公爵 Duke of Marlborough",
     "file": "91_merbLegjue.md"
   },
   {
-    "name": "92_hxlovski",
+    "name": "华西列夫斯基 Aleksandr Vasilevsky",
     "file": "92_hxlovski.md"
   },
   {
-    "name": "93_Kenieov",
+    "name": "科涅夫 Ivan Konev",
     "file": "93_Kenieov.md"
   },
   {
-    "name": "94_LuoKesoovski",
+    "name": "罗科索夫斯基 Konstantin Rokossovsky",
     "file": "94_LuoKesoovski.md"
   },
   {
-    "name": "95_dengnc",
+    "name": "邓尼茨 Karl Dönitz",
     "file": "95_dengnc.md"
   },
   {
-    "name": "96_Mountainb5106",
+    "name": "山本五十六 Isoroku Yamamoto",
     "file": "96_Mountainb5106.md"
   },
   {
-    "name": "97_HamerKa·bKa",
+    "name": "哈米尔卡·巴卡 Hamilcar Barca",
     "file": "97_HamerKa·bKa.md"
   },
   {
-    "name": "98_wuyuanjia",
+    "name": "武元甲 Vo Nguyen Giap",
     "file": "98_wuyuanjia.md"
   },
   {
-    "name": "99_lddov",
+    "name": "鲁登道夫 Erich Ludendorff",
     "file": "99_lddov.md"
-  },
-  {
-    "name": "zonglanjianjie",
-    "file": "zonglanjianjie.md"
   }
 ]

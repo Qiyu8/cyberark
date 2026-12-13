@@ -1,6 +1,5 @@
 # 拜罗伊特节日剧院（Bayreuth Festspielhaus）
 
-![拜罗伊特节日剧院](../images/007_拜罗伊特节日剧院.jpg)
 
 ## 简介
 

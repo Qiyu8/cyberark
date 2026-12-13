@@ -1,706 +1,698 @@
 [
   {
-    "name": "001_Archimedes",
+    "name": "阿基米德",
     "file": "top-mathematiciansTop50/001_Archimedes.md"
   },
   {
-    "name": "001_lianxutongjiaSet",
+    "name": "连续统假设（Continuum Hypothesis）",
     "file": "hilbert-problems/001_lianxutongjiaSet.md"
   },
   {
-    "name": "002_Isaac-Newton",
+    "name": "艾萨克·牛顿",
     "file": "top-mathematiciansTop50/002_Isaac-Newton.md"
   },
   {
-    "name": "002_suanshugli'sxiangrongxing",
+    "name": "算术公理的相容性（Consistency of Arithmetic Axioms）",
     "file": "hilbert-problems/002_suanshugli'sxiangrongxing.md"
   },
   {
-    "name": "003_4mianti'stijiDivideMinute",
+    "name": "四面体的体积剖分（Dehn's Problem (Equidecomposability of Tetrahedra)）",
     "file": "hilbert-problems/003_4mianti'stijiDivideMinute.md"
   },
   {
-    "name": "003_Karl·Friedrich·Gaos",
+    "name": "卡尔·弗里德里希·高斯",
     "file": "top-mathematiciansTop50/003_Karl·Friedrich·Gaos.md"
   },
   {
-    "name": "004_langHade·oLa",
+    "name": "莱昂哈德·欧拉",
     "file": "top-mathematiciansTop50/004_langHade·oLa.md"
   },
   {
-    "name": "004_zhiXianzuoweiShortestDistanceproblem",
+    "name": "直线作为最短距离问题（Geometry of Closest Approximation to Euclidean）",
     "file": "hilbert-problems/004_zhiXianzuoweiShortestDistanceproblem.md"
   },
   {
-    "name": "005_LeeqzaiweiMinutefangchengZhong'sApplication",
+    "name": "李群在微分方程中的应用（Lie's Concept of Continuous Groups）",
     "file": "hilbert-problems/005_LeeqzaiweiMinutefangchengZhong'sApplication.md"
   },
   {
-    "name": "005_gAoerg·kter",
+    "name": "格奥尔格·康托尔",
     "file": "top-mathematiciansTop50/005_gAoerg·kter.md"
   },
   {
-    "name": "006_David·herbTe",
+    "name": "大卫·希尔伯特",
     "file": "top-mathematiciansTop50/006_David·herbTe.md"
   },
   {
-    "name": "006_wuligli'sMathematicschuli",
+    "name": "物理公理的数学处理（Mathematical Treatment of the Axioms of Physics）",
     "file": "hilbert-problems/006_wuligli'sMathematicschuli.md"
   },
   {
-    "name": "007_Len·diKarl",
+    "name": "勒内·笛卡尔",
     "file": "top-mathematiciansTop50/007_Len·diKarl.md"
   },
   {
-    "name": "007_wulishu'sPowerchaoyuexing",
+    "name": "无理数的幂超越性（Transcendence of α^β (Hilbert's Seventh Problem)）",
     "file": "hilbert-problems/007_wulishu'sPowerchaoyuexing.md"
   },
   {
-    "name": "008_gTefLide·William·Leibniz",
+    "name": "戈特弗里德·威廉·莱布尼茨",
     "file": "top-mathematiciansTop50/008_gTefLide·William·Leibniz.md"
   },
   {
-    "name": "008_liMancaixiang",
+    "name": "黎曼猜想（Riemann Hypothesis）",
     "file": "hilbert-problems/008_liMancaixiang.md"
   },
   {
-    "name": "009_Joseph·LaglDay",
+    "name": "约瑟夫·拉格朗日",
     "file": "top-mathematiciansTop50/009_Joseph·LaglDay.md"
   },
   {
-    "name": "009_renyishuyuZhongMost1ban'shufanlv",
+    "name": "任意数域中最一般的互反律（General Reciprocity Law in Number Fields）",
     "file": "hilbert-problems/009_renyishuyuZhongMost1ban'shufanlv.md"
   },
   {
-    "name": "010_bnHade·liMan",
+    "name": "伯恩哈德·黎曼",
     "file": "top-mathematiciansTop50/010_bnHade·liMan.md"
   },
   {
-    "name": "010_diufantfangcheng'skexiexing",
+    "name": "丢番图方程的可解性（Solubility of Diophantine Equations (Hilbert's Tenth Problem)）",
     "file": "hilbert-problems/010_diufantfangcheng'skexiexing.md"
   },
   {
-    "name": "011_Henry·pangJial",
+    "name": "亨利·庞加莱",
     "file": "top-mathematiciansTop50/011_Henry·pangJial.md"
   },
   {
-    "name": "011_renyidaishuDepartmentshu2cixinghuaweipingfanghe",
+    "name": "任意代数系数二次型化为平方和（Quadratic Forms with Algebraic Coefficients）",
     "file": "hilbert-problems/011_renyidaishuDepartmentshu2cixinghuaweipingfanghe.md"
   },
   {
-    "name": "012_Aberyu'sKeLuonKedinglituiguang",
+    "name": "阿贝尔域的克罗内克定理推广（Extension of Kronecker's Theorem to Abelian Fields）",
     "file": "hilbert-problems/012_Aberyu'sKeLuonKedinglituiguang.md"
   },
   {
-    "name": "012_Niels·HenryKe·Aber",
+    "name": "尼尔斯·亨利克·阿贝尔",
     "file": "top-mathematiciansTop50/012_Niels·HenryKe·Aber.md"
   },
   {
-    "name": "013_7tRulechizuot'sbukenengxing",
+    "name": "七天规尺作图的不可能性（Impossibility of Solving General 7th Degree Equations by Radicals）",
     "file": "hilbert-problems/013_7tRulechizuot'sbukenengxing.md"
   },
   {
-    "name": "013_awLisTe·jiaLuow",
+    "name": "埃瓦里斯特·伽罗瓦",
     "file": "top-mathematiciansTop50/013_awLisTe·jiaLuow.md"
   },
   {
-    "name": "014_AoGusd-Louis·Cauchy",
+    "name": "奥古斯丁-路易·柯西",
     "file": "top-mathematiciansTop50/014_AoGusd-Louis·Cauchy.md"
   },
   {
-    "name": "014_mouxiewanquanhanshuDepartment'syouLimitxing",
+    "name": "某些完全函数系的有限性（Finiteness of Certain Complete Systems of Functions）",
     "file": "hilbert-problems/014_mouxiewanquanhanshuDepartment'syouLimitxing.md"
   },
   {
-    "name": "015_Karl·weiersTeLas",
+    "name": "卡尔·魏尔斯特拉斯",
     "file": "top-mathematiciansTop50/015_Karl·weiersTeLas.md"
   },
   {
-    "name": "015_shubTejishuyansuan'syangBasic",
+    "name": "舒伯特计数演算的严格基础（Rigorous Foundation of Schubert's Enumerative Calculus）",
     "file": "hilbert-problems/015_shubTejishuyansuan'syangBasic.md"
   },
   {
-    "name": "016_John·von·nYiMan",
+    "name": "约翰·冯·诺伊曼",
     "file": "top-mathematiciansTop50/016_John·von·nYiMan.md"
   },
   {
-    "name": "016_daishuquxianyuqumian'stuopu",
+    "name": "代数曲线与曲面的拓扑（Topology of Algebraic Curves and Surfaces (16th Problem)）",
     "file": "hilbert-problems/016_daishuquxianyuqumian'stuopu.md"
   },
   {
-    "name": "017_AndeRay·keermglov",
+    "name": "安德雷·柯尔莫哥洛夫",
     "file": "top-mathematiciansTop50/017_AndeRay·keermglov.md"
   },
   {
-    "name": "017_youlihanshubiaoshiweipingfanghe",
+    "name": "有理函数表示为平方和（Expression of Definite Rational Functions as Sums of Squares）",
     "file": "hilbert-problems/017_youlihanshubiaoshiweipingfanghe.md"
   },
   {
-    "name": "018_Allen·Turing",
+    "name": "艾伦·图灵",
     "file": "top-mathematiciansTop50/018_Allen·Turing.md"
   },
   {
-    "name": "018_feizhengzekongjianZhong'sCrystaltiduijiwenti",
+    "name": "非正则空间中的晶体堆积问题（Space-filling Polyhedra and Dense Sphere Packings）",
     "file": "hilbert-problems/018_feizhengzekongjianZhong'sCrystaltiduijiwenti.md"
   },
   {
-    "name": "019_kerTe·gdeer",
+    "name": "库尔特·哥德尔",
     "file": "top-mathematiciansTop50/019_kerTe·gdeer.md"
   },
   {
-    "name": "019_zhengzebianMinutewenti'sxieshifou1dingxiexi",
+    "name": "正则变分问题的解是否一定解析（Regularity of Solutions to Variational Problems）",
     "file": "hilbert-problems/019_zhengzebianMinutewenti'sxieshifou1dingxiexi.md"
   },
   {
-    "name": "01_tLes",
+    "name": "泰勒斯 Thales of Miletus",
     "file": "entities/T1/01_tLes.md"
   },
   {
-    "name": "020_1banbianzhiwenti",
+    "name": "一般边值问题（General Boundary Value Problems (PDE Theory)）",
     "file": "hilbert-problems/020_1banbianzhiwenti.md"
   },
   {
-    "name": "020_flKes·Kely",
+    "name": "费利克斯·克莱因",
     "file": "top-mathematiciansTop50/020_flKes·Kely.md"
   },
   {
-    "name": "021_am·nTe",
+    "name": "埃米·诺特",
     "file": "top-mathematiciansTop50/021_am·nTe.md"
   },
   {
-    "name": "021_juyouzhidingdanzhiq'sxianxingweiMinutefangcheng'scunzaixing",
+    "name": "juyouzhidingdanzhiq'sxianxingweiMinutefangcheng'scunzaixing",
     "file": "hilbert-problems/021_juyouzhidingdanzhiq'sxianxingweiMinutefangcheng'scunzaixing.md"
   },
   {
-    "name": "022_Pierre-Simon·LapLas",
+    "name": "皮埃尔-西蒙·拉普拉斯",
     "file": "top-mathematiciansTop50/022_Pierre-Simon·LapLas.md"
   },
   {
-    "name": "022_xiexihanshu'sdanzhihua",
+    "name": "解析函数的单值化（Uniformization of Analytic Relations）",
     "file": "hilbert-problems/022_xiexihanshu'sdanzhihua.md"
   },
   {
-    "name": "023_bianMinutefjin1bufazhan",
+    "name": "变分法进一步发展（Further Development of the Calculus of Variations）",
     "file": "hilbert-problems/023_bianMinutefjin1bufazhan.md"
   },
   {
-    "name": "023_yageb·bnl",
+    "name": "雅各布·伯努利",
     "file": "top-mathematiciansTop50/023_yageb·bnl.md"
   },
   {
-    "name": "024_bLuoKehaos·John·ber",
+    "name": "布罗克豪斯·约翰·布尔",
     "file": "top-mathematiciansTop50/024_bLuoKehaos·John·ber.md"
   },
   {
-    "name": "025_Hermann·waier",
+    "name": "赫尔曼·外尔",
     "file": "top-mathematiciansTop50/025_Hermann·waier.md"
   },
   {
-    "name": "026_Andre·wYi",
+    "name": "安德烈·韦伊",
     "file": "top-mathematiciansTop50/026_Andre·wYi.md"
   },
   {
-    "name": "027_Alexander·gLuotengdKe",
+    "name": "亚历山大·格罗滕迪克",
     "file": "top-mathematiciansTop50/027_Alexander·gLuotengdKe.md"
   },
   {
-    "name": "028_gLigLi·pRayerMan",
+    "name": "格里戈里·佩雷尔曼",
     "file": "top-mathematiciansTop50/028_gLigLi·pRayerMan.md"
   },
   {
-    "name": "029_Andrew·huaiers",
+    "name": "安德鲁·怀尔斯",
     "file": "top-mathematiciansTop50/029_Andrew·huaiers.md"
   },
   {
-    "name": "02_bidgLas",
+    "name": "毕达哥拉斯 Pythagoras of Samos",
     "file": "entities/T1/02_bidgLas.md"
   },
   {
-    "name": "030_William·Hamid",
+    "name": "威廉·哈密顿",
     "file": "top-mathematiciansTop50/030_William·Hamid.md"
   },
   {
-    "name": "031_nbTe·wNa",
+    "name": "诺伯特·维纳",
     "file": "top-mathematiciansTop50/031_nbTe·wNa.md"
   },
   {
-    "name": "032_Jean-btsTe·Joseph·fuLiye",
+    "name": "让-巴蒂斯特·约瑟夫·傅里叶",
     "file": "top-mathematiciansTop50/032_Jean-btsTe·Joseph·fuLiye.md"
   },
   {
-    "name": "033_Jean-Lel·dlber",
+    "name": "让-勒朗·达朗贝尔",
     "file": "top-mathematiciansTop50/033_Jean-Lel·dlber.md"
   },
   {
-    "name": "034_Karl·yakeb",
+    "name": "卡尔·雅可比",
     "file": "top-mathematiciansTop50/034_Karl·yakeb.md"
   },
   {
-    "name": "035_sof·ReerMan",
+    "name": "索菲·热尔曼",
     "file": "top-mathematiciansTop50/035_sof·ReerMan.md"
   },
   {
-    "name": "036_Hermann·minkeovski",
+    "name": "赫尔曼·闵可夫斯基",
     "file": "top-mathematiciansTop50/036_Hermann·minkeovski.md"
   },
   {
-    "name": "037_John·Peter·dilKeRay",
+    "name": "约翰·彼得·狄利克雷",
     "file": "top-mathematiciansTop50/037_John·Peter·dilKeRay.md"
   },
   {
-    "name": "038_Al·kongnie",
+    "name": "阿兰·孔涅",
     "file": "top-mathematiciansTop50/038_Al·kongnie.md"
   },
   {
-    "name": "039_Edward·wteng",
+    "name": "爱德华·威滕",
     "file": "top-mathematiciansTop50/039_Edward·wteng.md"
   },
   {
-    "name": "03_ojiLide",
+    "name": "欧几里得 Euclid of Alexandria",
     "file": "entities/T1/03_ojiLide.md"
   },
   {
-    "name": "040_Simon·tNaSen",
+    "name": "西蒙·唐纳森",
     "file": "top-mathematiciansTop50/040_Simon·tNaSen.md"
   },
   {
-    "name": "041_MaryAn·merzhaHan",
+    "name": "玛丽安·米尔扎哈尼",
     "file": "top-mathematiciansTop50/041_MaryAn·merzhaHan.md"
   },
   {
-    "name": "042_William·Sesd",
+    "name": "威廉·瑟斯顿",
     "file": "top-mathematiciansTop50/042_William·Sesd.md"
   },
   {
-    "name": "043_gHade·fRay",
+    "name": "格哈德·弗雷",
     "file": "top-mathematiciansTop50/043_gHade·fRay.md"
   },
   {
-    "name": "044_Enrico·pangbLi",
+    "name": "恩里科·庞比里",
     "file": "top-mathematiciansTop50/044_Enrico·pangbLi.md"
   },
   {
-    "name": "045_Jean-Pierre·ser",
+    "name": "让-皮埃尔·塞尔",
     "file": "top-mathematiciansTop50/045_Jean-Pierre·ser.md"
   },
   {
-    "name": "046_fLajmer·Anerde",
+    "name": "弗拉基米尔·阿诺尔德",
     "file": "top-mathematiciansTop50/046_fLajmer·Anerde.md"
   },
   {
-    "name": "047_John·Nash",
+    "name": "约翰·纳什",
     "file": "top-mathematiciansTop50/047_John·Nash.md"
   },
   {
-    "name": "048_glGaoLi·mergls",
+    "name": "格列高里·马尔古利斯",
     "file": "top-mathematiciansTop50/048_glGaoLi·mergls.md"
   },
   {
-    "name": "049_John·hod·kw",
+    "name": "约翰·霍顿·康威",
     "file": "top-mathematiciansTop50/049_John·hod·kw.md"
   },
   {
-    "name": "04_Archimedes",
+    "name": "阿基米德 Archimedes of Syracuse",
     "file": "entities/T1/04_Archimedes.md"
   },
   {
-    "name": "050_Tao",
+    "name": "陶哲轩",
     "file": "top-mathematiciansTop50/050_Tao.md"
   },
   {
-    "name": "05_diufant",
+    "name": "丢番图 Diophantus of Alexandria",
     "file": "entities/T1/05_diufant.md"
   },
   {
-    "name": "06_Seal",
+    "name": "海伦 Heron of Alexandria",
     "file": "entities/T1/06_Seal.md"
   },
   {
-    "name": "07_huaLazimi",
+    "name": "花拉子密 Al-Khwarizmi",
     "file": "entities/T1/07_huaLazimi.md"
   },
   {
-    "name": "08_Aybd",
+    "name": "阿耶波多 Aryabhata",
     "file": "entities/T1/08_Aybd.md"
   },
   {
-    "name": "09_feibnqi",
+    "name": "斐波那契 Leonardo Fibonacci",
     "file": "entities/T1/09_feibnqi.md"
   },
   {
-    "name": "100_oLa",
+    "name": "莱昂哈德·欧拉 Leonhard Euler",
     "file": "entities/T1/100_oLa.md"
   },
   {
-    "name": "10_Naxerd",
+    "name": "纳西尔丁 Nasir al-Din al-Tusi",
     "file": "entities/T1/10_Naxerd.md"
   },
   {
-    "name": "11_Karldn",
+    "name": "卡尔达诺 Gerolamo Cardano",
     "file": "entities/T1/11_Karldn.md"
   },
   {
-    "name": "12_wd",
+    "name": "韦达 François Viète",
     "file": "entities/T1/12_wd.md"
   },
   {
-    "name": "13_diKarl",
+    "name": "笛卡尔 René Descartes",
     "file": "entities/T1/13_diKarl.md"
   },
   {
-    "name": "14_fm",
+    "name": "费马 Pierre de Fermat",
     "file": "entities/T1/14_fm.md"
   },
   {
-    "name": "15_psKa",
+    "name": "帕斯卡 Blaise Pascal",
     "file": "entities/T1/15_psKa.md"
   },
   {
-    "name": "16_Newton",
+    "name": "牛顿 Isaac Newton",
     "file": "entities/T1/16_Newton.md"
   },
   {
-    "name": "17_Leibniz",
+    "name": "莱布尼茨 Gottfried Wilhelm Leibniz",
     "file": "entities/T1/17_Leibniz.md"
   },
   {
-    "name": "18_yagebbnl",
+    "name": "雅各布·伯努利 Jakob Bernoulli",
     "file": "entities/T1/18_yagebbnl.md"
   },
   {
-    "name": "19_oLa",
+    "name": "欧拉 Leonhard Euler",
     "file": "entities/T1/19_oLa.md"
   },
   {
-    "name": "20_LaglDay",
+    "name": "拉格朗日 Joseph-Louis Lagrange",
     "file": "entities/T1/20_LaglDay.md"
   },
   {
-    "name": "21_mDay",
+    "name": "蒙日 Gaspard Monge",
     "file": "entities/T1/21_mDay.md"
   },
   {
-    "name": "22_fuLiye",
+    "name": "傅里叶 Joseph Fourier",
     "file": "entities/T1/22_fuLiye.md"
   },
   {
-    "name": "23_Gaos",
+    "name": "高斯 Carl Friedrich Gauss",
     "file": "entities/T1/23_Gaos.md"
   },
   {
-    "name": "24_bosong",
+    "name": "泊松 Siméon Denis Poisson",
     "file": "entities/T1/24_bosong.md"
   },
   {
-    "name": "25_Cauchy",
+    "name": "柯西 Augustin-Louis Cauchy",
     "file": "entities/T1/25_Cauchy.md"
   },
   {
-    "name": "26_Aber",
+    "name": "阿贝尔 Niels Henrik Abel",
     "file": "entities/T1/26_Aber.md"
   },
   {
-    "name": "27_jiaLuow",
+    "name": "伽罗瓦 Évariste Galois",
     "file": "entities/T1/27_jiaLuow.md"
   },
   {
-    "name": "28_baoy",
+    "name": "鲍耶 János Bolyai",
     "file": "entities/T1/28_baoy.md"
   },
   {
-    "name": "29_Luobqovski",
+    "name": "罗巴切夫斯基 Nikolai Lobachevsky",
     "file": "entities/T1/29_Luobqovski.md"
   },
   {
-    "name": "30_xerwsTe",
+    "name": "西尔维斯特 James Joseph Sylvester",
     "file": "entities/T1/30_xerwsTe.md"
   },
   {
-    "name": "31_kl",
+    "name": "凯莱 Arthur Cayley",
     "file": "entities/T1/31_kl.md"
   },
   {
-    "name": "32_weiersTeLas",
+    "name": "魏尔斯特拉斯 Karl Weierstrass",
     "file": "entities/T1/32_weiersTeLas.md"
   },
   {
-    "name": "33_liMan",
+    "name": "黎曼 Bernhard Riemann",
     "file": "entities/T1/33_liMan.md"
   },
   {
-    "name": "34_ddej",
+    "name": "戴德金 Richard Dedekind",
     "file": "entities/T1/34_ddej.md"
   },
   {
-    "name": "35_kter",
+    "name": "康托尔 Georg Cantor",
     "file": "entities/T1/35_kter.md"
   },
   {
-    "name": "36_pangJial",
+    "name": "庞加莱 Jules Henri Poincaré",
     "file": "entities/T1/36_pangJial.md"
   },
   {
-    "name": "37_herbTe",
+    "name": "希尔伯特 David Hilbert",
     "file": "entities/T1/37_herbTe.md"
   },
   {
-    "name": "38_amnTe",
+    "name": "埃米·诺特 Emmy Noether",
     "file": "entities/T1/38_amnTe.md"
   },
   {
-    "name": "39_bNah",
+    "name": "巴纳赫 Stefan Banach",
     "file": "entities/T1/39_bNah.md"
   },
   {
-    "name": "40_vonnyiMan",
+    "name": "冯·诺依曼 John von Neumann",
     "file": "entities/T1/40_vonnyiMan.md"
   },
   {
-    "name": "41_waier",
+    "name": "外尔 Hermann Weyl",
     "file": "entities/T1/41_waier.md"
   },
   {
-    "name": "42_Lad",
+    "name": "拉当 René Lagranch",
     "file": "entities/T1/42_Lad.md"
   },
   {
-    "name": "43_mers",
+    "name": "莫尔斯 Harold Marston Morse",
     "file": "entities/T1/43_mers.md"
   },
   {
-    "name": "44_ber",
+    "name": "布尔 George Boole",
     "file": "entities/T1/44_ber.md"
   },
   {
-    "name": "45_fRayg",
+    "name": "弗雷格 Gottlob Frege",
     "file": "entities/T1/45_fRayg.md"
   },
   {
-    "name": "46_ceml",
+    "name": "策梅洛 Ernst Zermelo",
     "file": "entities/T1/46_ceml.md"
   },
   {
-    "name": "47_gdeer",
+    "name": "哥德尔 Kurt Gödel",
     "file": "entities/T1/47_gdeer.md"
   },
   {
-    "name": "48_Turing",
+    "name": "图灵 Alan Turing",
     "file": "entities/T1/48_Turing.md"
   },
   {
-    "name": "49_KemgLuoov",
+    "name": "科莫戈罗夫 Andrey Kolmogorov",
     "file": "entities/T1/49_KemgLuoov.md"
   },
   {
-    "name": "50_xiangnong",
+    "name": "香农 Claude Shannon",
     "file": "entities/T1/50_xiangnong.md"
   },
   {
-    "name": "51_Nash",
+    "name": "纳什 John Nash",
     "file": "entities/T1/51_Nash.md"
   },
   {
-    "name": "52_serbg",
+    "name": "塞尔berg Atle Selberg",
     "file": "entities/T1/52_serbg.md"
   },
   {
-    "name": "53_wYi",
+    "name": "韦伊 André Weil",
     "file": "entities/T1/53_wYi.md"
   },
   {
-    "name": "54_xiewl",
+    "name": "谢瓦莱 Claude Chevalley",
     "file": "entities/T1/54_xiewl.md"
   },
   {
-    "name": "55_hoq",
+    "name": "霍奇 William Hodge",
     "file": "entities/T1/55_hoq.md"
   },
   {
-    "name": "56_hopov",
+    "name": "霍普夫 Eberhard Hopf",
     "file": "entities/T1/56_hopov.md"
   },
   {
-    "name": "57_ylMountaindeLuoov",
+    "name": "亚历山德罗夫 Pavel Alexandrov",
     "file": "entities/T1/57_ylMountaindeLuoov.md"
   },
   {
-    "name": "58_jiad",
+    "name": "嘉当 Élie Cartan",
     "file": "entities/T1/58_jiad.md"
   },
   {
-    "name": "59_stws",
+    "name": "斯蒂文斯 Marshall Stone",
     "file": "entities/T1/59_stws.md"
   },
   {
-    "name": "60_tm",
+    "name": "托姆 René Thom",
     "file": "entities/T1/60_tm.md"
   },
   {
-    "name": "61_huiTen",
+    "name": "惠特尼 Hassler Whitney",
     "file": "entities/T1/61_huiTen.md"
   },
   {
-    "name": "62_smer",
+    "name": "斯梅尔 Stephen Smale",
     "file": "entities/T1/62_smer.md"
   },
   {
-    "name": "63_Anerde",
+    "name": "阿诺尔德 Vladimir Arnold",
     "file": "entities/T1/63_Anerde.md"
   },
   {
-    "name": "64_Sew",
+    "name": "瑟沃 Stephen Scher",
     "file": "entities/T1/64_Sew.md"
   },
   {
-    "name": "65_mern",
+    "name": "米尔诺 John Milnor",
     "file": "entities/T1/65_mern.md"
   },
   {
-    "name": "66_Aty",
+    "name": "阿蒂亚 Michael Atiyah",
     "file": "entities/T1/66_Aty.md"
   },
   {
-    "name": "67_xg",
+    "name": "辛格 Isadore Singer",
     "file": "entities/T1/67_xg.md"
   },
   {
-    "name": "68_mangfde",
+    "name": "芒福德 David Mumford",
     "file": "entities/T1/68_mangfde.md"
   },
   {
-    "name": "69_huaiers",
+    "name": "怀尔斯 Andrew Wiles",
     "file": "entities/T1/69_huaiers.md"
   },
   {
-    "name": "70_pRayerMan",
+    "name": "佩雷尔曼 Grigori Perelman",
     "file": "entities/T1/70_pRayerMan.md"
   },
   {
-    "name": "71_ffMan",
+    "name": "费弗曼 Charles Fefferman",
     "file": "entities/T1/71_ffMan.md"
   },
   {
-    "name": "72_wteng",
+    "name": "威滕 Edward Witten",
     "file": "entities/T1/72_wteng.md"
   },
   {
-    "name": "73_kongnie",
+    "name": "孔涅 Alain Connes",
     "file": "entities/T1/73_kongnie.md"
   },
   {
-    "name": "74_Lafg",
+    "name": "拉福格 Laurent Lafforgue",
     "file": "entities/T1/74_Lafg.md"
   },
   {
-    "name": "75_Tao",
+    "name": "陶哲轩 Terence Tao",
     "file": "entities/T1/75_Tao.md"
   },
   {
-    "name": "76_wuwjun",
+    "name": "吴文俊 Wu Wenjun",
     "file": "entities/T1/76_wuwjun.md"
   },
   {
-    "name": "77_chenProvinceshen",
+    "name": "陈省身 Shiing-Shen Chern",
     "file": "entities/T1/77_chenProvinceshen.md"
   },
   {
-    "name": "78_hLuogeng",
+    "name": "华罗庚 Hua Luogeng",
     "file": "entities/T1/78_hLuogeng.md"
   },
   {
-    "name": "79_chenjingrun",
+    "name": "陈景润 Chen Jingrun",
     "file": "entities/T1/79_chenjingrun.md"
   },
   {
-    "name": "80_qiuchengtong",
+    "name": "丘成桐 Shing-Tung Yau",
     "file": "entities/T1/80_qiuchengtong.md"
   },
   {
-    "name": "81_px",
+    "name": "佩西 Vladimir Arnold",
     "file": "entities/T1/81_px.md"
   },
   {
-    "name": "82_yKe",
+    "name": "约克 James Yorke",
     "file": "entities/T1/82_yKe.md"
   },
   {
-    "name": "83_flk",
+    "name": "弗洛凯 Jean-Marc Fontaine",
     "file": "entities/T1/83_flk.md"
   },
   {
-    "name": "84_dbh",
+    "name": "多布希 Christopher Deninger",
     "file": "entities/T1/84_dbh.md"
   },
   {
-    "name": "85_ktLuowq",
+    "name": "坎托罗维奇 Leonid Kantorovich",
     "file": "entities/T1/85_ktLuowq.md"
   },
   {
-    "name": "86_Cook",
+    "name": "库克 Stephen Cook",
     "file": "entities/T1/86_Cook.md"
   },
   {
-    "name": "87_kHa",
+    "name": "库哈 Nick Kurti",
     "file": "entities/T1/87_kHa.md"
   },
   {
-    "name": "88_sTeLuoJiac",
+    "name": "斯特罗加茨 Steven Strogatz",
     "file": "entities/T1/88_sTeLuoJiac.md"
   },
   {
-    "name": "89_fLajmde",
+    "name": "弗拉基米德·阿诺尔德 Arnold",
     "file": "entities/T1/89_fLajmde.md"
   },
   {
-    "name": "90_xieerg",
+    "name": "谢尔盖·斯梅尔 Stephen Smale",
     "file": "entities/T1/90_xieerg.md"
   },
   {
-    "name": "91_ll",
+    "name": "洛朗·拉福格 Laurent Lafforgue",
     "file": "entities/T1/91_ll.md"
   },
   {
-    "name": "92_shuerc",
+    "name": "彼得·舒尔茨 Peter Scholze",
     "file": "entities/T1/92_shuerc.md"
   },
   {
-    "name": "93_duxinshi",
+    "name": "渡信矢 June Huh",
     "file": "entities/T1/93_duxinshi.md"
   },
   {
-    "name": "94_tNal",
+    "name": "雨果·唐纳利 Hugo Duminil-Copin",
     "file": "entities/T1/94_tNal.md"
   },
   {
-    "name": "95_mNade",
+    "name": "詹姆斯·梅纳德 James Maynard",
     "file": "entities/T1/95_mNade.md"
   },
   {
-    "name": "96_Liq",
+    "name": "玛尔科·里奇 Marco Ricci",
     "file": "entities/T1/96_Liq.md"
   },
   {
-    "name": "97_kter",
+    "name": "格奥尔格·康托尔 Georg Cantor",
     "file": "entities/T1/97_kter.md"
   },
   {
-    "name": "98_Subuqing",
+    "name": "苏步青 Su Buqing",
     "file": "entities/T1/98_Subuqing.md"
   },
   {
-    "name": "99_KeermgLuoov",
+    "name": "科尔莫戈罗夫 Andrey Kolmogorov",
     "file": "entities/T1/99_KeermgLuoov.md"
   },
   {
-    "name": "INDEX",
-    "file": "hilbert-problems/INDEX.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "hilbert-problems/INDEX.md"
-  },
-  {
-    "name": "fm",
+    "name": "费马",
     "file": "entities/T1/fm.md"
   }
 ]

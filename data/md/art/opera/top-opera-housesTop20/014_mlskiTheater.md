@@ -1,6 +1,5 @@
 # 马林斯基剧院（Mariinsky Theatre）
 
-![马林斯基剧院](../images/014_马林斯基剧院.jpg)
 
 ## 简介
 

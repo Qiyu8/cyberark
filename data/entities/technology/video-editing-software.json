@@ -1,46 +1,42 @@
 [
   {
-    "name": "001_Adobe Premiere Pro",
+    "name": "Adobe Premiere Pro",
     "file": "top-video-editing-softwareTop10/001_Adobe Premiere Pro.md"
   },
   {
-    "name": "002_DaVinci Resolve",
+    "name": "DaVinci Resolve",
     "file": "top-video-editing-softwareTop10/002_DaVinci Resolve.md"
   },
   {
-    "name": "003_Final Cut Pro",
+    "name": "Final Cut Pro",
     "file": "top-video-editing-softwareTop10/003_Final Cut Pro.md"
   },
   {
-    "name": "004_Vegas Pro",
+    "name": "Vegas Pro",
     "file": "top-video-editing-softwareTop10/004_Vegas Pro.md"
   },
   {
-    "name": "005_Avid Media Composer",
+    "name": "Avid Media Composer",
     "file": "top-video-editing-softwareTop10/005_Avid Media Composer.md"
   },
   {
-    "name": "006_CapCut",
+    "name": "CapCut",
     "file": "top-video-editing-softwareTop10/006_CapCut.md"
   },
   {
-    "name": "007_ScissorsYing",
+    "name": "剪映",
     "file": "top-video-editing-softwareTop10/007_ScissorsYing.md"
   },
   {
-    "name": "008_iMovie",
+    "name": "iMovie",
     "file": "top-video-editing-softwareTop10/008_iMovie.md"
   },
   {
-    "name": "009_Premiere Elements",
+    "name": "Premiere Elements",
     "file": "top-video-editing-softwareTop10/009_Premiere Elements.md"
   },
   {
-    "name": "010_HitFilm",
+    "name": "HitFilm",
     "file": "top-video-editing-softwareTop10/010_HitFilm.md"
-  },
-  {
-    "name": "index",
-    "file": "top-video-editing-softwareTop10/index.md"
   }
 ]

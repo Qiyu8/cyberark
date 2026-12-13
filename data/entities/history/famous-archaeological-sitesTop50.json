@@ -1,206 +1,202 @@
 [
   {
-    "name": "001_Machu-Picchu",
+    "name": "马丘比丘（Machu Picchu）",
     "file": "001_Machu-Picchu.md"
   },
   {
-    "name": "002_Giza-Pyramid-Complex",
+    "name": "吉萨金字塔群（Giza Pyramid Complex）",
     "file": "002_Giza-Pyramid-Complex.md"
   },
   {
-    "name": "003_Petra",
+    "name": "佩特拉（Petra）",
     "file": "003_Petra.md"
   },
   {
-    "name": "004_Angkor-Wat",
+    "name": "吴哥窟（Angkor Wat）",
     "file": "004_Angkor-Wat.md"
   },
   {
-    "name": "005_Stonehenge",
+    "name": "巨石阵（Stonehenge）",
     "file": "005_Stonehenge.md"
   },
   {
-    "name": "006_Chichen-Itza",
+    "name": "奇琴伊察（Chichen Itza）",
     "file": "006_Chichen-Itza.md"
   },
   {
-    "name": "007_Colosseum",
+    "name": "罗马斗兽场（Colosseum）",
     "file": "007_Colosseum.md"
   },
   {
-    "name": "008_Pompeii",
+    "name": "庞贝古城（Pompeii）",
     "file": "008_Pompeii.md"
   },
   {
-    "name": "009_Acropolis-of-Athens",
+    "name": "雅典卫城（Acropolis of Athens）",
     "file": "009_Acropolis-of-Athens.md"
   },
   {
-    "name": "010_Mausoleum-of-the-First-Qin-Emperor",
+    "name": "秦始皇陵及兵马俑（Mausoleum of the First Qin Emperor）",
     "file": "010_Mausoleum-of-the-First-Qin-Emperor.md"
   },
   {
-    "name": "011_Teotihuacan",
+    "name": "特奥蒂瓦坎（Teotihuacan）",
     "file": "011_Teotihuacan.md"
   },
   {
-    "name": "012_Rapa-Nui-Easter-Island",
+    "name": "复活节岛摩艾石像（Rapa Nui (Easter Island)）",
     "file": "012_Rapa-Nui-Easter-Island.md"
   },
   {
-    "name": "013_Valley-of-the-Kings",
+    "name": "帝王谷（Valley of the Kings）",
     "file": "013_Valley-of-the-Kings.md"
   },
   {
-    "name": "014_Troy",
+    "name": "特洛伊遗址（Troy）",
     "file": "014_Troy.md"
   },
   {
-    "name": "015_Persepolis",
+    "name": "波斯波利斯（Persepolis）",
     "file": "015_Persepolis.md"
   },
   {
-    "name": "016_Tikal",
+    "name": "蒂卡尔（Tikal）",
     "file": "016_Tikal.md"
   },
   {
-    "name": "017_Mycenae",
+    "name": "迈锡尼（Mycenae）",
     "file": "017_Mycenae.md"
   },
   {
-    "name": "018_Carthage",
+    "name": "迦太基遗址（Carthage）",
     "file": "018_Carthage.md"
   },
   {
-    "name": "019_Great-Zimbabwe",
+    "name": "大津巴布韦（Great Zimbabwe）",
     "file": "019_Great-Zimbabwe.md"
   },
   {
-    "name": "020_Ephesus",
+    "name": "以弗所（Ephesus）",
     "file": "020_Ephesus.md"
   },
   {
-    "name": "021_Mohenjo-daro",
+    "name": "摩亨佐达罗（Mohenjo-daro）",
     "file": "021_Mohenjo-daro.md"
   },
   {
-    "name": "022_Palmyra",
+    "name": "帕尔米拉（Palmyra）",
     "file": "022_Palmyra.md"
   },
   {
-    "name": "023_Delphi",
+    "name": "德尔斐（Delphi）",
     "file": "023_Delphi.md"
   },
   {
-    "name": "024_Knossos",
+    "name": "克诺索斯宫殿（Knossos）",
     "file": "024_Knossos.md"
   },
   {
-    "name": "025_Bagan",
+    "name": "蒲甘（Bagan）",
     "file": "025_Bagan.md"
   },
   {
-    "name": "026_Borobudur",
+    "name": "婆罗浮屠（Borobudur）",
     "file": "026_Borobudur.md"
   },
   {
-    "name": "027_Nazca-Lines",
+    "name": "纳斯卡线条（Nazca Lines）",
     "file": "027_Nazca-Lines.md"
   },
   {
-    "name": "028_Tiwanaku",
+    "name": "蒂亚瓦纳科（Tiwanaku）",
     "file": "028_Tiwanaku.md"
   },
   {
-    "name": "029_Caral-Supe",
+    "name": "卡拉尔圣城（Caral-Supe）",
     "file": "029_Caral-Supe.md"
   },
   {
-    "name": "030_Chan-Chan",
+    "name": "昌昌古城（Chan Chan）",
     "file": "030_Chan-Chan.md"
   },
   {
-    "name": "031_Copán",
+    "name": "科潘（Copán）",
     "file": "031_Copán.md"
   },
   {
-    "name": "032_Palenque",
+    "name": "帕伦克（Palenque）",
     "file": "032_Palenque.md"
   },
   {
-    "name": "033_Hampi",
+    "name": "亨比遗址（Hampi）",
     "file": "033_Hampi.md"
   },
   {
-    "name": "034_Sigiriya",
+    "name": "锡吉里耶（Sigiriya）",
     "file": "034_Sigiriya.md"
   },
   {
-    "name": "035_Leptis-Magna",
+    "name": "大莱普提斯（Leptis Magna）",
     "file": "035_Leptis-Magna.md"
   },
   {
-    "name": "036_Volubilis",
+    "name": "沃吕比利斯（Volubilis）",
     "file": "036_Volubilis.md"
   },
   {
-    "name": "037_Baalbek",
+    "name": "巴尔贝克（Baalbek）",
     "file": "037_Baalbek.md"
   },
   {
-    "name": "038_Byblos",
+    "name": "比布鲁斯（Byblos）",
     "file": "038_Byblos.md"
   },
   {
-    "name": "039_Jerash",
+    "name": "杰拉什（Jerash）",
     "file": "039_Jerash.md"
   },
   {
-    "name": "040_Göbekli-Tepe",
+    "name": "哥贝克力石阵（Göbekli Tepe）",
     "file": "040_Göbekli-Tepe.md"
   },
   {
-    "name": "041_Çatalhöyük",
+    "name": "恰塔霍裕克（Çatalhöyük）",
     "file": "041_Çatalhöyük.md"
   },
   {
-    "name": "042_Sukhothai",
+    "name": "素可泰历史城镇（Sukhothai）",
     "file": "042_Sukhothai.md"
   },
   {
-    "name": "043_Ayutthaya",
+    "name": "大城历史公园（Ayutthaya）",
     "file": "043_Ayutthaya.md"
   },
   {
-    "name": "044_Yin-Xu",
+    "name": "殷墟（Yin Xu）",
     "file": "044_Yin-Xu.md"
   },
   {
-    "name": "045_Ajanta-Caves",
+    "name": "阿旃陀石窟（Ajanta Caves）",
     "file": "045_Ajanta-Caves.md"
   },
   {
-    "name": "046_Ellora-Caves",
+    "name": "埃洛拉石窟（Ellora Caves）",
     "file": "046_Ellora-Caves.md"
   },
   {
-    "name": "047_Mesa-Verde",
+    "name": "梅萨维德（Mesa Verde）",
     "file": "047_Mesa-Verde.md"
   },
   {
-    "name": "048_Longmen-Grottoes",
+    "name": "洛阳龙门石窟（Longmen Grottoes）",
     "file": "048_Longmen-Grottoes.md"
   },
   {
-    "name": "049_Roman-Forum",
+    "name": "古罗马广场（Roman Forum）",
     "file": "049_Roman-Forum.md"
   },
   {
-    "name": "050_Heart-of-Neolithic-Orkney",
+    "name": "新石器时代奥克尼遗址（Heart of Neolithic Orkney）",
     "file": "050_Heart-of-Neolithic-Orkney.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

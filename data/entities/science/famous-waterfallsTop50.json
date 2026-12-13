@@ -1,206 +1,202 @@
 [
   {
-    "name": "001_Niagara-Falls",
+    "name": "尼亚加拉大瀑布",
     "file": "001_Niagara-Falls.md"
   },
   {
-    "name": "002_Iguazu-Falls",
+    "name": "伊瓜苏瀑布",
     "file": "002_Iguazu-Falls.md"
   },
   {
-    "name": "003_Victoria-Falls",
+    "name": "维多利亚瀑布",
     "file": "003_Victoria-Falls.md"
   },
   {
-    "name": "004_Angel-Falls",
+    "name": "安赫尔瀑布",
     "file": "004_Angel-Falls.md"
   },
   {
-    "name": "005_Huangguoshu-Waterfall",
+    "name": "黄果树瀑布",
     "file": "005_Huangguoshu-Waterfall.md"
   },
   {
-    "name": "006_Yosemite-Falls",
+    "name": "优胜美地瀑布",
     "file": "006_Yosemite-Falls.md"
   },
   {
-    "name": "007_Rhine-Falls",
+    "name": "莱茵河瀑布",
     "file": "007_Rhine-Falls.md"
   },
   {
-    "name": "008_Kaieteur-Falls",
+    "name": "凯厄图尔瀑布",
     "file": "008_Kaieteur-Falls.md"
   },
   {
-    "name": "009_Sutherland-Falls",
+    "name": "萨瑟兰瀑布",
     "file": "009_Sutherland-Falls.md"
   },
   {
-    "name": "010_Oshod",
+    "name": "奥西en克瀑布",
     "file": "010_Oshod.md"
   },
   {
-    "name": "011_Dettifoss",
+    "name": "黛提瀑布",
     "file": "011_Dettifoss.md"
   },
   {
-    "name": "012_Plitvice-Waterfalls",
+    "name": "普利特维采瀑布",
     "file": "012_Plitvice-Waterfalls.md"
   },
   {
-    "name": "013_Nuo-Richeng-Waterfall",
+    "name": "九寨沟诺日朗瀑布",
     "file": "013_Nuo-Richeng-Waterfall.md"
   },
   {
-    "name": "014_Gochna-Kull",
+    "name": "戈克纳瀑布",
     "file": "014_Gochna-Kull.md"
   },
   {
-    "name": "015_Takakkaw-Falls",
+    "name": "塔卡夸瀑布",
     "file": "015_Takakkaw-Falls.md"
   },
   {
-    "name": "016_Cataratas-del-Iguazú",
+    "name": "巴伦西亚瀑布",
     "file": "016_Cataratas-del-Iguazú.md"
   },
   {
-    "name": "017_Cataratas-del-Tigre",
+    "name": "巴塔哥尼亚瀑布",
     "file": "017_Cataratas-del-Tigre.md"
   },
   {
-    "name": "018_Setersdalen",
+    "name": "塞特斯瀑布",
     "file": "018_Setersdalen.md"
   },
   {
-    "name": "019_Gullfoss",
+    "name": "黄金瀑布",
     "file": "019_Gullfoss.md"
   },
   {
-    "name": "020_Svartifoss",
+    "name": "斯瓦蒂森瀑布",
     "file": "020_Svartifoss.md"
   },
   {
-    "name": "021_Hooker-Valley-Waterfall",
+    "name": "库克山瀑布",
     "file": "021_Hooker-Valley-Waterfall.md"
   },
   {
-    "name": "022_Pagsanjan-Falls",
+    "name": "百胜滩瀑布",
     "file": "022_Pagsanjan-Falls.md"
   },
   {
-    "name": "023_Saharan-Waterfall",
+    "name": "沙捞越瀑布",
     "file": "023_Saharan-Waterfall.md"
   },
   {
-    "name": "024_Monteverde-Cloud-Forest",
+    "name": "蒙特维多云雾林瀑布",
     "file": "024_Monteverde-Cloud-Forest.md"
   },
   {
-    "name": "025_Lower-Yellowstone-Falls",
+    "name": "黄石下瀑布",
     "file": "025_Lower-Yellowstone-Falls.md"
   },
   {
-    "name": "026_Upper-Yellowstone-Falls",
+    "name": "黄石上瀑布",
     "file": "026_Upper-Yellowstone-Falls.md"
   },
   {
-    "name": "027_Mosi-oa-Tunya",
+    "name": "莫西瓦图瀑布",
     "file": "027_Mosi-oa-Tunya.md"
   },
   {
-    "name": "028_Akaka-Falls",
+    "name": "阿卡迈瀑布",
     "file": "028_Akaka-Falls.md"
   },
   {
-    "name": "029_Kalsleit",
+    "name": "卡尔塞伦瀑布",
     "file": "029_Kalsleit.md"
   },
   {
-    "name": "030_Menjanggot",
+    "name": "孟古瀑布",
     "file": "030_Menjanggot.md"
   },
   {
-    "name": "031_Havasu-Falls",
+    "name": "哈瓦苏瀑布",
     "file": "031_Havasu-Falls.md"
   },
   {
-    "name": "032_Red-Rock-Canyon",
+    "name": "红石峡谷瀑布",
     "file": "032_Red-Rock-Canyon.md"
   },
   {
-    "name": "033_Odyssey-Falls",
+    "name": "奥德赛瀑布",
     "file": "033_Odyssey-Falls.md"
   },
   {
-    "name": "034_Fremont-Falls",
+    "name": "弗里蒙特瀑布",
     "file": "034_Fremont-Falls.md"
   },
   {
-    "name": "035_Isabella-Falls",
+    "name": "伊莎贝拉瀑布",
     "file": "035_Isabella-Falls.md"
   },
   {
-    "name": "036_Tugela-Falls",
+    "name": "图古瀑布",
     "file": "036_Tugela-Falls.md"
   },
   {
-    "name": "037_Verzasca-Dam",
+    "name": "韦尔扎斯卡瀑布",
     "file": "037_Verzasca-Dam.md"
   },
   {
-    "name": "038_Shivanasamudra-Falls",
+    "name": "班加罗尔瀑布",
     "file": "038_Shivanasamudra-Falls.md"
   },
   {
-    "name": "039_Rotorua-Falls",
+    "name": "罗托鲁阿瀑布",
     "file": "039_Rotorua-Falls.md"
   },
   {
-    "name": "040_Edinburgh-Waterfalls",
+    "name": "阿格罗波利斯瀑布",
     "file": "040_Edinburgh-Waterfalls.md"
   },
   {
-    "name": "041_Athabasca-Falls",
+    "name": "埃德蒙顿瀑布",
     "file": "041_Athabasca-Falls.md"
   },
   {
-    "name": "042_Banger-Falls",
+    "name": "班加瀑布",
     "file": "042_Banger-Falls.md"
   },
   {
-    "name": "043_Tararua-Falls",
+    "name": "塔拉科旺瀑布",
     "file": "043_Tararua-Falls.md"
   },
   {
-    "name": "044_Klondike-Falls",
+    "name": "克朗代克瀑布",
     "file": "044_Klondike-Falls.md"
   },
   {
-    "name": "045_Mongolia-Falls",
+    "name": "蒙戈瀑布",
     "file": "045_Mongolia-Falls.md"
   },
   {
-    "name": "046_Boka-Falls",
+    "name": "斯洛文尼亚瀑布",
     "file": "046_Boka-Falls.md"
   },
   {
-    "name": "047_Zeľova",
+    "name": "塔特拉瀑布",
     "file": "047_Zeľova.md"
   },
   {
-    "name": "048_Schiereck-Falls",
+    "name": "卢森堡瀑布",
     "file": "048_Schiereck-Falls.md"
   },
   {
-    "name": "049_Palome-Falls",
+    "name": "帕卢姆瀑布",
     "file": "049_Palome-Falls.md"
   },
   {
-    "name": "050_Borneo-Waterfall",
+    "name": "婆罗洲瀑布",
     "file": "050_Borneo-Waterfall.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

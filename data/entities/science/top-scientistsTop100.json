@@ -1,406 +1,402 @@
 [
   {
-    "name": "001_Isaac-Newton",
+    "name": "艾萨克·牛顿（Isaac Newton）",
     "file": "001_Isaac-Newton.md"
   },
   {
-    "name": "002_Albert·Einstein",
+    "name": "阿尔伯特·爱因斯坦（Albert Einstein）",
     "file": "002_Albert·Einstein.md"
   },
   {
-    "name": "003_Charles·Darwin",
+    "name": "查尔斯·达尔文（Charles Darwin）",
     "file": "003_Charles·Darwin.md"
   },
   {
-    "name": "004_Galileo·jiall",
+    "name": "伽利略·伽利莱（Galileo Galilei）",
     "file": "004_Galileo·jiall.md"
   },
   {
-    "name": "005_Marie-Curie",
+    "name": "玛丽·居里（Marie Curie）",
     "file": "005_Marie-Curie.md"
   },
   {
-    "name": "006_James·wSen",
+    "name": "詹姆斯·沃森（James Watson）",
     "file": "006_James·wSen.md"
   },
   {
-    "name": "007_Francis·KeLiKe",
+    "name": "弗朗西斯·克里克（Francis Crick）",
     "file": "007_Francis·KeLiKe.md"
   },
   {
-    "name": "008_Allen·Turing",
+    "name": "艾伦·图灵（Alan Turing）",
     "file": "008_Allen·Turing.md"
   },
   {
-    "name": "009_ngLa·Tesla",
+    "name": "尼古拉·特斯拉（Nikola Tesla）",
     "file": "009_ngLa·Tesla.md"
   },
   {
-    "name": "010_Stephen·Hawking",
+    "name": "斯蒂芬·霍金（Stephen Hawking）",
     "file": "010_Stephen·Hawking.md"
   },
   {
-    "name": "011_Richard·fMan",
+    "name": "理查德·费曼（Richard Feynman）",
     "file": "011_Richard·fMan.md"
   },
   {
-    "name": "012_Max·Planck",
+    "name": "马克斯·普朗克（Max Planck）",
     "file": "012_Max·Planck.md"
   },
   {
-    "name": "013_Niels·Bohr",
+    "name": "尼尔斯·玻尔（Niels Bohr）",
     "file": "013_Niels·Bohr.md"
   },
   {
-    "name": "014_wNa·SeaSenFort",
+    "name": "沃纳·海森堡（Werner Heisenberg）",
     "file": "014_wNa·SeaSenFort.md"
   },
   {
-    "name": "015_Paul·diLaKe",
+    "name": "保罗·狄拉克（Paul Dirac）",
     "file": "015_Paul·diLaKe.md"
   },
   {
-    "name": "016_Enrico·fm",
+    "name": "恩里科·费米（Enrico Fermi）",
     "file": "016_Enrico·fm.md"
   },
   {
-    "name": "017_Ernest·LouSef",
+    "name": "欧内斯特·卢瑟福（Ernest Rutherford）",
     "file": "017_Ernest·LouSef.md"
   },
   {
-    "name": "018_Louis·bsde",
+    "name": "路易·巴斯德（Louis Pasteur）",
     "file": "018_Louis·bsde.md"
   },
   {
-    "name": "019_Alexander·flMing",
+    "name": "亚历山大·弗莱明（Alexander Fleming）",
     "file": "019_Alexander·flMing.md"
   },
   {
-    "name": "020_Luoshalinde·fulKel",
+    "name": "罗莎琳德·富兰克林（Rosalind Franklin）",
     "file": "020_Luoshalinde·fulKel.md"
   },
   {
-    "name": "021_Karl·ln",
+    "name": "卡尔·林奈（Carl Linnaeus）",
     "file": "021_Karl·ln.md"
   },
   {
-    "name": "022_gRayger·mengdeer",
+    "name": "格雷戈尔·孟德尔（Gregor Mendel）",
     "file": "022_gRayger·mengdeer.md"
   },
   {
-    "name": "023_lTexiongdi",
+    "name": "莱特兄弟（Wright Brothers）",
     "file": "023_lTexiongdi.md"
   },
   {
-    "name": "024_langHade·oLa",
+    "name": "莱昂哈德·欧拉（Leonhard Euler）",
     "file": "024_langHade·oLa.md"
   },
   {
-    "name": "025_Karl·Friedrich·Gaos",
+    "name": "卡尔·弗里德里希·高斯（Carl Friedrich Gauss）",
     "file": "025_Karl·Friedrich·Gaos.md"
   },
   {
-    "name": "026_bnHade·liMan",
+    "name": "伯恩哈德·黎曼（Bernhard Riemann）",
     "file": "026_bnHade·liMan.md"
   },
   {
-    "name": "027_David·herbTe",
+    "name": "大卫·希尔伯特（David Hilbert）",
     "file": "027_David·herbTe.md"
   },
   {
-    "name": "028_kerTe·gdeer",
+    "name": "库尔特·哥德尔（Kurt Gödel）",
     "file": "028_kerTe·gdeer.md"
   },
   {
-    "name": "029_John·von·nyiMan",
+    "name": "约翰·冯·诺依曼（John von Neumann）",
     "file": "029_John·von·nyiMan.md"
   },
   {
-    "name": "030_Kelde·xiangnong",
+    "name": "克劳德·香农（Claude Shannon）",
     "file": "030_Kelde·xiangnong.md"
   },
   {
-    "name": "031_tNade·KenTe",
+    "name": "唐纳德·克努特（Donald Knuth）",
     "file": "031_tNade·KenTe.md"
   },
   {
-    "name": "032_tm·bNas-Lee",
+    "name": "蒂姆·伯纳斯-李（Tim Berners-Lee）",
     "file": "032_tm·bNas-Lee.md"
   },
   {
-    "name": "033_Robert·huKe",
+    "name": "罗伯特·胡克（Robert Hooke）",
     "file": "033_Robert·huKe.md"
   },
   {
-    "name": "034_Antoine-Lavoisier",
+    "name": "安托万·拉瓦锡（Antoine Lavoisier）",
     "file": "034_Antoine-Lavoisier.md"
   },
   {
-    "name": "035_John·derd",
+    "name": "约翰·道尔顿（John Dalton）",
     "file": "035_John·derd.md"
   },
   {
-    "name": "036_demTeLi·mjielov",
+    "name": "德米特里·门捷列夫（Dmitri Mendeleev）",
     "file": "036_demTeLi·mjielov.md"
   },
   {
-    "name": "037_aerw·xuedinge",
+    "name": "埃尔温·薛定谔（Erwin Schrödinger）",
     "file": "037_aerw·xuedinge.md"
   },
   {
-    "name": "038_Louis·debLuoyi",
+    "name": "路易·德布罗意（Louis de Broglie）",
     "file": "038_Louis·debLuoyi.md"
   },
   {
-    "name": "039_Max·bon",
+    "name": "马克斯·玻恩（Max Born）",
     "file": "039_Max·bon.md"
   },
   {
-    "name": "040_Wolfgang·paol",
+    "name": "沃尔夫冈·泡利（Wolfgang Pauli）",
     "file": "040_Wolfgang·paol.md"
   },
   {
-    "name": "041_Peter·hgs",
+    "name": "彼得·希格斯（Peter Higgs）",
     "file": "041_Peter·hgs.md"
   },
   {
-    "name": "042_Robert·Oppenheimer",
+    "name": "罗伯特·奥本海默（J. Robert Oppenheimer）",
     "file": "042_Robert·Oppenheimer.md"
   },
   {
-    "name": "043_Arthur·aidd",
+    "name": "阿瑟·爱丁顿（Arthur Eddington）",
     "file": "043_Arthur·aidd.md"
   },
   {
-    "name": "044_SubLamnyang·qiandeLasKa",
+    "name": "苏布拉马尼扬·钱德拉塞卡（Subrahmanyan Chandrasekhar）",
     "file": "044_SubLamnyang·qiandeLasKa.md"
   },
   {
-    "name": "045_adew·Habo",
+    "name": "埃德温·哈勃（Edwin Hubble）",
     "file": "045_adew·Habo.md"
   },
   {
-    "name": "046_George·LemTe",
+    "name": "乔治·勒梅特（Georges Lemaître）",
     "file": "046_George·LemTe.md"
   },
   {
-    "name": "047_Karl·sg",
+    "name": "卡尔·萨根（Carl Sagan）",
     "file": "047_Karl·sg.md"
   },
   {
-    "name": "048_Eugene·shumKe",
+    "name": "尤金·舒梅克（Eugene Shoemaker）",
     "file": "048_Eugene·shumKe.md"
   },
   {
-    "name": "049_James·Fan·Allen",
+    "name": "詹姆斯·范·艾伦（James Van Allen）",
     "file": "049_James·Fan·Allen.md"
   },
   {
-    "name": "050_Robert·gdde",
+    "name": "罗伯特·戈达德（Robert Goddard）",
     "file": "050_Robert·gdde.md"
   },
   {
-    "name": "051_dluox·hoqj",
+    "name": "多萝西·霍奇金（Dorothy Hodgkin）",
     "file": "051_dluox·hoqj.md"
   },
   {
-    "name": "052_wujianxiong",
+    "name": "吴健雄（Chien-Shiung Wu）",
     "file": "052_wujianxiong.md"
   },
   {
-    "name": "053_Frederick·Sang",
+    "name": "弗雷德里克·桑格（Frederick Sanger）",
     "file": "053_Frederick·Sang.md"
   },
   {
-    "name": "054_lNas·baol",
+    "name": "莱纳斯·鲍林（Linus Pauling）",
     "file": "054_lNas·baol.md"
   },
   {
-    "name": "055_flsow·yageb",
+    "name": "弗朗索瓦·雅各布（François Jacob）",
     "file": "055_flsow·yageb.md"
   },
   {
-    "name": "056_yaKe·mn",
+    "name": "雅克·莫诺（Jacques Monod）",
     "file": "056_yaKe·mn.md"
   },
   {
-    "name": "057_babaLa·mKeltKe",
+    "name": "芭芭拉·麦克林托克（Barbara McClintock）",
     "file": "057_babaLa·mKeltKe.md"
   },
   {
-    "name": "058_LiAo·xLade",
+    "name": "里奥·西拉德（Leo Szilard）",
     "file": "058_LiAo·xLade.md"
   },
   {
-    "name": "059_Edward·tLe",
+    "name": "爱德华·泰勒（Edward Teller）",
     "file": "059_Edward·tLe.md"
   },
   {
-    "name": "060_John·bd",
+    "name": "约翰·巴丁（John Bardeen）",
     "file": "060_John·bd.md"
   },
   {
-    "name": "061_William·xiaoKel",
+    "name": "威廉·肖克利（William Shockley）",
     "file": "061_William·xiaoKel.md"
   },
   {
-    "name": "062_Huangkun",
+    "name": "黄昆（Kun Huang）",
     "file": "062_Huangkun.md"
   },
   {
-    "name": "063_yangzhenn",
+    "name": "杨振宁（Chen-Ning Yang）",
     "file": "063_yangzhenn.md"
   },
   {
-    "name": "064_Leezhengd",
+    "name": "李政道（Tsung-Dao Lee）",
     "file": "064_Leezhengd.md"
   },
   {
-    "name": "065_cuiki",
+    "name": "崔琦（Daniel Chee Tsui）",
     "file": "065_cuiki.md"
   },
   {
-    "name": "066_GaoKun",
+    "name": "高锟（Charles K. Kao）",
     "file": "066_GaoKun.md"
   },
   {
-    "name": "067_dzhaoZhong",
+    "name": "丁肇中（Samuel C. C. Ting）",
     "file": "067_dzhaoZhong.md"
   },
   {
-    "name": "068_Thomas·hengTe·Mooreg",
+    "name": "托马斯·亨特·摩尔根（Thomas Hunt Morgan）",
     "file": "068_Thomas·hengTe·Mooreg.md"
   },
   {
-    "name": "069_George·stbz",
+    "name": "乔治·斯蒂比兹（George Stibitz）",
     "file": "069_George·stbz.md"
   },
   {
-    "name": "070_John·mKaXi",
+    "name": "约翰·麦卡锡（John McCarthy）",
     "file": "070_John·mKaXi.md"
   },
   {
-    "name": "071_Allen·niueer",
+    "name": "艾伦·纽厄尔（Allen Newell）",
     "file": "071_Allen·niueer.md"
   },
   {
-    "name": "072_hbTe·Simon",
+    "name": "赫伯特·西蒙（Herbert Simon）",
     "file": "072_hbTe·Simon.md"
   },
   {
-    "name": "073_Edward·llz",
+    "name": "爱德华·洛伦兹（Edward Lorenz）",
     "file": "073_Edward·llz.md"
   },
   {
-    "name": "074_bnw·MandeerbLuoTe",
+    "name": "伯努瓦·曼德尔布罗特（Benoit Mandelbrot）",
     "file": "074_bnw·MandeerbLuoTe.md"
   },
   {
-    "name": "075_Roger·pengLuos",
+    "name": "罗杰·彭罗斯（Roger Penrose）",
     "file": "075_Roger·pengLuos.md"
   },
   {
-    "name": "076_shitf·JayYi·gerde",
+    "name": "史蒂芬·杰伊·古尔德（Stephen Jay Gould）",
     "file": "076_shitf·JayYi·gerde.md"
   },
   {
-    "name": "077_James·lovlKe",
+    "name": "詹姆斯·洛夫洛克（James Lovelock）",
     "file": "077_James·lovlKe.md"
   },
   {
-    "name": "078_ln·mgls",
+    "name": "林恩·马古利斯（Lynn Margulis）",
     "file": "078_ln·mgls.md"
   },
   {
-    "name": "079_John·holde",
+    "name": "约翰·霍兰德（John Holland）",
     "file": "079_John·holde.md"
   },
   {
-    "name": "080_Christopher·ld",
+    "name": "克里斯托弗·兰顿（Christopher Langton）",
     "file": "080_Christopher·ld.md"
   },
   {
-    "name": "081_moLi·gerMan",
+    "name": "默里·盖尔曼（Murray Gell-Mann）",
     "file": "081_moLi·gerMan.md"
   },
   {
-    "name": "082_Richard·sml",
+    "name": "理查德·斯莫利（Richard Smalley）",
     "file": "082_Richard·sml.md"
   },
   {
-    "name": "083_HaLuode·KeLuot",
+    "name": "哈罗德·克罗托（Harold Kroto）",
     "file": "083_HaLuode·KeLuot.md"
   },
   {
-    "name": "084_gongTeer·blber",
+    "name": "贡特尔·布洛贝尔（Günter Blobel）",
     "file": "084_gongTeer·blber.md"
   },
   {
-    "name": "085_Paul·Nas",
+    "name": "保罗·纳斯（Paul Nurse）",
     "file": "085_Paul·Nas.md"
   },
   {
-    "name": "086_tm·hengTe",
+    "name": "蒂姆·亨特（Tim Hunt）",
     "file": "086_tm·hengTe.md"
   },
   {
-    "name": "087_Robert·lovKewc",
+    "name": "罗伯特·莱夫科维茨（Robert Lefkowitz）",
     "file": "087_Robert·lovKewc.md"
   },
   {
-    "name": "088_blain·KeBillKa",
+    "name": "布赖恩·科比尔卡（Brian Kobilka）",
     "file": "088_blain·KeBillKa.md"
   },
   {
-    "name": "089_John·Aojov",
+    "name": "约翰·奥基夫（John O'Keefe）",
     "file": "089_John·Aojov.md"
   },
   {
-    "name": "090_m-bLiTe·mze",
+    "name": "迈-布里特·莫泽（May-Britt Moser）",
     "file": "090_m-bLiTe·mze.md"
   },
   {
-    "name": "091_Edward·mze",
+    "name": "爱德华·莫泽（Edvard Moser）",
     "file": "091_Edward·mze.md"
   },
   {
-    "name": "092_Hengjingjunov",
+    "name": "横井俊夫（Toshio Yokoi）",
     "file": "092_Hengjingjunov.md"
   },
   {
-    "name": "093_John·gdNaov",
+    "name": "约翰·古迪纳夫（John Goodenough）",
     "file": "093_John·gdNaov.md"
   },
   {
-    "name": "094_Stanley·huitingem",
+    "name": "斯坦利·惠廷厄姆（M. Stanley Whittingham）",
     "file": "094_Stanley·huitingem.md"
   },
   {
-    "name": "095_jyezhang",
+    "name": "吉野彰（Akira Yoshino）",
     "file": "095_jyezhang.md"
   },
   {
-    "name": "096_zhannif·DudeNa",
+    "name": "詹妮弗·杜德纳（Jennifer Doudna）",
     "file": "096_zhannif·DudeNa.md"
   },
   {
-    "name": "097_amniuaer·xpengty",
+    "name": "埃马纽埃尔·夏彭蒂耶（Emmanuelle Charpentier）",
     "file": "097_amniuaer·xpengty.md"
   },
   {
-    "name": "098_yuanlping",
+    "name": "袁隆平（Longping Yuan）",
     "file": "098_yuanlping.md"
   },
   {
-    "name": "099_tuyouyou",
+    "name": "屠呦呦（Youyou Tu）",
     "file": "099_tuyouyou.md"
   },
   {
-    "name": "100_zhangfeng",
+    "name": "张锋（Feng Zhang）",
     "file": "100_zhangfeng.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

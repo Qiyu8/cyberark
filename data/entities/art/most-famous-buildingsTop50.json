@@ -1,206 +1,202 @@
 [
   {
-    "name": "001_Great-Wall",
+    "name": "长城（Great Wall）",
     "file": "001_Great-Wall.md"
   },
   {
-    "name": "002_Forbidden-City",
+    "name": "故宫（Forbidden City）",
     "file": "002_Forbidden-City.md"
   },
   {
-    "name": "003_Eiffel-Tower",
+    "name": "埃菲尔铁塔（Eiffel Tower）",
     "file": "003_Eiffel-Tower.md"
   },
   {
-    "name": "004_Statue-of-Liberty",
+    "name": "自由女神像（Statue of Liberty）",
     "file": "004_Statue-of-Liberty.md"
   },
   {
-    "name": "005_Taj-Mahal",
+    "name": "泰姬陵（Taj Mahal）",
     "file": "005_Taj-Mahal.md"
   },
   {
-    "name": "006_Colosseum",
+    "name": "罗马斗兽场（Colosseum）",
     "file": "006_Colosseum.md"
   },
   {
-    "name": "007_Sydney-Opera",
+    "name": "悉尼歌剧院（Sydney Opera House）",
     "file": "007_Sydney-Opera.md"
   },
   {
-    "name": "008_Machu-Picchu",
+    "name": "马丘比丘（Machu Picchu）",
     "file": "008_Machu-Picchu.md"
   },
   {
-    "name": "009_St-Peters-Cathedral",
+    "name": "圣彼得大教堂（St. Peter's Basilica）",
     "file": "009_St-Peters-Cathedral.md"
   },
   {
-    "name": "010_Potala-Palace",
+    "name": "布达拉宫（Potala Palace）",
     "file": "010_Potala-Palace.md"
   },
   {
-    "name": "011_Giza-Pyramids",
+    "name": "吉萨金字塔（Great Pyramid）",
     "file": "011_Giza-Pyramids.md"
   },
   {
-    "name": "012_Angkor-Wat",
+    "name": "吴哥窟（Angkor Wat）",
     "file": "012_Angkor-Wat.md"
   },
   {
-    "name": "013_Hagia-Sophia",
+    "name": "圣索菲亚大教堂（Hagia Sophia）",
     "file": "013_Hagia-Sophia.md"
   },
   {
-    "name": "014_bsxieTower",
+    "name": "比萨斜塔（Leaning Tower）",
     "file": "014_bsxieTower.md"
   },
   {
-    "name": "015_Prague-Castle",
+    "name": "布拉格城堡（Prague Castle）",
     "file": "015_Prague-Castle.md"
   },
   {
-    "name": "016_Kremlin",
+    "name": "克里姆林宫（Moscow Kremlin）",
     "file": "016_Kremlin.md"
   },
   {
-    "name": "017_Buckingham",
+    "name": "白金汉宫（Buckingham Palace）",
     "file": "017_Buckingham.md"
   },
   {
-    "name": "018_Empire-Tower",
+    "name": "帝国大厦（Empire State Building）",
     "file": "018_Empire-Tower.md"
   },
   {
-    "name": "019_jmDaBridge",
+    "name": "金门大桥（Golden Gate Bridge）",
     "file": "019_jmDaBridge.md"
   },
   {
-    "name": "020_TwinTower",
+    "name": "双子塔（Petronas Towers）",
     "file": "020_TwinTower.md"
   },
   {
-    "name": "021_Burj-Khalifa",
+    "name": "哈利法塔（Burj Khalifa）",
     "file": "021_Burj-Khalifa.md"
   },
   {
-    "name": "022_Louvre",
+    "name": "卢浮宫（Louvre Museum）",
     "file": "022_Louvre.md"
   },
   {
-    "name": "023_Dabzhong",
+    "name": "大本钟（Big Ben）",
     "file": "023_Dabzhong.md"
   },
   {
-    "name": "024_ParisSaintmuInstitute",
+    "name": "巴黎圣母院（Cathédrale Notre-Dame de Paris）",
     "file": "024_ParisSaintmuInstitute.md"
   },
   {
-    "name": "025_MilanCathedral",
+    "name": "米兰大教堂（Duomo di Milano）",
     "file": "025_MilanCathedral.md"
   },
   {
-    "name": "026_SaintPaulCathedral",
+    "name": "圣保罗大教堂（St Paul's Cathedral）",
     "file": "026_SaintPaulCathedral.md"
   },
   {
-    "name": "027_LanseqingzhenTemple",
+    "name": "蓝色清真寺（Sultan Ahmed Mosque）",
     "file": "027_LanseqingzhenTemple.md"
   },
   {
-    "name": "028_yindum",
+    "name": "印度门（India Gate）",
     "file": "028_yindum.md"
   },
   {
-    "name": "029_XiadaiBridge",
+    "name": "锦带桥（Kintai Bridge）",
     "file": "029_XiadaiBridge.md"
   },
   {
-    "name": "030_Waterfallbieshu",
+    "name": "流水别墅（Fallingwater）",
     "file": "030_Waterfallbieshu.md"
   },
   {
-    "name": "031_taikongzhenTower",
+    "name": "太空针塔（Space Needle）",
     "file": "031_taikongzhenTower.md"
   },
   {
-    "name": "032_chonglim",
+    "name": "崇礼门（Sungnyemun）",
     "file": "032_chonglim.md"
   },
   {
-    "name": "033_NationalSportsField(niaochao)",
+    "name": "国家体育场(鸟巢)（Beijing National Stadium）",
     "file": "033_NationalSportsField(niaochao).md"
   },
   {
-    "name": "034_feilaiTemple",
+    "name": "飞来寺（Feilai Temple）",
     "file": "034_feilaiTemple.md"
   },
   {
-    "name": "035_Stonehenge",
+    "name": "巨石阵（Stonehenge）",
     "file": "035_Stonehenge.md"
   },
   {
-    "name": "036_Parthenon",
+    "name": "帕特农神庙（Parthenon）",
     "file": "036_Parthenon.md"
   },
   {
-    "name": "037_BrazillyCathedral",
+    "name": "巴西利亚大教堂（Cathedral of Brasília）",
     "file": "037_BrazillyCathedral.md"
   },
   {
-    "name": "038_Suzhouyl",
+    "name": "苏州园林（Suzhou Classical Gardens）",
     "file": "038_Suzhouyl.md"
   },
   {
-    "name": "039_Dazu-Rock-Carvings",
+    "name": "大足石刻（Dazu Rock Carvings）",
     "file": "039_Dazu-Rock-Carvings.md"
   },
   {
-    "name": "040_wxLishengtChurch",
+    "name": "瓦西里升天教堂（Saint Basil's Cathedral）",
     "file": "040_wxLishengtChurch.md"
   },
   {
-    "name": "041_jgeTemple",
+    "name": "金阁寺（Kinkaku-ji）",
     "file": "041_jgeTemple.md"
   },
   {
-    "name": "042_Himeji-Castle",
+    "name": "姬路城（Himeji Castle）",
     "file": "042_Himeji-Castle.md"
   },
   {
-    "name": "043_Willis-Tower",
+    "name": "威利斯大厦（Willis Tower）",
     "file": "043_Willis-Tower.md"
   },
   {
-    "name": "044_ShanghaiCenterTower",
+    "name": "上海中心大厦（Shanghai Tower）",
     "file": "044_ShanghaiCenterTower.md"
   },
   {
-    "name": "045_Taipei-101",
+    "name": "台北101（Taipei 101）",
     "file": "045_Taipei-101.md"
   },
   {
-    "name": "046_PeterPalaceCity",
+    "name": "彼得宫城（Peterhof Palace）",
     "file": "046_PeterPalaceCity.md"
   },
   {
-    "name": "047_Winter-Palace",
+    "name": "冬宫（Winter Palace）",
     "file": "047_Winter-Palace.md"
   },
   {
-    "name": "048_Alhambra",
+    "name": "阿尔罕布拉宫（Alhambra）",
     "file": "048_Alhambra.md"
   },
   {
-    "name": "049_Pena-Palace",
+    "name": "佩纳宫（Pena Palace）",
     "file": "049_Pena-Palace.md"
   },
   {
-    "name": "050_xTeLaPalace",
+    "name": "辛特拉宫（Sintra National Palace）",
     "file": "050_xTeLaPalace.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

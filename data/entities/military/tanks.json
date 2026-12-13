@@ -1,126 +1,122 @@
 [
   {
-    "name": "01-M1A2-SEP-Abrams",
+    "name": "M1A2SEP艾布拉姆斯（M1A2 SEP Abrams）",
     "file": "01-M1A2-SEP-Abrams.md"
   },
   {
-    "name": "02-Leopard-2A7",
+    "name": "豹2A7+（Leopard 2A7+）",
     "file": "02-Leopard-2A7.md"
   },
   {
-    "name": "03-T-14-ArmataArmata",
+    "name": "T-14阿玛塔（T-14 Armata）",
     "file": "03-T-14-ArmataArmata.md"
   },
   {
-    "name": "04-Type-99AzhuzhantKe",
+    "name": "99A式主战坦克（ZTZ-99A）",
     "file": "04-Type-99AzhuzhantKe.md"
   },
   {
-    "name": "05-tiaozhanzhe2",
+    "name": "挑战者2（Challenger 2）",
     "file": "05-tiaozhanzhe2.md"
   },
   {
-    "name": "06-LeClaire",
+    "name": "勒克莱尔（AMX-56 Leclerc）",
     "file": "06-LeClaire.md"
   },
   {
-    "name": "07-Type-10-Tank",
+    "name": "10式坦克（Type 10 (Hitomaru)）",
     "file": "07-Type-10-Tank.md"
   },
   {
-    "name": "08-K2Heibao",
+    "name": "K2黑豹（K2 Black Panther）",
     "file": "08-K2Heibao.md"
   },
   {
-    "name": "09-T-90M",
+    "name": "T-90M（T-90M Proryv）",
     "file": "09-T-90M.md"
   },
   {
-    "name": "10-mKawMk4",
+    "name": "梅卡瓦Mk4（Merkava Mk.4）",
     "file": "10-mKawMk4.md"
   },
   {
-    "name": "11-hushizhongxingtKe",
+    "name": "虎式重型坦克（Tiger I (Panzerkampfwagen VI)）",
     "file": "11-hushizhongxingtKe.md"
   },
   {
-    "name": "12-huktKe",
+    "name": "虎王坦克（Tiger II (King Tiger)）",
     "file": "12-huktKe.md"
   },
   {
-    "name": "13-T-34-85",
+    "name": "T-34/85（T-34-85）",
     "file": "13-T-34-85.md"
   },
   {
-    "name": "14-xieerMantKe",
+    "name": "谢尔曼坦克（M4 Sherman）",
     "file": "14-xieerMantKe.md"
   },
   {
-    "name": "15-IS-2sDaltKe",
+    "name": "IS-2斯大林坦克（IS-2 (Josef Stalin)）",
     "file": "15-IS-2sDaltKe.md"
   },
   {
-    "name": "16-bao2A6",
+    "name": "豹2A6（Leopard 2A6）",
     "file": "16-bao2A6.md"
   },
   {
-    "name": "17-T-72B3",
+    "name": "T-72B3（T-72B3）",
     "file": "17-T-72B3.md"
   },
   {
-    "name": "18-AqiongMK2",
+    "name": "阿琼MK2（Arjun Mk.2）",
     "file": "18-AqiongMK2.md"
   },
   {
-    "name": "19-M60bd",
+    "name": "M60巴顿（M60 Patton）",
     "file": "19-M60bd.md"
   },
   {
-    "name": "20-baiovChangtKe",
+    "name": "百夫长坦克（Centurion tank）",
     "file": "20-baiovChangtKe.md"
   },
   {
-    "name": "21-AMX-30",
+    "name": "AMX-30（AMX-30）",
     "file": "21-AMX-30.md"
   },
   {
-    "name": "22-bao1",
+    "name": "豹1（Leopard 1）",
     "file": "22-bao1.md"
   },
   {
-    "name": "23-PTZ-89shizixingfantKepao",
+    "name": "PTZ-89式自行反坦克炮（Type 89 Tank Destroyer）",
     "file": "23-PTZ-89shizixingfantKepao.md"
   },
   {
-    "name": "24-89shizhuangjiazhanc",
+    "name": "89式装甲战车（Type 89 IFV）",
     "file": "24-89shizhuangjiazhanc.md"
   },
   {
-    "name": "25-T-55",
+    "name": "T-55（T-55）",
     "file": "25-T-55.md"
   },
   {
-    "name": "26-M26panxing",
+    "name": "M26潘兴（M26 Pershing）",
     "file": "26-M26panxing.md"
   },
   {
-    "name": "27-T-14-ArmataArmataliangchanxing",
+    "name": "T-14阿玛塔量产型（T-14 Armata (Production)）",
     "file": "27-T-14-ArmataArmataliangchanxing.md"
   },
   {
-    "name": "28-K1A2",
+    "name": "K1A2（K1A2）",
     "file": "28-K1A2.md"
   },
   {
-    "name": "29-T-80BVM",
+    "name": "T-80BVM（T-80BVM）",
     "file": "29-T-80BVM.md"
   },
   {
-    "name": "30-mKawMk4M",
+    "name": "梅卡瓦Mk4M（Merkava Mk.4M Windbreaker）",
     "file": "30-mKawMk4M.md"
-  },
-  {
-    "name": "index",
-    "file": "index.md"
   }
 ]

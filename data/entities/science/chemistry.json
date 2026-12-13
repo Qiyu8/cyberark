@@ -1,406 +1,398 @@
 [
   {
-    "name": "001_Antoine-Lavoisier",
+    "name": "安托万·拉瓦锡 Antoine Lavoisier",
     "file": "entities/T1/001_Antoine-Lavoisier.md"
   },
   {
-    "name": "002_John·derd",
+    "name": "约翰·道尔顿 John Dalton",
     "file": "entities/T1/002_John·derd.md"
   },
   {
-    "name": "003_demTeLi·mjielov",
+    "name": "德米特里·门捷列夫 Dmitri Mendeleev",
     "file": "entities/T1/003_demTeLi·mjielov.md"
   },
   {
-    "name": "004_Marie-Curie",
+    "name": "玛丽·居里 Marie Curie",
     "file": "entities/T1/004_Marie-Curie.md"
   },
   {
-    "name": "005_Ernest·LouSef",
+    "name": "欧内斯特·卢瑟福 Ernest Rutherford",
     "file": "entities/T1/005_Ernest·LouSef.md"
   },
   {
-    "name": "006_Niels·Bohr",
+    "name": "尼尔斯·玻尔 Niels Bohr",
     "file": "entities/T1/006_Niels·Bohr.md"
   },
   {
-    "name": "007_lNas·baol",
+    "name": "莱纳斯·鲍林 Linus Pauling",
     "file": "entities/T1/007_lNas·baol.md"
   },
   {
-    "name": "008_AerfRayde·Nobel",
+    "name": "阿尔弗雷德·诺贝尔 Alfred Nobel",
     "file": "entities/T1/008_AerfRayde·Nobel.md"
   },
   {
-    "name": "009_Michael·fLaNo",
+    "name": "迈克尔·法拉第 Michael Faraday",
     "file": "entities/T1/009_Michael·fLaNo.md"
   },
   {
-    "name": "010_Karl·William·sheLe",
+    "name": "卡尔·威廉·舍勒 Carl Wilhelm Scheele",
     "file": "entities/T1/010_Karl·William·sheLe.md"
   },
   {
-    "name": "011_hfLi·dw",
+    "name": "汉弗里·戴维 Humphry Davy",
     "file": "entities/T1/011_hfLi·dw.md"
   },
   {
-    "name": "012_Friedrich·wLe",
+    "name": "弗里德里希·维勒 Friedrich Wöhler",
     "file": "entities/T1/012_Friedrich·wLe.md"
   },
   {
-    "name": "013_yousts·von·Leebh",
+    "name": "尤斯图斯·冯·李比希 Justus von Liebig",
     "file": "entities/T1/013_yousts·von·Leebh.md"
   },
   {
-    "name": "014_ys·yageb·bcailwus",
+    "name": "永斯·雅各布·贝采利乌斯 Jöns Jacob Berzelius",
     "file": "entities/T1/014_ys·yageb·bcailwus.md"
   },
   {
-    "name": "015_Friedrich·kkLe",
+    "name": "弗里德里希·奥古斯特·凯库勒 Friedrich August Kekulé",
     "file": "entities/T1/015_Friedrich·kkLe.md"
   },
   {
-    "name": "016_William·Lamq",
+    "name": "威廉·拉姆齐 William Ramsay",
     "file": "entities/T1/016_William·Lamq.md"
   },
   {
-    "name": "017_Joseph·John·Tomsun",
+    "name": "约瑟夫·约翰·汤姆孙 J.J. Thomson",
     "file": "entities/T1/017_Joseph·John·Tomsun.md"
   },
   {
-    "name": "018_AmDior·AfuJiadeLuo",
+    "name": "阿梅迪奥·阿伏加德罗 Amedeo Avogadro",
     "file": "entities/T1/018_AmDior·AfuJiadeLuo.md"
   },
   {
-    "name": "019_Joseph·Louis·g-lvsKe",
+    "name": "约瑟夫·路易·盖-吕萨克 Joseph Louis Gay-Lussac",
     "file": "entities/T1/019_Joseph·Louis·g-lvsKe.md"
   },
   {
-    "name": "020_Joseph·Louis·plsTe",
+    "name": "约瑟夫·路易·普劳斯特 Joseph Louis Proust",
     "file": "entities/T1/020_Joseph·Louis·plsTe.md"
   },
   {
-    "name": "021_Joseph·Aher·Le·ber",
+    "name": "约瑟夫·阿希尔·勒·贝尔 Joseph Achille Le Bel",
     "file": "entities/T1/021_Joseph·Aher·Le·ber.md"
   },
   {
-    "name": "022_yagebs·hengLiKes·FanTehoov",
+    "name": "雅各布斯·亨里克斯·范特霍夫 Jacobus Henricus van 't Hoff",
     "file": "entities/T1/022_yagebs·hengLiKes·FanTehoov.md"
   },
   {
-    "name": "023_sfanTe·August·Alnwus",
+    "name": "斯凡特·奥古斯特·阿伦尼乌斯 Svante Arrhenius",
     "file": "entities/T1/023_sfanTe·August·Alnwus.md"
   },
   {
-    "name": "024_fLic·Hab",
+    "name": "弗里茨·哈伯 Fritz Haber",
     "file": "entities/T1/024_fLic·Hab.md"
   },
   {
-    "name": "025_Hermann·staodg",
+    "name": "赫尔曼·施陶丁格 Hermann Staudinger",
     "file": "entities/T1/025_Hermann·staodg.md"
   },
   {
-    "name": "026_Karl·qgLe",
+    "name": "卡尔·齐格勒 Karl Ziegler",
     "file": "entities/T1/026_Karl·qgLe.md"
   },
   {
-    "name": "027_zlAo·NaTower",
+    "name": "朱利奥·纳塔 Giulio Natta",
     "file": "entities/T1/027_zlAo·NaTower.md"
   },
   {
-    "name": "028_Frederick·Sang",
+    "name": "弗雷德里克·桑格 Frederick Sanger",
     "file": "entities/T1/028_Frederick·Sang.md"
   },
   {
-    "name": "029_James·wSen",
+    "name": "詹姆斯·沃森 James Watson",
     "file": "entities/T1/029_James·wSen.md"
   },
   {
-    "name": "030_Francis·KeLiKe",
+    "name": "弗朗西斯·克里克 Francis Crick",
     "file": "entities/T1/030_Francis·KeLiKe.md"
   },
   {
-    "name": "031_John·Kendel",
+    "name": "约翰·肯德鲁 John Kendrew",
     "file": "entities/T1/031_John·Kendel.md"
   },
   {
-    "name": "032_Max·plc",
+    "name": "马克斯·佩鲁茨 Max Perutz",
     "file": "entities/T1/032_Max·plc.md"
   },
   {
-    "name": "033_dluox·hoqj",
+    "name": "多萝西·霍奇金 Dorothy Hodgkin",
     "file": "entities/T1/033_dluox·hoqj.md"
   },
   {
-    "name": "034_zhennif·DudeNa",
+    "name": "珍妮弗·杜德纳 Jennifer Doudna",
     "file": "entities/T1/034_zhennif·DudeNa.md"
   },
   {
-    "name": "035_amniuaer·serpangjie",
+    "name": "埃马纽埃尔·沙尔庞捷 Emmanuelle Charpentier",
     "file": "entities/T1/035_amniuaer·serpangjie.md"
   },
   {
-    "name": "036_tuyouyou",
+    "name": "屠呦呦 Tu Youyou",
     "file": "entities/T1/036_tuyouyou.md"
   },
   {
-    "name": "037_yuanlping",
+    "name": "袁隆平 Yuan Longping",
     "file": "entities/T1/037_yuanlping.md"
   },
   {
-    "name": "038_Lee4guang",
+    "name": "李四光 Li Siguang",
     "file": "entities/T1/038_Lee4guang.md"
   },
   {
-    "name": "039_zhaozhongyao",
+    "name": "赵忠尧 Zhao Zhongyao",
     "file": "entities/T1/039_zhaozhongyao.md"
   },
   {
-    "name": "040_houdebang",
+    "name": "侯德榜 Hou Debo",
     "file": "entities/T1/040_houdebang.md"
   },
   {
-    "name": "041_qianxSen",
+    "name": "钱学森 Qian Xuesen",
     "file": "entities/T1/041_qianxSen.md"
   },
   {
-    "name": "042_ZhukeZhen",
+    "name": "竺可桢 Zhu Kezhen",
     "file": "entities/T1/042_ZhukeZhen.md"
   },
   {
-    "name": "043_hLuogeng",
+    "name": "华罗庚 Hua Luogeng",
     "file": "entities/T1/043_hLuogeng.md"
   },
   {
-    "name": "044_wuyouxun",
+    "name": "吴有训 Wu Youxun",
     "file": "entities/T1/044_wuyouxun.md"
   },
   {
-    "name": "045_Huangziqing",
+    "name": "黄子卿 Huang Ziqing",
     "file": "entities/T1/045_Huangziqing.md"
   },
   {
-    "name": "046_chenjiangong",
+    "name": "陈建功 Chen Jiangong",
     "file": "entities/T1/046_chenjiangong.md"
   },
   {
-    "name": "047_chenProvinceshen",
+    "name": "陈省身 Shiing-Shen Chern",
     "file": "entities/T1/047_chenProvinceshen.md"
   },
   {
-    "name": "048_Subuqing",
+    "name": "苏步青 Subu Qing",
     "file": "entities/T1/048_Subuqing.md"
   },
   {
-    "name": "049_Pierre·juLi",
+    "name": "皮埃尔·居里 Pierre Curie",
     "file": "entities/T1/049_Pierre·juLi.md"
   },
   {
-    "name": "050_Enrico·fm",
+    "name": "恩里科·费米 Enrico Fermi",
     "file": "entities/T1/050_Enrico·fm.md"
   },
   {
-    "name": "051_werNa·SeaSenFort",
+    "name": "维尔纳·海森堡 Werner Heisenberg",
     "file": "entities/T1/051_werNa·SeaSenFort.md"
   },
   {
-    "name": "052_aerw·xuedinge",
+    "name": "埃尔温·薛定谔 Erwin Schrödinger",
     "file": "entities/T1/052_aerw·xuedinge.md"
   },
   {
-    "name": "053_Wolfgang·paol",
+    "name": "沃尔夫冈·泡利 Wolfgang Pauli",
     "file": "entities/T1/053_Wolfgang·paol.md"
   },
   {
-    "name": "054_Max·Planck",
+    "name": "马克斯·普朗克 Max Planck",
     "file": "entities/T1/054_Max·Planck.md"
   },
   {
-    "name": "055_Louis·debLuoyi",
+    "name": "路易·德布罗意 Louis de Broglie",
     "file": "entities/T1/055_Louis·debLuoyi.md"
   },
   {
-    "name": "056_Paul·diLaKe",
+    "name": "保罗·狄拉克 Paul Dirac",
     "file": "entities/T1/056_Paul·diLaKe.md"
   },
   {
-    "name": "057_Robert·mlKen",
+    "name": "罗伯特·穆利肯 Robert Mulliken",
     "file": "entities/T1/057_Robert·mlKen.md"
   },
   {
-    "name": "058_Pierre·de·fm",
+    "name": "皮埃尔·德·费马 Pierre de Fermat",
     "file": "entities/T1/058_Pierre·de·fm.md"
   },
   {
-    "name": "059_Len·diKarl",
+    "name": "勒奈·笛卡尔 René Descartes",
     "file": "entities/T1/059_Len·diKarl.md"
   },
   {
-    "name": "060_gTefLide·William·Leibniz",
+    "name": "戈特弗里德·威廉·莱布尼茨 Gottfried Wilhelm Leibniz",
     "file": "entities/T1/060_gTefLide·William·Leibniz.md"
   },
   {
-    "name": "061_Isaac-Newton",
+    "name": "艾萨克·牛顿 Isaac Newton",
     "file": "entities/T1/061_Isaac-Newton.md"
   },
   {
-    "name": "062_John·Darwin",
+    "name": "约翰·达尔文 Charles Darwin",
     "file": "entities/T1/062_John·Darwin.md"
   },
   {
-    "name": "063_gRayger·mengdeer",
+    "name": "格雷戈尔·孟德尔 Gregor Mendel",
     "file": "entities/T1/063_gRayger·mengdeer.md"
   },
   {
-    "name": "064_Karl·ln",
+    "name": "卡尔·林奈 Carl Linnaeus",
     "file": "entities/T1/064_Karl·ln.md"
   },
   {
-    "name": "065_Anthony·Fan·lwhuKe",
+    "name": "安东尼·范·列文虎克 Antonie van Leeuwenhoek",
     "file": "entities/T1/065_Anthony·Fan·lwhuKe.md"
   },
   {
-    "name": "066_Thomas·Mooreg",
+    "name": "托马斯·摩尔根 Thomas Hunt Morgan",
     "file": "entities/T1/066_Thomas·Mooreg.md"
   },
   {
-    "name": "067_babaLa·mKeltKe",
+    "name": "芭芭拉·麦克林托克 Barbara McClintock",
     "file": "entities/T1/067_babaLa·mKeltKe.md"
   },
   {
-    "name": "068_Frederick·gLifs",
+    "name": "弗雷德里克·格里菲斯 Frederick Griffith",
     "file": "entities/T1/068_Frederick·gLifs.md"
   },
   {
-    "name": "069_Aoswerde·afLi",
+    "name": "奥斯瓦尔德·埃弗里 Oswald Avery",
     "file": "entities/T1/069_Aoswerde·afLi.md"
   },
   {
-    "name": "070_kl·mls",
+    "name": "凯利·穆利斯 Kary Mullis",
     "file": "entities/T1/070_kl·mls.md"
   },
   {
-    "name": "071_chadewKe",
+    "name": "查德威克 Chadwick",
     "file": "entities/T1/071_chadewKe.md"
   },
   {
-    "name": "072_gl·xbg",
+    "name": "格伦·西博格 Glenn Seaborg",
     "file": "entities/T1/072_gl·xbg.md"
   },
   {
-    "name": "073_George·wulbKe",
-    "file": "entities/T1/073_George·wulbKe.md"
-  },
-  {
-    "name": "074_Galileo",
+    "name": "伽利略 Galilei",
     "file": "entities/T1/074_Galileo.md"
   },
   {
-    "name": "075_AnKesgLa",
+    "name": "阿那克萨哥拉 Anaxagoras",
     "file": "entities/T1/075_AnKesgLa.md"
   },
   {
-    "name": "076_demoKelTe",
+    "name": "德谟克利特 Democritus",
     "file": "entities/T1/076_demoKelTe.md"
   },
   {
-    "name": "077_Aristotle",
+    "name": "亚里士多德 Aristotle",
     "file": "entities/T1/077_Aristotle.md"
   },
   {
-    "name": "078_wsLi",
+    "name": "维萨里 Andreas Vesalius",
     "file": "entities/T1/078_wsLi.md"
   },
   {
-    "name": "079_gl",
+    "name": "盖伦 Galen",
     "file": "entities/T1/079_gl.md"
   },
   {
-    "name": "080_hbKeLadi",
+    "name": "希波克拉底 Hippocrates",
     "file": "entities/T1/080_hbKeLadi.md"
   },
   {
-    "name": "081_William·Haw",
+    "name": "威廉·哈维 William Harvey",
     "file": "entities/T1/081_William·Haw.md"
   },
   {
-    "name": "082_John·derd",
-    "file": "entities/T1/082_John·derd.md"
-  },
-  {
-    "name": "083_George·juwye",
+    "name": "乔治·居维叶 Georges Cuvier",
     "file": "entities/T1/083_George·juwye.md"
   },
   {
-    "name": "084_jiaBill·Yib·Hayang",
+    "name": "贾迈勒丁·穆罕默德·阿尔-贾赫 Jābir ibn Hayyān",
     "file": "entities/T1/084_jiaBill·Yib·Hayang.md"
   },
   {
-    "name": "085_Robert·byier",
+    "name": "罗伯特·波义耳 Robert Boyle",
     "file": "entities/T1/085_Robert·byier.md"
   },
   {
-    "name": "086_s1g",
+    "name": "施一公 Shi Yigong",
     "file": "entities/T1/086_s1g.md"
   },
   {
-    "name": "087_yann",
+    "name": "颜宁 Yan Ning",
     "file": "entities/T1/087_yann.md"
   },
   {
-    "name": "088_qiankLi",
+    "name": "钱库里 Venkatraman Ramakrishnan",
     "file": "entities/T1/088_qiankLi.md"
   },
   {
-    "name": "089_Francis·Ande",
+    "name": "弗朗西斯·阿诺德 Frances Arnold",
     "file": "entities/T1/089_Francis·Ande.md"
   },
   {
-    "name": "090_John·gdNaov",
+    "name": "约翰·古迪纳夫 John Goodenough",
     "file": "entities/T1/090_John·gdNaov.md"
   },
   {
-    "name": "091_George·Smith",
+    "name": "乔治·史密斯 George Smith",
     "file": "entities/T1/091_George·Smith.md"
   },
   {
-    "name": "092_gRaygLi·wTe",
+    "name": "格雷戈里·温特 Gregory Winter",
     "file": "entities/T1/092_gRaygLi·wTe.md"
   },
   {
-    "name": "093_Ad·yTe",
+    "name": "阿达·约特 Ada Yonath",
     "file": "entities/T1/093_Ad·yTe.md"
   },
   {
-    "name": "094_lb·Kan",
+    "name": "鲁宾·卡恩 Ruben Kahn",
     "file": "entities/T1/094_lb·Kan.md"
   },
   {
-    "name": "095_Joseph·Liszt",
+    "name": "约瑟夫·李斯特 Joseph Lister",
     "file": "entities/T1/095_Joseph·Liszt.md"
   },
   {
-    "name": "096_amer·fsheer",
+    "name": "埃米尔·费舍尔 Emil Fischer",
     "file": "entities/T1/096_amer·fsheer.md"
   },
   {
-    "name": "097_Hermann·Keerb",
+    "name": "赫尔曼·科尔贝 Hermann Kolbe",
     "file": "entities/T1/097_Hermann·Keerb.md"
   },
   {
-    "name": "098_Henry·LexTel",
+    "name": "亨利·勒夏特列 Henry Le Chatelier",
     "file": "entities/T1/098_Henry·LexTel.md"
   },
   {
-    "name": "099_wKet·mer",
+    "name": "维克托·迈尔 Victor Meyer",
     "file": "entities/T1/099_wKet·mer.md"
   },
   {
-    "name": "100_August·kkLe",
+    "name": "奥古斯特·凯库勒 Friedrich August Kekulé",
     "file": "entities/T1/100_August·kkLe.md"
   },
   {
-    "name": "Huangziqing",
+    "name": "黄子卿",
     "file": "entities/T2/Huangziqing.md"
   }
 ]

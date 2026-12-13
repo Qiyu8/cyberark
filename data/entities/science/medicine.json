@@ -1,214 +1,210 @@
 [
   {
-    "name": "001_Mayo-Clinic",
+    "name": "梅奥诊所",
     "file": "top-hospitalsTop50/001_Mayo-Clinic.md"
   },
   {
-    "name": "002_Cleveland-Clinic",
+    "name": "克利夫兰诊所",
     "file": "top-hospitalsTop50/002_Cleveland-Clinic.md"
   },
   {
-    "name": "003_Massachusetts-General-Hospital",
+    "name": "马萨诸塞州总医院",
     "file": "top-hospitalsTop50/003_Massachusetts-General-Hospital.md"
   },
   {
-    "name": "004_Johns-Hopkins-Hospital",
+    "name": "约翰·霍普金斯医院",
     "file": "top-hospitalsTop50/004_Johns-Hopkins-Hospital.md"
   },
   {
-    "name": "005_Charite-Berlin",
+    "name": "夏里特医院",
     "file": "top-hospitalsTop50/005_Charite-Berlin.md"
   },
   {
-    "name": "006_Singapore-General-Hospital",
+    "name": "新加坡中央医院",
     "file": "top-hospitalsTop50/006_Singapore-General-Hospital.md"
   },
   {
-    "name": "007_Toronto-General-Hospital",
+    "name": "多伦多综合医院",
     "file": "top-hospitalsTop50/007_Toronto-General-Hospital.md"
   },
   {
-    "name": "008_Karolinska-University-Hospital",
+    "name": "卡罗林斯卡大学医院",
     "file": "top-hospitalsTop50/008_Karolinska-University-Hospital.md"
   },
   {
-    "name": "009_University-of-Tokyo-Hospital",
+    "name": "东京大学医学部附属医院",
     "file": "top-hospitalsTop50/009_University-of-Tokyo-Hospital.md"
   },
   {
-    "name": "010_Seoul-National-University-Hospital",
+    "name": "首尔大学医院",
     "file": "top-hospitalsTop50/010_Seoul-National-University-Hospital.md"
   },
   {
-    "name": "011_Beijing-Xiehe-Hospital",
+    "name": "北京协和医院",
     "file": "top-hospitalsTop50/011_Beijing-Xiehe-Hospital.md"
   },
   {
-    "name": "012_Royal-Melbourne-Hospital",
+    "name": "墨尔本皇家医院",
     "file": "top-hospitalsTop50/012_Royal-Melbourne-Hospital.md"
   },
   {
-    "name": "013_University-College-London-Hospital",
+    "name": "伦敦大学学院医院",
     "file": "top-hospitalsTop50/013_University-College-London-Hospital.md"
   },
   {
-    "name": "014_Stanford-Health-Care",
+    "name": "斯坦福医疗保健",
     "file": "top-hospitalsTop50/014_Stanford-Health-Care.md"
   },
   {
-    "name": "015_Hospital-of-the-University-of-Pennsylvania",
+    "name": "宾夕法尼亚大学医院",
     "file": "top-hospitalsTop50/015_Hospital-of-the-University-of-Pennsylvania.md"
   },
   {
-    "name": "016_New-York-Presbyterian-Hospital",
+    "name": "纽约长老会医院",
     "file": "top-hospitalsTop50/016_New-York-Presbyterian-Hospital.md"
   },
   {
-    "name": "017_Brigham-and-Womens-Hospital",
+    "name": "布莱根妇女医院",
     "file": "top-hospitalsTop50/017_Brigham-and-Womens-Hospital.md"
   },
   {
-    "name": "018_UCLA-Medical-Center",
+    "name": "加州大学洛杉矶分校医疗中心",
     "file": "top-hospitalsTop50/018_UCLA-Medical-Center.md"
   },
   {
-    "name": "019_Cedars-Sinai-Medical-Center",
+    "name": "西达赛奈医疗中心",
     "file": "top-hospitalsTop50/019_Cedars-Sinai-Medical-Center.md"
   },
   {
-    "name": "020_Mount-Sinai-Hospital",
+    "name": "西奈山医院",
     "file": "top-hospitalsTop50/020_Mount-Sinai-Hospital.md"
   },
   {
-    "name": "021_University-of-Michigan-Health",
+    "name": "密歇根大学健康系统",
     "file": "top-hospitalsTop50/021_University-of-Michigan-Health.md"
   },
   {
-    "name": "022_Hospitals-of-University-of-Pittsburgh",
+    "name": "匹兹堡大学医学中心",
     "file": "top-hospitalsTop50/022_Hospitals-of-University-of-Pittsburgh.md"
   },
   {
-    "name": "023_ Ottawa-Hospital",
+    "name": "渥太华医院",
     "file": "top-hospitalsTop50/023_ Ottawa-Hospital.md"
   },
   {
-    "name": "024_Heidelberg-University-Hospital",
+    "name": "海德堡大学医院",
     "file": "top-hospitalsTop50/024_Heidelberg-University-Hospital.md"
   },
   {
-    "name": "025_AP-HP-Hopaux-de-Paris",
+    "name": "巴黎公立医院集团",
     "file": "top-hospitalsTop50/025_AP-HP-Hopaux-de-Paris.md"
   },
   {
-    "name": "026_San-Francisco-General-Hospital",
+    "name": "旧金山总医院",
     "file": "top-hospitalsTop50/026_San-Francisco-General-Hospital.md"
   },
   {
-    "name": "027_St-Jude-Childrens-Research-Hospital",
+    "name": "圣朱德儿童研究医院",
     "file": "top-hospitalsTop50/027_St-Jude-Childrens-Research-Hospital.md"
   },
   {
-    "name": "028_Great-Ormond-Street-Hospital",
+    "name": "大奥蒙德街医院",
     "file": "top-hospitalsTop50/028_Great-Ormond-Street-Hospital.md"
   },
   {
-    "name": "029_Bumrungrad-International-Hospital",
+    "name": "曼谷康民国际医院",
     "file": "top-hospitalsTop50/029_Bumrungrad-International-Hospital.md"
   },
   {
-    "name": "030_Gleneagles-Hospital-Singapore",
+    "name": "新加坡鹰阁医院",
     "file": "top-hospitalsTop50/030_Gleneagles-Hospital-Singapore.md"
   },
   {
-    "name": "031_Asan-Medical-Center",
+    "name": "峨山医疗中心",
     "file": "top-hospitalsTop50/031_Asan-Medical-Center.md"
   },
   {
-    "name": "032_National-University-Hospital-Singapore",
+    "name": "新加坡国立大学医院",
     "file": "top-hospitalsTop50/032_National-University-Hospital-Singapore.md"
   },
   {
-    "name": "033_Ruijin-Hospital",
+    "name": "上海交通大学医学院附属瑞金医院",
     "file": "top-hospitalsTop50/033_Ruijin-Hospital.md"
   },
   {
-    "name": "034_Sirio-Libanes-Hospital",
+    "name": "叙利亚黎巴嫩医院",
     "file": "top-hospitalsTop50/034_Sirio-Libanes-Hospital.md"
   },
   {
-    "name": "035_Clinica-Alemana",
+    "name": "德国诊所",
     "file": "top-hospitalsTop50/035_Clinica-Alemana.md"
   },
   {
-    "name": "036_Mediclinic-City-Hospital",
+    "name": "医疗 City 医院",
     "file": "top-hospitalsTop50/036_Mediclinic-City-Hospital.md"
   },
   {
-    "name": "037_Sheba-Medical-Center",
+    "name": "舍巴医疗中心",
     "file": "top-hospitalsTop50/037_Sheba-Medical-Center.md"
   },
   {
-    "name": "038_University-of-Texas-MD-Anderson-Cancer-Center",
+    "name": "德州大学MD安德森癌症中心",
     "file": "top-hospitalsTop50/038_University-of-Texas-MD-Anderson-Cancer-Center.md"
   },
   {
-    "name": "039_Cleveland-Clinic-Abu-Dhabi",
+    "name": "克利夫兰诊所阿布扎比",
     "file": "top-hospitalsTop50/039_Cleveland-Clinic-Abu-Dhabi.md"
   },
   {
-    "name": "040_Apollo-Hospitals",
+    "name": "阿波罗医院",
     "file": "top-hospitalsTop50/040_Apollo-Hospitals.md"
   },
   {
-    "name": "041_Prince-Wales-Hospital",
+    "name": "威尔斯亲王医院",
     "file": "top-hospitalsTop50/041_Prince-Wales-Hospital.md"
   },
   {
-    "name": "042_Queen-Mary-Hospital",
+    "name": "玛丽医院",
     "file": "top-hospitalsTop50/042_Queen-Mary-Hospital.md"
   },
   {
-    "name": "043_Taipei-Veterans-General-Hospital",
+    "name": "台北荣民总医院",
     "file": "top-hospitalsTop50/043_Taipei-Veterans-General-Hospital.md"
   },
   {
-    "name": "044_National-Taiwan-University-Hospital",
+    "name": "台湾大学医学院附属医院",
     "file": "top-hospitalsTop50/044_National-Taiwan-University-Hospital.md"
   },
   {
-    "name": "045_Siriraj-Hospital",
+    "name": "西里拉医院",
     "file": "top-hospitalsTop50/045_Siriraj-Hospital.md"
   },
   {
-    "name": "046_Hospital-Kuala-Lumpur",
+    "name": "吉隆坡医院",
     "file": "top-hospitalsTop50/046_Hospital-Kuala-Lumpur.md"
   },
   {
-    "name": "047_Royal-Perth-Hospital",
+    "name": "珀斯皇家医院",
     "file": "top-hospitalsTop50/047_Royal-Perth-Hospital.md"
   },
   {
-    "name": "048_St-Vincents-Hospital-Melbourne",
+    "name": "墨尔本圣文森特医院",
     "file": "top-hospitalsTop50/048_St-Vincents-Hospital-Melbourne.md"
   },
   {
-    "name": "049_Christchurch-Hospital",
+    "name": "基督城医院",
     "file": "top-hospitalsTop50/049_Christchurch-Hospital.md"
   },
   {
-    "name": "050_Groote-Schuur-Hospital",
+    "name": "格鲁特舒尔医院",
     "file": "top-hospitalsTop50/050_Groote-Schuur-Hospital.md"
   },
   {
-    "name": "INDEX",
-    "file": "top-hospitalsTop50/INDEX.md"
-  },
-  {
-    "name": "duanzhizaizhishoushu",
+    "name": "断肢再植手术",
     "file": "entities/T1/duanzhizaizhishoushu.md"
   },
   {
-    "name": "yiIslandsushouciApplicationyutangUrinebing",
+    "name": "胰岛素首次用于糖尿病",
     "file": "entities/T1/yiIslandsushouciApplicationyutangUrinebing.md"
   }
 ]

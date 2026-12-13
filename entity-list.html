@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="赛博方舟典藏榜单：浏览该榜单下的全部实体。">
     <title>实体列表 - 赛博方舟</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -396,7 +397,7 @@
     let filteredEntities = [];  // 搜索过滤后的列表
     let enrichCache = new Map();// file → enriched data 缓存
     let currentPage = 1;
-    let catSlug = '', subSlug = '', fullSubSlug = '';
+    let catSlug = '', subSlug = '', fullSubSlug = '', childDirSlug = '';
     
     // 从 md 文本提取信息
     function extractFromMd(mdText, fileName) {
@@ -476,15 +477,8 @@
         
         const subParam = fullSubSlug;
 
-        // 特殊实体：如果有自定义 HTML 页面，则链接到该页面
-        let entityPageUrl;
-        const entityFile = entity.file || '';
-        if (entityFile === '01_nike_jdeMan.md') {
-            // 妮可·基德曼的自定义精美网页
-            entityPageUrl = buildMdPath(catSlug, subParam, '').replace(/[^/]+$/, '') + 'nicole-kidman.html';
-        } else {
-            entityPageUrl = buildEntityPageUrl(catSlug, subParam, entity.file);
-        }
+        // 专属 HTML 页面由 entity.html 按同名规则自动跳转
+        const entityPageUrl = buildEntityPageUrl(catSlug, subParam, entity.file);
 
         return `
             <div class="gallery-card" style="animation-delay:${delay}s"
@@ -666,7 +660,8 @@
             return;
         }
         
-        // 直接加载 nav-tree.json（不依赖 script.js 全局变量）
+        // 等待导航树加载（失败时再自行加载）
+        await (window.navTreeReady || Promise.resolve());
         let navData = window.navTree || [];
         if (!navData.length) {
             try {
@@ -693,12 +688,6 @@
         childDirSlug = isSubDirPath ? subSlug.split('/').slice(1).join('/') : '';
         fullSubSlug = subSlug; // 保存完整路径，供 buildCard 使用
 
-        // 将关键变量挂到 window，供全局函数 buildCard / renderGrid 访问
-        window._cyberArk = window._cyberArk || {};
-        window._cyberArk.catSlug = catSlug;
-        window._cyberArk.subSlug = subSlug;
-        window._cyberArk.childDirSlug = childDirSlug;
-
         // 如果是子目录路径，subSlug 修正为父级（用于查找 nav-tree 中的 subcategory）
         if (isSubDirPath) subSlug = parentSubSlug;
         
@@ -712,7 +701,13 @@
         
         // 更新页面标题和面包屑
         if (subcategory) {
-            titleEl.textContent = childDirSlug ? childDirSlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : subcategory.name;
+            const childEntry = childDirSlug
+                ? (subcategory.subcategories || []).find(c => c.slug === childDirSlug)
+                : null;
+            const childName = childEntry
+                ? childEntry.name
+                : (childDirSlug ? childDirSlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : '');
+            titleEl.textContent = childDirSlug ? childName : subcategory.name;
             descEl.textContent = childDirSlug 
                 ? `${subcategory.name} 的子榜单`
                 : (subcategory.description || `收录 ${subcategory.entityCount || 0} 件珍贵典藏`);
@@ -726,7 +721,7 @@
                 const subEl = document.getElementById('breadcrumbSub');
                 if (childDirSlug) {
                     // 三级面包屑：首页 / 分类 / 父子榜单 / 当前子榜单
-                    subEl.innerHTML = `<a href="${buildEntityListUrl(catSlug, parentSubSlug)}" style="color:#00d4ff;text-decoration:none;">${subcategory.name}</a> <span style="margin:0 10px;">›</span> <a href="${buildEntityListUrl(catSlug, fullSubSlug)}" style="color:#00d4ff;text-decoration:none;">${childDirSlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</a>`;
+                    subEl.innerHTML = `<a href="${buildEntityListUrl(catSlug, parentSubSlug)}" style="color:#00d4ff;text-decoration:none;">${subcategory.name}</a> <span style="margin:0 10px;">›</span> <a href="${buildEntityListUrl(catSlug, fullSubSlug)}" style="color:#00d4ff;text-decoration:none;">${childName}</a>`;
                 } else {
                     subEl.textContent = subcategory.name;
                 }
@@ -774,7 +769,7 @@
         //         (2) 实体 file 路径中的子目录（hasSubDirs，如 games > RPGgamesTop20）
         const navSubSubs = (subcategory && subcategory.subcategories) ? subcategory.subcategories : [];
         const fileSubDirMap = new Map();
-        if (subcategory && subcategory.hasSubDirs) {
+        if (subcategory && subcategory.hasSubDirs && navSubSubs.length === 0) {
             filteredEntities.forEach(e => {
                 const parts = e.file.split('/');
                 if (parts.length > 1) {
@@ -837,7 +832,8 @@
             }).join('');
             
             document.querySelector('.search-area').style.display = 'none';
-            descEl.textContent = `包含 ${allSubRankings.length} 个子榜单，共 ${filteredEntities.length} 个实体`;
+            const subTotal = allSubRankings.reduce((sum, sr) => sum + sr.count, 0);
+            descEl.textContent = `包含 ${allSubRankings.length} 个子榜单，共 ${subTotal} 个实体`;
             return;
         }
         

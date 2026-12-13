@@ -1,6 +1,5 @@
 # 新国家剧院（New National Theatre Tokyo）
 
-![新国家剧院](../images/015_新国家剧院.jpg)
 
 ## 简介
 

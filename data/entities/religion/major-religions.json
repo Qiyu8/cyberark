@@ -1,114 +1,114 @@
 [
   {
-    "name": "4102zhangj",
+    "name": "四十二章经",
     "file": "entities/T2/4102zhangj.md"
   },
   {
-    "name": "6dlunhui",
+    "name": "六道轮回",
     "file": "entities/T2/6dlunhui.md"
   },
   {
-    "name": "8zhengd",
+    "name": "八正道",
     "file": "entities/T2/8zhengd.md"
   },
   {
-    "name": "Amituof",
+    "name": "阿弥陀佛",
     "file": "entities/T2/Amituof.md"
   },
   {
-    "name": "Diamond-Sutra",
+    "name": "金刚经",
     "file": "entities/T1/Diamond-Sutra.md"
   },
   {
-    "name": "Heart-Sutra",
+    "name": "心经",
     "file": "entities/T1/Heart-Sutra.md"
   },
   {
-    "name": "SaintGeorge",
+    "name": "圣乔治",
     "file": "entities/T1/SaintGeorge.md"
   },
   {
-    "name": "SaintPeter",
+    "name": "圣彼得",
     "file": "entities/T1/SaintPeter.md"
   },
   {
-    "name": "Templesyinpus",
+    "name": "观世音菩萨",
     "file": "entities/T2/Templesyinpus.md"
   },
   {
-    "name": "dcangj",
+    "name": "地藏经",
     "file": "entities/T2/dcangj.md"
   },
   {
-    "name": "dcangpus",
+    "name": "地藏菩萨",
     "file": "entities/T2/dcangpus.md"
   },
   {
-    "name": "fangjige",
+    "name": "方济各（教皇）",
     "file": "entities/T1/fangjige.md"
   },
   {
-    "name": "fhj",
+    "name": "法华经",
     "file": "entities/T1/fhj.md"
   },
   {
-    "name": "hyanj",
+    "name": "华严经",
     "file": "entities/T1/hyanj.md"
   },
   {
-    "name": "jiaohfangjige",
+    "name": "教皇方济各",
     "file": "entities/T1/jiaohfangjige.md"
   },
   {
-    "name": "jiaohruowang2s",
+    "name": "教皇若望二世",
     "file": "entities/T2/jiaohruowang2s.md"
   },
   {
-    "name": "lengjiaj",
+    "name": "楞伽经",
     "file": "entities/T2/lengjiaj.md"
   },
   {
-    "name": "lengyanj",
+    "name": "楞严经",
     "file": "entities/T1/lengyanj.md"
   },
   {
-    "name": "mhanmode",
+    "name": "穆罕默德",
     "file": "entities/T1/mhanmode.md"
   },
   {
-    "name": "miLepus",
+    "name": "弥勒菩萨",
     "file": "entities/T2/miLepus.md"
   },
   {
-    "name": "niepan",
+    "name": "涅槃",
     "file": "entities/T2/niepan.md"
   },
   {
-    "name": "putixin",
+    "name": "菩提心",
     "file": "entities/T2/putixin.md"
   },
   {
-    "name": "pxianpus",
+    "name": "普贤菩萨",
     "file": "entities/T2/pxianpus.md"
   },
   {
-    "name": "shijiamoun",
+    "name": "释迦牟尼",
     "file": "entities/T1/shijiamoun.md"
   },
   {
-    "name": "wmjie",
+    "name": "维摩诘",
     "file": "entities/T2/wmjie.md"
   },
   {
-    "name": "wshupus",
+    "name": "文殊菩萨",
     "file": "entities/T2/wshupus.md"
   },
   {
-    "name": "yguobaoying",
+    "name": "因果报应",
     "file": "entities/T2/yguobaoying.md"
   },
   {
-    "name": "ysu",
+    "name": "耶稣",
     "file": "entities/T1/ysu.md"
   }
 ]

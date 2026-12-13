@@ -1,126 +1,122 @@
 [
   {
-    "name": "01-Enterprise",
+    "name": "企业号（USS Enterprise (CV-6)）",
     "file": "01-Enterprise.md"
   },
   {
-    "name": "02- Kitty-Hawk",
+    "name": "小鹰号（USS Kitty Hawk (CV-63)）",
     "file": "02- Kitty-Hawk.md"
   },
   {
-    "name": "03-nmzNo",
+    "name": "尼米兹号（USS Nimitz (CVN-68)）",
     "file": "03-nmzNo.md"
   },
   {
-    "name": "04-JayLaerde·fTeNo",
+    "name": "杰拉尔德·福特号（USS Gerald R. Ford (CVN-78)）",
     "file": "04-JayLaerde·fTeNo.md"
   },
   {
-    "name": "05-LuoNade·LigNo",
+    "name": "罗纳德·里根号（USS Ronald Reagan (CVN-76)）",
     "file": "05-LuoNade·LigNo.md"
   },
   {
-    "name": "06-CalvinSenNo",
+    "name": "卡尔文森号（USS Carl Vinson (CVN-70)）",
     "file": "06-CalvinSenNo.md"
   },
   {
-    "name": "07-liaonNo",
+    "name": "辽宁号（CNS Liaoning (CV-16)）",
     "file": "07-liaonNo.md"
   },
   {
-    "name": "08-MountaineNo",
+    "name": "山东号（CNS Shandong (CV-17)）",
     "file": "08-MountaineNo.md"
   },
   {
-    "name": "09-fjianNo",
+    "name": "福建号（CNS Fujian (CV-18)）",
     "file": "09-fjianNo.md"
   },
   {
-    "name": "10-kzniezuoovNo",
+    "name": "库兹涅佐夫号（Admiral Kuznetsov）",
     "file": "10-kzniezuoovNo.md"
   },
   {
-    "name": "11-YilishaBaifkNo",
+    "name": "伊丽莎白女王号（HMS Queen Elizabeth (R08)）",
     "file": "11-YilishaBaifkNo.md"
   },
   {
-    "name": "12-shenglNo",
+    "name": "胜利号（HMS Victorious (R38)）",
     "file": "12-shenglNo.md"
   },
   {
-    "name": "13-wudiNo",
+    "name": "无敌号（HMS Invincible (R05)）",
     "file": "13-wudiNo.md"
   },
   {
-    "name": "14-JiaergedaNo",
+    "name": "加尔各答号（INS Vikrant (R11)）",
     "file": "14-JiaergedaNo.md"
   },
   {
-    "name": "15-dGaoleNo",
+    "name": "戴高乐号（Charles de Gaulle (R91)）",
     "file": "15-dGaoleNo.md"
   },
   {
-    "name": "16-ZhongWayIslandNo",
+    "name": "中途岛号（USS Midway (CV-41)）",
     "file": "16-ZhongWayIslandNo.md"
   },
   {
-    "name": "17-xLuosfNo",
+    "name": "小罗斯福号（USS Theodore Roosevelt (CVN-71)）",
     "file": "17-xLuosfNo.md"
   },
   {
-    "name": "18-guangrongNo",
+    "name": "光荣号（Cavour (550)）",
     "file": "18-guangrongNo.md"
   },
   {
-    "name": "19-SaintPaulNo",
+    "name": "圣保罗号（NAeL São Paulo (A121)）",
     "file": "19-SaintPaulNo.md"
   },
   {
-    "name": "20-tyingNo",
+    "name": "天鹰号（ROKS Marado (LPH-6112)）",
     "file": "20-tyingNo.md"
   },
   {
-    "name": "21-asKesNo",
+    "name": "埃塞克斯号（USS Essex (CV-9)）",
     "file": "21-asKesNo.md"
   },
   {
-    "name": "22-yKeCityNo",
+    "name": "约克城号（USS Yorktown (CV-5)）",
     "file": "22-yKeCityNo.md"
   },
   {
-    "name": "23-xiangheNo",
+    "name": "翔鹤号（Japanese aircraft carrier Shōkaku）",
     "file": "23-xiangheNo.md"
   },
   {
-    "name": "24-chiCityNo",
+    "name": "赤城号（Japanese aircraft carrier Akagi）",
     "file": "24-chiCityNo.md"
   },
   {
-    "name": "25-baiyanjpNo",
+    "name": "百眼巨人号（HMS Argus (I49)）",
     "file": "25-baiyanjpNo.md"
   },
   {
-    "name": "26-fengxiangNo",
+    "name": "凤翔号（Japanese aircraft carrier Hōshō）",
     "file": "26-fengxiangNo.md"
   },
   {
-    "name": "27-John·KenndNo",
+    "name": "约翰·肯尼迪号（USS John F. Kennedy (CV-67)）",
     "file": "27-John·KenndNo.md"
   },
   {
-    "name": "28-wKeLamadtiyNo",
+    "name": "维克拉玛迪提亚号（INS Vikramaditya (R33)）",
     "file": "28-wKeLamadtiyNo.md"
   },
   {
-    "name": "29-angReruNo",
+    "name": "昂热茹号（PHA Dixmude (L9015)）",
     "file": "29-angReruNo.md"
   },
   {
-    "name": "30-njixingNo",
+    "name": "南极星号（USS America (LHA-6)）",
     "file": "30-njixingNo.md"
-  },
-  {
-    "name": "index",
-    "file": "index.md"
   }
 ]

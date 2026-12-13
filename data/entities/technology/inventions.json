@@ -1,402 +1,398 @@
 [
   {
-    "name": "001_lunzi",
+    "name": "轮子 Wheel",
     "file": "best-inventionsTop100/fundamental-inventions/001_lunzi.md"
   },
   {
-    "name": "002_yinshuashu",
+    "name": "印刷术 Printing Press",
     "file": "best-inventionsTop100/fundamental-inventions/002_yinshuashu.md"
   },
   {
-    "name": "003_zhizhang",
+    "name": "纸张 Paper",
     "file": "best-inventionsTop100/fundamental-inventions/003_zhizhang.md"
   },
   {
-    "name": "004_huoyao",
+    "name": "火药 Gunpowder",
     "file": "best-inventionsTop100/fundamental-inventions/004_huoyao.md"
   },
   {
-    "name": "005_zhinzhen",
+    "name": "指南针 Compass",
     "file": "best-inventionsTop100/fundamental-inventions/005_zhinzhen.md"
   },
   {
-    "name": "006_zaozhishu",
+    "name": "造纸术 Papermaking",
     "file": "best-inventionsTop100/fundamental-inventions/006_zaozhishu.md"
   },
   {
-    "name": "007_zhongbiao",
+    "name": "钟表 Mechanical Clock",
     "file": "best-inventionsTop100/fundamental-inventions/007_zhongbiao.md"
   },
   {
-    "name": "008_boli",
+    "name": "玻璃 Glass",
     "file": "best-inventionsTop100/fundamental-inventions/008_boli.md"
   },
   {
-    "name": "009_shuini",
+    "name": "水泥 Cement",
     "file": "best-inventionsTop100/fundamental-inventions/009_shuini.md"
   },
   {
-    "name": "010_luosi",
+    "name": "螺丝 Screw",
     "file": "best-inventionsTop100/fundamental-inventions/010_luosi.md"
   },
   {
-    "name": "011_chilun",
+    "name": "齿轮 Gear",
     "file": "best-inventionsTop100/fundamental-inventions/011_chilun.md"
   },
   {
-    "name": "012_li",
+    "name": "犁 Plow",
     "file": "best-inventionsTop100/fundamental-inventions/012_li.md"
   },
   {
-    "name": "013_taoq",
+    "name": "陶器 Pottery",
     "file": "best-inventionsTop100/fundamental-inventions/013_taoq.md"
   },
   {
-    "name": "014_SpinZhij",
+    "name": "纺织机 Spinning Wheel",
     "file": "best-inventionsTop100/fundamental-inventions/014_SpinZhij.md"
   },
   {
-    "name": "015_Currency",
+    "name": "货币 Currency",
     "file": "best-inventionsTop100/fundamental-inventions/015_Currency.md"
   },
   {
-    "name": "016_zhengqij",
+    "name": "蒸汽机 Steam Engine",
     "file": "best-inventionsTop100/industrial-inventions/016_zhengqij.md"
   },
   {
-    "name": "017_fangshaj",
+    "name": "纺纱机 Spinning Jenny",
     "file": "best-inventionsTop100/industrial-inventions/017_fangshaj.md"
   },
   {
-    "name": "018_Tiel",
+    "name": "铁路 Railway",
     "file": "best-inventionsTop100/industrial-inventions/018_Tiel.md"
   },
   {
-    "name": "019_dbao",
+    "name": "电报 Telegraph",
     "file": "best-inventionsTop100/industrial-inventions/019_dbao.md"
   },
   {
-    "name": "020_Photographyshu",
+    "name": "摄影术 Photography",
     "file": "best-inventionsTop100/industrial-inventions/020_Photographyshu.md"
   },
   {
-    "name": "021_fengrenj",
+    "name": "缝纫机 Sewing Machine",
     "file": "best-inventionsTop100/industrial-inventions/021_fengrenj.md"
   },
   {
-    "name": "022_GangTieyelian",
+    "name": "钢铁冶炼 Bessemer Process",
     "file": "best-inventionsTop100/industrial-inventions/022_GangTieyelian.md"
   },
   {
-    "name": "023_fadj",
+    "name": "发电机 Generator",
     "file": "best-inventionsTop100/industrial-inventions/023_fadj.md"
   },
   {
-    "name": "024_ddengpao",
+    "name": "电灯泡 Light Bulb",
     "file": "best-inventionsTop100/industrial-inventions/024_ddengpao.md"
   },
   {
-    "name": "025_dhua",
+    "name": "电话 Telephone",
     "file": "best-inventionsTop100/industrial-inventions/025_dhua.md"
   },
   {
-    "name": "026_nranj",
+    "name": "内燃机 Internal Combustion Engine",
     "file": "best-inventionsTop100/industrial-inventions/026_nranj.md"
   },
   {
-    "name": "027_automobiles",
+    "name": "汽车 Automobile",
     "file": "best-inventionsTop100/industrial-inventions/027_automobiles.md"
   },
   {
-    "name": "028_kongdiao",
+    "name": "空调 Air Conditioning",
     "file": "best-inventionsTop100/industrial-inventions/028_kongdiao.md"
   },
   {
-    "name": "029_TV",
+    "name": "电视 Television",
     "file": "best-inventionsTop100/industrial-inventions/029_TV.md"
   },
   {
-    "name": "030_hedStation",
+    "name": "核电站 Nuclear Power Plant",
     "file": "best-inventionsTop100/industrial-inventions/030_hedStation.md"
   },
   {
-    "name": "031_Crystaltiguan",
+    "name": "晶体管 Transistor",
     "file": "best-inventionsTop100/electronic-inventions/031_Crystaltiguan.md"
   },
   {
-    "name": "032_jichengdl",
+    "name": "集成电路 Integrated Circuit",
     "file": "best-inventionsTop100/electronic-inventions/032_jichengdl.md"
   },
   {
-    "name": "033_weichuliq",
+    "name": "微处理器 Microprocessor",
     "file": "best-inventionsTop100/electronic-inventions/033_weichuliq.md"
   },
   {
-    "name": "034_gepdnao",
+    "name": "个人电脑 Personal Computer",
     "file": "best-inventionsTop100/electronic-inventions/034_gepdnao.md"
   },
   {
-    "name": "035_zhinengshouj",
+    "name": "智能手机 Smartphone",
     "file": "best-inventionsTop100/electronic-inventions/035_zhinengshouj.md"
   },
   {
-    "name": "036_Lilizidchi",
+    "name": "锂离子电池 Lithium-ion Battery",
     "file": "best-inventionsTop100/electronic-inventions/036_Lilizidchi.md"
   },
   {
-    "name": "037_LED",
+    "name": "LED Light Emiting Diode",
     "file": "best-inventionsTop100/electronic-inventions/037_LED.md"
   },
   {
-    "name": "038_LiquidCrystalXianshiq",
+    "name": "液晶显示器 LCD",
     "file": "best-inventionsTop100/electronic-inventions/038_LiquidCrystalXianshiq.md"
   },
   {
-    "name": "039_OLED",
+    "name": "OLED Organic LED",
     "file": "best-inventionsTop100/electronic-inventions/039_OLED.md"
   },
   {
-    "name": "040_shancun",
+    "name": "闪存 Flash Memory",
     "file": "best-inventionsTop100/electronic-inventions/040_shancun.md"
   },
   {
-    "name": "041_Lanya",
+    "name": "蓝牙 Bluetooth",
     "file": "best-inventionsTop100/electronic-inventions/041_Lanya.md"
   },
   {
-    "name": "042_WiFi",
+    "name": "WiFi WiFi",
     "file": "best-inventionsTop100/electronic-inventions/042_WiFi.md"
   },
   {
-    "name": "043_USB",
+    "name": "USB Universal Serial Bus",
     "file": "best-inventionsTop100/electronic-inventions/043_USB.md"
   },
   {
-    "name": "044_GPS",
+    "name": "GPS Global Positioning System",
     "file": "best-inventionsTop100/electronic-inventions/044_GPS.md"
   },
   {
-    "name": "045_chuTouchScreen",
+    "name": "触摸屏 Touchscreen",
     "file": "best-inventionsTop100/electronic-inventions/045_chuTouchScreen.md"
   },
   {
-    "name": "046_hulianwang",
+    "name": "互联网 Internet",
     "file": "best-inventionsTop100/digital-inventions/046_hulianwang.md"
   },
   {
-    "name": "047_wanwwang",
+    "name": "万维网 World Wide Web",
     "file": "best-inventionsTop100/digital-inventions/047_wanwwang.md"
   },
   {
-    "name": "048_SearchsoYinEngine",
-    "file": "best-inventionsTop100/digital-inventions/048_SearchsoYinEngine.md"
-  },
-  {
-    "name": "049_dziyoujian",
+    "name": "电子邮件 Email",
     "file": "best-inventionsTop100/digital-inventions/049_dziyoujian.md"
   },
   {
-    "name": "050_shejiaowangluo",
+    "name": "社交网络 Social Network",
     "file": "best-inventionsTop100/digital-inventions/050_shejiaowangluo.md"
   },
   {
-    "name": "051_dziBusiness",
+    "name": "电子商务 E-commerce",
     "file": "best-inventionsTop100/digital-inventions/051_dziBusiness.md"
   },
   {
-    "name": "052_qukuailian",
+    "name": "区块链 Blockchain",
     "file": "best-inventionsTop100/digital-inventions/052_qukuailian.md"
   },
   {
-    "name": "053_yunjisuan",
+    "name": "云计算 Cloud Computing",
     "file": "best-inventionsTop100/digital-inventions/053_yunjisuan.md"
   },
   {
-    "name": "054_ai",
+    "name": "人工智能 Artificial Intelligence",
     "file": "best-inventionsTop100/digital-inventions/054_ai.md"
   },
   {
-    "name": "055_ML",
+    "name": "机器学习 Machine Learning",
     "file": "best-inventionsTop100/digital-inventions/055_ML.md"
   },
   {
-    "name": "056_Deep-Learning",
+    "name": "深度学习 Deep Learning",
     "file": "best-inventionsTop100/digital-inventions/056_Deep-Learning.md"
   },
   {
-    "name": "057_Dashuju",
+    "name": "大数据 Big Data",
     "file": "best-inventionsTop100/digital-inventions/057_Dashuju.md"
   },
   {
-    "name": "058_wulianwang",
+    "name": "物联网 Internet of Things",
     "file": "best-inventionsTop100/digital-inventions/058_wulianwang.md"
   },
   {
-    "name": "059_xunixshi",
+    "name": "虚拟现实 Virtual Reality",
     "file": "best-inventionsTop100/digital-inventions/059_xunixshi.md"
   },
   {
-    "name": "060_3Ddayin",
+    "name": "3D打印 3D Printing",
     "file": "best-inventionsTop100/digital-inventions/060_3Ddayin.md"
   },
   {
-    "name": "061_qingmeisu",
+    "name": "青霉素 Penicilin",
     "file": "best-inventionsTop100/medical-inventions/061_qingmeisu.md"
   },
   {
-    "name": "062_yimiao",
+    "name": "疫苗 Vaccine",
     "file": "best-inventionsTop100/medical-inventions/062_yimiao.md"
   },
   {
-    "name": "063_mazuishu",
+    "name": "麻醉术 Anesthesia",
     "file": "best-inventionsTop100/medical-inventions/063_mazuishu.md"
   },
   {
-    "name": "064_Xguang",
+    "name": "X光 X-ray",
     "file": "best-inventionsTop100/medical-inventions/064_Xguang.md"
   },
   {
-    "name": "065_hecigongzhen",
+    "name": "核磁共振 MRI",
     "file": "best-inventionsTop100/medical-inventions/065_hecigongzhen.md"
   },
   {
-    "name": "066_xinzangqiboq",
+    "name": "心脏起搏器 Pacemaker",
     "file": "best-inventionsTop100/medical-inventions/066_xinzangqiboq.md"
   },
   {
-    "name": "067_pgongShen（PermeableXij）",
+    "name": "人工肾（透析机） Dialyis Machine",
     "file": "best-inventionsTop100/medical-inventions/067_pgongShen（PermeableXij）.md"
   },
   {
-    "name": "068_shiguanBabyer",
+    "name": "试管婴儿 IVF",
     "file": "best-inventionsTop100/medical-inventions/068_shiguanBabyer.md"
   },
   {
-    "name": "069_jycxu",
+    "name": "基因测序 DNA Sequencing",
     "file": "best-inventionsTop100/medical-inventions/069_jycxu.md"
   },
   {
-    "name": "070_CRISPRjybianji",
+    "name": "CRISPR基因编辑 CRISPR-Cas9",
     "file": "best-inventionsTop100/medical-inventions/070_CRISPRjybianji.md"
   },
   {
-    "name": "071_yiIslandsu",
+    "name": "胰岛素 Insulin",
     "file": "best-inventionsTop100/medical-inventions/071_yiIslandsu.md"
   },
   {
-    "name": "072_oralContraceptiveyao",
+    "name": "口服避孕药 Oral Contraceptive Pil",
     "file": "best-inventionsTop100/medical-inventions/072_oralContraceptiveyao.md"
   },
   {
-    "name": "073_yanJing",
+    "name": "眼镜 Eyeglasses",
     "file": "best-inventionsTop100/medical-inventions/073_yanJing.md"
   },
   {
-    "name": "074_jiazhi",
+    "name": "假肢 Prosthetic Limb",
     "file": "best-inventionsTop100/medical-inventions/074_jiazhi.md"
   },
   {
-    "name": "075_xishouxiaodu",
+    "name": "洗手消毒 Hand Disinfection",
     "file": "best-inventionsTop100/medical-inventions/075_xishouxiaodu.md"
   },
   {
-    "name": "076_feij",
+    "name": "飞机 Airplane",
     "file": "best-inventionsTop100/transport-inventions/076_feij.md"
   },
   {
-    "name": "077_zhishengj",
+    "name": "直升机 Helicopter",
     "file": "best-inventionsTop100/transport-inventions/077_zhishengj.md"
   },
   {
-    "name": "078_huojian",
+    "name": "火箭 Rocket",
     "file": "best-inventionsTop100/transport-inventions/078_huojian.md"
   },
   {
-    "name": "079_pzaoweixing",
+    "name": "人造卫星 Satelite",
     "file": "best-inventionsTop100/transport-inventions/079_pzaoweixing.md"
   },
   {
-    "name": "080_kongjianStation",
+    "name": "空间站 Space Station",
     "file": "best-inventionsTop100/transport-inventions/080_kongjianStation.md"
   },
   {
-    "name": "081_dTie",
+    "name": "地铁 Subway",
     "file": "best-inventionsTop100/transport-inventions/081_dTie.md"
   },
   {
-    "name": "082_lunchuan",
+    "name": "轮船 Steamship",
     "file": "best-inventionsTop100/transport-inventions/082_lunchuan.md"
   },
   {
-    "name": "083_zixingc",
+    "name": "自行车 Bicycle",
     "file": "best-inventionsTop100/transport-inventions/083_zixingc.md"
   },
   {
-    "name": "084_mtc",
+    "name": "摩托车 Motorcycle",
     "file": "best-inventionsTop100/transport-inventions/084_mtc.md"
   },
   {
-    "name": "085_Gaosugl",
+    "name": "高速公路 Highway",
     "file": "best-inventionsTop100/transport-inventions/085_Gaosugl.md"
   },
   {
-    "name": "086_liangzijisuanj",
+    "name": "量子计算机 Quantum Computer",
     "file": "best-inventionsTop100/modern-technology/086_liangzijisuanj.md"
   },
   {
-    "name": "087_NamTechnology",
+    "name": "纳米技术 Nanotechnology",
     "file": "best-inventionsTop100/modern-technology/087_NamTechnology.md"
   },
   {
-    "name": "088_kezaishengnengyuan",
+    "name": "可再生能源 Renewable Energy",
     "file": "best-inventionsTop100/modern-technology/088_kezaishengnengyuan.md"
   },
   {
-    "name": "089_taiyangnengban",
+    "name": "太阳能板 Solar Panel",
     "file": "best-inventionsTop100/modern-technology/089_taiyangnengban.md"
   },
   {
-    "name": "090_fenglifadj",
+    "name": "风力发电机 Wind Turbine",
     "file": "best-inventionsTop100/modern-technology/090_fenglifadj.md"
   },
   {
-    "name": "091_wupj",
+    "name": "无人机 Drone",
     "file": "best-inventionsTop100/modern-technology/091_wupj.md"
   },
   {
-    "name": "092_jqp",
+    "name": "机器人 Robot",
     "file": "best-inventionsTop100/modern-technology/092_jqp.md"
   },
   {
-    "name": "093_autodriving",
+    "name": "自动驾驶 Autonomous Driving",
     "file": "best-inventionsTop100/modern-technology/093_autodriving.md"
   },
   {
-    "name": "094_5G",
+    "name": "5G 5G",
     "file": "best-inventionsTop100/modern-technology/094_5G.md"
   },
   {
-    "name": "095_liangzitongxin",
+    "name": "量子通信 Quantum Communication",
     "file": "best-inventionsTop100/modern-technology/095_liangzitongxin.md"
   },
   {
-    "name": "096_naojjiekou",
+    "name": "脑机接口 Brain-Computer Interface",
     "file": "best-inventionsTop100/modern-technology/096_naojjiekou.md"
   },
   {
-    "name": "097_hejubian",
+    "name": "核聚变 Nuclear Fusion",
     "file": "best-inventionsTop100/modern-technology/097_hejubian.md"
   },
   {
-    "name": "098_smoOlefin",
+    "name": "石墨烯 Graphene",
     "file": "best-inventionsTop100/modern-technology/098_smoOlefin.md"
   },
   {
-    "name": "099_mRNAyimiao",
+    "name": "mRNA疫苗 mRNA Vaccine",
     "file": "best-inventionsTop100/modern-technology/099_mRNAyimiao.md"
   },
   {
-    "name": "100_yuanyuzhou",
+    "name": "元宇宙 Metaverse",
     "file": "best-inventionsTop100/modern-technology/100_yuanyuzhou.md"
   }
 ]

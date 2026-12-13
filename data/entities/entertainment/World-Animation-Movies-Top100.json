@@ -1,402 +1,402 @@
 [
   {
-    "name": "001_Lion-King",
+    "name": "狮子王 The Lion King",
     "file": "Disney-Animation-Movies/001_Lion-King.md"
   },
   {
-    "name": "002_bingxueqyuan",
+    "name": "冰雪奇缘 Frozen",
     "file": "Disney-Animation-Movies/002_bingxueqyuan.md"
   },
   {
-    "name": "003_chaopzongdongyuan",
+    "name": "超人总动员 The Incredibles",
     "file": "Disney-Animation-Movies/003_chaopzongdongyuan.md"
   },
   {
-    "name": "004_Seadizongdongyuan",
+    "name": "海底总动员 Finding Nemo",
     "file": "Disney-Animation-Movies/004_Seadizongdongyuan.md"
   },
   {
-    "name": "005_wanjuzongdongyuan",
+    "name": "玩具总动员 Toy Story",
     "file": "Disney-Animation-Movies/005_wanjuzongdongyuan.md"
   },
   {
-    "name": "006_xunmenghuanyouji",
+    "name": "寻梦环游记 Coco",
     "file": "Disney-Animation-Movies/006_xunmenghuanyouji.md"
   },
   {
-    "name": "007_feiwuhuanyouji",
+    "name": "飞屋环游记 Up",
     "file": "Disney-Animation-Movies/007_feiwuhuanyouji.md"
   },
   {
-    "name": "008_MadAnimalCity",
+    "name": "疯狂动物城 Zootopia",
     "file": "Disney-Animation-Movies/008_MadAnimalCity.md"
   },
   {
-    "name": "009_Oceanqyuan",
+    "name": "海洋奇缘 Moana",
     "file": "Disney-Animation-Movies/009_Oceanqyuan.md"
   },
   {
-    "name": "010_mfyuyeshou",
+    "name": "美女与野兽 Beauty and the Beast",
     "file": "Disney-Animation-Movies/010_mfyuyeshou.md"
   },
   {
-    "name": "011_ALad",
+    "name": "阿拉丁 Aladdin",
     "file": "Disney-Animation-Movies/011_ALad.md"
   },
   {
-    "name": "012_xmpyu",
+    "name": "小美人鱼 The Litle Mermaid",
     "file": "Disney-Animation-Movies/012_xmpyu.md"
   },
   {
-    "name": "013_shuimp",
+    "name": "睡美人 Sleeping Beauty",
     "file": "Disney-Animation-Movies/013_shuimp.md"
   },
   {
-    "name": "014_Huiguniang",
+    "name": "灰姑娘 Cinderella",
     "file": "Disney-Animation-Movies/014_Huiguniang.md"
   },
   {
-    "name": "015_xfeixiang",
+    "name": "小飞象 Dumbo",
     "file": "Disney-Animation-Movies/015_xfeixiang.md"
   },
   {
-    "name": "016_Fantasia",
+    "name": "幻想曲 Fantasia",
     "file": "Disney-Animation-Movies/016_Fantasia.md"
   },
   {
-    "name": "017_xiadaoPrinceLuobh",
+    "name": "侠盗王子罗宾汉 Robin Hood",
     "file": "Disney-Animation-Movies/017_xiadaoPrinceLuobh.md"
   },
   {
-    "name": "018_huliyulieDog",
+    "name": "狐狸与猎狗 The Fox and the Hound",
     "file": "Disney-Animation-Movies/018_huliyulieDog.md"
   },
   {
-    "name": "019_jiunanxyxiong",
+    "name": "救难小英雄 The Rescuers",
     "file": "Disney-Animation-Movies/019_jiunanxyxiong.md"
   },
   {
-    "name": "020_xingjbaob",
+    "name": "星际宝贝 Lilo & Stitch",
     "file": "Disney-Animation-Movies/020_xingjbaob.md"
   },
   {
-    "name": "021_mofaqyuan",
+    "name": "魔发奇缘 Tangled",
     "file": "Disney-Animation-Movies/021_mofaqyuan.md"
   },
   {
-    "name": "022_wudipoHuaik",
+    "name": "无敌破坏王 Wreck-It Ralph",
     "file": "Disney-Animation-Movies/022_wudipoHuaik.md"
   },
   {
-    "name": "023_MadyuanBeginningp",
+    "name": "疯狂原始人 The Croods",
     "file": "Disney-Animation-Movies/023_MadyuanBeginningp.md"
   },
   {
-    "name": "024_xunlongGaoshou",
+    "name": "驯龙高手 How to Train Your Dragon",
     "file": "Disney-Animation-Movies/024_xunlongGaoshou.md"
   },
   {
-    "name": "025_Kung-Fuxiongmao",
+    "name": "功夫熊猫 Kung Fu Panda",
     "file": "Disney-Animation-Movies/025_Kung-Fuxiongmao.md"
   },
   {
-    "name": "026_guaiwushilKe",
+    "name": "怪物史莱克 Shrek",
     "file": "Disney-Animation-Movies/026_guaiwushilKe.md"
   },
   {
-    "name": "027_mdJiasJia",
+    "name": "马达加斯加 Madagascar",
     "file": "Disney-Animation-Movies/027_mdJiasJia.md"
   },
   {
-    "name": "028_GlacierEra",
+    "name": "冰川时代 Ice Age",
     "file": "Disney-Animation-Movies/028_GlacierEra.md"
   },
   {
-    "name": "029_LiyDamaoxian",
+    "name": "里约大冒险 Rio",
     "file": "Disney-Animation-Movies/029_LiyDamaoxian.md"
   },
   {
-    "name": "030_Kuaile'sDajiao",
+    "name": "快乐的大脚 Happy Feet",
     "file": "Disney-Animation-Movies/030_Kuaile'sDajiao.md"
   },
   {
-    "name": "031_wli",
+    "name": "瓦力 WALL-E",
     "file": "Pixar-Animation-Movies/031_wli.md"
   },
   {
-    "name": "032_sczongdongyuan",
+    "name": "赛车总动员 Cars",
     "file": "Pixar-Animation-Movies/032_sczongdongyuan.md"
   },
   {
-    "name": "033_liaolishuk",
+    "name": "料理鼠王 Ratatouille",
     "file": "Pixar-Animation-Movies/033_liaolishuk.md"
   },
   {
-    "name": "034_yongganLegend",
+    "name": "勇敢传说 Brave",
     "file": "Pixar-Animation-Movies/034_yongganLegend.md"
   },
   {
-    "name": "035_konglongdj",
+    "name": "恐龙当家 The Good Dinosaur",
     "file": "Pixar-Animation-Movies/035_konglongdj.md"
   },
   {
-    "name": "036_xinlingqlv",
+    "name": "心灵奇旅 Soul",
     "file": "Pixar-Animation-Movies/036_xinlingqlv.md"
   },
   {
-    "name": "037_xDayyouqingt",
+    "name": "夏日友晴天 Luca",
     "file": "Pixar-Animation-Movies/037_xDayyouqingt.md"
   },
   {
-    "name": "038_qingchunbianxingji",
+    "name": "青春变形记 Turning Red",
     "file": "Pixar-Animation-Movies/038_qingchunbianxingji.md"
   },
   {
-    "name": "039_guangYearzhengc",
+    "name": "光年正传 Lightyear",
     "file": "Pixar-Animation-Movies/039_guangYearzhengc.md"
   },
   {
-    "name": "040_yuansuCityCity",
+    "name": "元素城市 Elemental",
     "file": "Pixar-Animation-Movies/040_yuansuCityCity.md"
   },
   {
-    "name": "041_Hongzhu",
+    "name": "红猪 Porco Rosso",
     "file": "Pixar-Animation-Movies/041_Hongzhu.md"
   },
   {
-    "name": "042_Haer'syidongCityFort",
+    "name": "哈尔的移动城堡",
     "file": "Pixar-Animation-Movies/042_Haer'syidongCityFort.md"
   },
   {
-    "name": "043_xuanyashang'sbniu",
+    "name": "悬崖上的波妞",
     "file": "Pixar-Animation-Movies/043_xuanyashang'sbniu.md"
   },
   {
-    "name": "044_qifengle",
+    "name": "起风了",
     "file": "Pixar-Animation-Movies/044_qifengle.md"
   },
   {
-    "name": "045_nixianghuochuzenyang'spsheng",
+    "name": "你想活出怎样的人生",
     "file": "Pixar-Animation-Movies/045_nixianghuochuzenyang'spsheng.md"
   },
   {
-    "name": "046_tkongzhiCity",
+    "name": "天空之城 Laputa: Castle in the Sky",
     "file": "Pixar-Animation-Movies/046_tkongzhiCity.md"
   },
   {
-    "name": "047_fengzhigu",
+    "name": "风之谷 Nausicaä of the Valley of the Wind",
     "file": "Pixar-Animation-Movies/047_fengzhigu.md"
   },
   {
-    "name": "048_longmao",
+    "name": "龙猫 My Neighbor Totoro",
     "file": "Pixar-Animation-Movies/048_longmao.md"
   },
   {
-    "name": "049_mofzjibian",
+    "name": "魔女宅急便",
     "file": "Pixar-Animation-Movies/049_mofzjibian.md"
   },
   {
-    "name": "050_qianyuqianxun",
+    "name": "千与千寻 Spirited Away",
     "file": "Pixar-Animation-Movies/050_qianyuqianxun.md"
   },
   {
-    "name": "051_ni'smingzi",
+    "name": "你的名字。 Your Name",
     "file": "Japanese-Animation-Movies/051_ni'smingzi.md"
   },
   {
-    "name": "052_tqizhizi",
+    "name": "天气之子 Weathering with You",
     "file": "Japanese-Animation-Movies/052_tqizhizi.md"
   },
   {
-    "name": "053_Lingyazhilv",
+    "name": "铃芽之旅 Suzume",
     "file": "Japanese-Animation-Movies/053_Lingyazhilv.md"
   },
   {
-    "name": "054_chuanyueHourkong'sShaof",
+    "name": "穿越时空的少女",
     "file": "Japanese-Animation-Movies/054_chuanyueHourkong'sShaof.md"
   },
   {
-    "name": "055_xDayDazuozhan",
+    "name": "夏日大作战 Summer Wars",
     "file": "Japanese-Animation-Movies/055_xDayDazuozhan.md"
   },
   {
-    "name": "056_Future'sFuture",
+    "name": "未来的未来 Mirai",
     "file": "Japanese-Animation-Movies/056_Future'sFuture.md"
   },
   {
-    "name": "057_longyuquebanPrincess",
+    "name": "龙与雀斑公主 Belle",
     "file": "Japanese-Animation-Movies/057_longyuquebanPrincess.md"
   },
   {
-    "name": "058_Ghost-in-Shell",
+    "name": "攻壳机动队 Ghost in the Shell",
     "file": "Japanese-Animation-Movies/058_Ghost-in-Shell.md"
   },
   {
-    "name": "059_AjLa",
+    "name": "阿基拉 AKIRA",
     "file": "Japanese-Animation-Movies/059_AjLa.md"
   },
   {
-    "name": "060_plang",
+    "name": "人狼 Jin-Roh",
     "file": "Japanese-Animation-Movies/060_plang.md"
   },
   {
-    "name": "061_jdongjingcha",
+    "name": "机动警察 Patlabor",
     "file": "Japanese-Animation-Movies/061_jdongjingcha.md"
   },
   {
-    "name": "062_xingzhisheng",
+    "name": "星之声 Voices of a Distant Star",
     "file": "Japanese-Animation-Movies/062_xingzhisheng.md"
   },
   {
-    "name": "063_yunzhibiduan",
+    "name": "云之彼端，约定的地方",
     "file": "Japanese-Animation-Movies/063_yunzhibiduan.md"
   },
   {
-    "name": "064_yanyuzhiting",
+    "name": "言语之庭 The Garden of Words",
     "file": "Japanese-Animation-Movies/064_yanyuzhiting.md"
   },
   {
-    "name": "065_siwangbiji",
+    "name": "死亡笔记 DEATH NOTE",
     "file": "Japanese-Animation-Movies/065_siwangbiji.md"
   },
   {
-    "name": "066_yhun",
+    "name": "银魂 Final",
     "file": "Japanese-Animation-Movies/066_yhun.md"
   },
   {
-    "name": "067_zhoushuhuizhan0",
+    "name": "咒术回战0",
     "file": "Japanese-Animation-Movies/067_zhoushuhuizhan0.md"
   },
   {
-    "name": "068_guimiezhirenInfinitylcpian",
+    "name": "鬼灭之刃：无限列车篇",
     "file": "Japanese-Animation-Movies/068_guimiezhirenInfinitylcpian.md"
   },
   {
-    "name": "069_guimiezhirenInfinitylcpian3D",
+    "name": "鬼灭之刃：无限列车篇 3D",
     "file": "Japanese-Animation-Movies/069_guimiezhirenInfinitylcpian3D.md"
   },
   {
-    "name": "070_mingzhentken",
+    "name": "名侦探柯南：绯色的弹丸",
     "file": "Japanese-Animation-Movies/070_mingzhentken.md"
   },
   {
-    "name": "071_SeazeiksTowerde",
+    "name": "海贼王：斯塔德篇",
     "file": "Japanese-Animation-Movies/071_SeazeiksTowerde.md"
   },
   {
-    "name": "072_jinji'sjp",
+    "name": "进击的巨人：编年史",
     "file": "Japanese-Animation-Movies/072_jinji'sjp.md"
   },
   {
-    "name": "073_Tokyocanzhong",
+    "name": "东京喰种 JACK",
     "file": "Japanese-Animation-Movies/073_Tokyocanzhong.md"
   },
   {
-    "name": "074_xinlicliangzhe",
+    "name": "心理测量者：SS篇",
     "file": "Japanese-Animation-Movies/074_xinlicliangzhe.md"
   },
   {
-    "name": "075_Code Geass",
+    "name": "Code Geass 复活的鲁路修",
     "file": "Japanese-Animation-Movies/075_Code Geass.md"
   },
   {
-    "name": "076_jdongzhansGaod",
+    "name": "机动战士高达：闪光的哈萨维",
     "file": "Japanese-Animation-Movies/076_jdongzhansGaod.md"
   },
   {
-    "name": "077_yhun",
+    "name": "银魂 THE FINAL",
     "file": "Japanese-Animation-Movies/077_yhun.md"
   },
   {
-    "name": "078_guanlanGaoshou",
+    "name": "灌篮高手 THE FIRST SLAM DUNK",
     "file": "Japanese-Animation-Movies/078_guanlanGaoshou.md"
   },
   {
-    "name": "079_ni'smingziling1mian",
+    "name": "你的名字。另一面",
     "file": "Japanese-Animation-Movies/079_ni'smingziling1mian.md"
   },
   {
-    "name": "080_tqizhiziling1mian",
+    "name": "天气之子。另一面",
     "file": "Japanese-Animation-Movies/080_tqizhiziling1mian.md"
   },
   {
-    "name": "081_DanaotPalace",
+    "name": "大闹天宫 The Monkey King",
     "file": "Chinese-Animation-Movies/081_DanaotPalace.md"
   },
   {
-    "name": "082_nezhanaoSea",
+    "name": "哪吒闹海 Nezha Conquers the Dragon King",
     "file": "Chinese-Animation-Movies/082_nezhanaoSea.md"
   },
   {
-    "name": "083_tsqtan",
+    "name": "天书奇谭",
     "file": "Chinese-Animation-Movies/083_tsqtan.md"
   },
   {
-    "name": "084_baoliandeng",
+    "name": "宝莲灯 Lotus Lantern",
     "file": "Chinese-Animation-Movies/084_baoliandeng.md"
   },
   {
-    "name": "085_nezhazhimotongjiangs",
+    "name": "哪吒之魔童降世 Ne Zha",
     "file": "Chinese-Animation-Movies/085_nezhazhimotongjiangs.md"
   },
   {
-    "name": "086_jiangziya",
+    "name": "姜子牙",
     "file": "Chinese-Animation-Movies/086_jiangziya.md"
   },
   {
-    "name": "087_ShenSea",
+    "name": "深海 Deep Sea",
     "file": "Chinese-Animation-Movies/087_ShenSea.md"
   },
   {
-    "name": "088_DaSaintguilai",
+    "name": "西游记之大圣归来",
     "file": "Chinese-Animation-Movies/088_DaSaintguilai.md"
   },
   {
-    "name": "089_DayuSeatang",
+    "name": "大鱼海棠 Big Fish & Begonia",
     "file": "Chinese-Animation-Movies/089_DayuSeatang.md"
   },
   {
-    "name": "090_Baisheyuanqi",
+    "name": "白蛇：缘起 White Snake",
     "file": "Chinese-Animation-Movies/090_Baisheyuanqi.md"
   },
   {
-    "name": "091_Baishe2qingshejieqi",
+    "name": "白蛇2：青蛇劫起",
     "file": "Chinese-Animation-Movies/091_Baishe2qingshejieqi.md"
   },
   {
-    "name": "092_Xinsbangyangyi",
+    "name": "新神榜：杨戬",
     "file": "Chinese-Animation-Movies/092_Xinsbangyangyi.md"
   },
   {
-    "name": "093_LeovilleShaoYear",
+    "name": "雄狮少年",
     "file": "Chinese-Animation-Movies/093_LeovilleShaoYear.md"
   },
   {
-    "name": "094_LuoxHeizhanji",
+    "name": "罗小黑战记 The Legend of Hei",
     "file": "Chinese-Animation-Movies/094_LuoxHeizhanji.md"
   },
   {
-    "name": "095_qinHourMingMonthzhilongtengwanLi",
+    "name": "秦时明月之龙腾万里",
     "file": "Chinese-Animation-Movies/095_qinHourMingMonthzhilongtengwanLi.md"
   },
   {
-    "name": "096_fengyuzhou",
+    "name": "风语咒",
     "file": "Chinese-Animation-Movies/096_fengyuzhou.md"
   },
   {
-    "name": "097_MooreEstate",
+    "name": "摩尔庄园",
     "file": "Chinese-Animation-Movies/097_MooreEstate.md"
   },
   {
-    "name": "098_xiyangyangyuHuitailang",
+    "name": "喜羊羊与灰太狼之牛气冲天",
     "file": "Chinese-Animation-Movies/098_xiyangyangyuHuitailang.md"
   },
   {
-    "name": "099_xiongchumei",
+    "name": "熊出没之夺宝熊兵",
     "file": "Chinese-Animation-Movies/099_xiongchumei.md"
   },
   {
-    "name": "100_ChangAn3wanLi",
+    "name": "长安三万里",
     "file": "Chinese-Animation-Movies/100_ChangAn3wanLi.md"
   }
 ]

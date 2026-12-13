@@ -1,182 +1,174 @@
 [
   {
-    "name": "001_Mauna-Kea-Observatory",
+    "name": "莫纳克亚天文台",
     "file": "famous-observatoriesTop20/001_Mauna-Kea-Observatory.md"
   },
   {
-    "name": "001_Zeiss-Planetarium",
+    "name": "蔡司天文馆",
     "file": "top-planetariumsTop20/001_Zeiss-Planetarium.md"
   },
   {
-    "name": "002_Hayden-Planetarium",
+    "name": "海登天文馆",
     "file": "top-planetariumsTop20/002_Hayden-Planetarium.md"
   },
   {
-    "name": "002_W.-M.-Keck-Observatory",
+    "name": "凯克天文台",
     "file": "famous-observatoriesTop20/002_W.-M.-Keck-Observatory.md"
   },
   {
-    "name": "003_Griffith-Observatory-Planetarium",
+    "name": "格里菲斯天文台天文馆",
     "file": "top-planetariumsTop20/003_Griffith-Observatory-Planetarium.md"
   },
   {
-    "name": "003_Very-Large-Telescope",
+    "name": "甚大望远镜",
     "file": "famous-observatoriesTop20/003_Very-Large-Telescope.md"
   },
   {
-    "name": "004_Arecibo-Observatory",
+    "name": "阿雷西博天文台",
     "file": "famous-observatoriesTop20/004_Arecibo-Observatory.md"
   },
   {
-    "name": "004_Nagoya-City-Science-Museum-Planetarium",
+    "name": "名古屋市科学馆天文馆",
     "file": "top-planetariumsTop20/004_Nagoya-City-Science-Museum-Planetarium.md"
   },
   {
-    "name": "005_Royal-Greenwich-Observatory",
+    "name": "格林威治皇家天文台",
     "file": "famous-observatoriesTop20/005_Royal-Greenwich-Observatory.md"
   },
   {
-    "name": "005_Shanghai-Astronomy-Museum",
+    "name": "上海天文馆",
     "file": "top-planetariumsTop20/005_Shanghai-Astronomy-Museum.md"
   },
   {
-    "name": "006_Beijing-Planetarium",
+    "name": "北京天文馆",
     "file": "top-planetariumsTop20/006_Beijing-Planetarium.md"
   },
   {
-    "name": "006_Palomar-Observatory",
+    "name": "帕洛马天文台",
     "file": "famous-observatoriesTop20/006_Palomar-Observatory.md"
   },
   {
-    "name": "007_Hubble-Space-Telescope",
+    "name": "哈勃太空望远镜",
     "file": "famous-observatoriesTop20/007_Hubble-Space-Telescope.md"
   },
   {
-    "name": "007_Paris-Planetarium",
+    "name": "巴黎天文馆",
     "file": "top-planetariumsTop20/007_Paris-Planetarium.md"
   },
   {
-    "name": "008_James-Webb-Space-Telescope",
+    "name": "詹姆斯·韦伯太空望远镜",
     "file": "famous-observatoriesTop20/008_James-Webb-Space-Telescope.md"
   },
   {
-    "name": "008_London-Planetarium",
+    "name": "伦敦天文馆",
     "file": "top-planetariumsTop20/008_London-Planetarium.md"
   },
   {
-    "name": "009_Atacama-Large-Millimeter-Array",
+    "name": "阿塔卡马大型毫米波阵列",
     "file": "famous-observatoriesTop20/009_Atacama-Large-Millimeter-Array.md"
   },
   {
-    "name": "009_Moscow-Planetarium",
+    "name": "莫斯科天文馆",
     "file": "top-planetariumsTop20/009_Moscow-Planetarium.md"
   },
   {
-    "name": "010_Chandra-X-ray-Observatory",
+    "name": "钱德拉X射线天文台",
     "file": "famous-observatoriesTop20/010_Chandra-X-ray-Observatory.md"
   },
   {
-    "name": "010_Sydney-Observatory-Planetarium",
+    "name": "悉尼天文台天文馆",
     "file": "top-planetariumsTop20/010_Sydney-Observatory-Planetarium.md"
   },
   {
-    "name": "011_Kitt-Peak-National-Observatory",
+    "name": "基特峰国家天文台",
     "file": "famous-observatoriesTop20/011_Kitt-Peak-National-Observatory.md"
   },
   {
-    "name": "011_Toronto-Planetarium",
+    "name": "多伦多天文馆",
     "file": "top-planetariumsTop20/011_Toronto-Planetarium.md"
   },
   {
-    "name": "012_Gemini-Observatory",
+    "name": "双子座天文台",
     "file": "famous-observatoriesTop20/012_Gemini-Observatory.md"
   },
   {
-    "name": "012_St-Petersburg-Planetarium",
+    "name": "圣彼得堡天文馆",
     "file": "top-planetariumsTop20/012_St-Petersburg-Planetarium.md"
   },
   {
-    "name": "013_Berlin-Planetarium",
+    "name": "柏林天文馆",
     "file": "top-planetariumsTop20/013_Berlin-Planetarium.md"
   },
   {
-    "name": "013_Gran-Telescopio-Canarias",
+    "name": "加那利大型望远镜",
     "file": "famous-observatoriesTop20/013_Gran-Telescopio-Canarias.md"
   },
   {
-    "name": "014_Rome-Planetarium",
+    "name": "罗马天文馆",
     "file": "top-planetariumsTop20/014_Rome-Planetarium.md"
   },
   {
-    "name": "014_Subaru-Telescope",
+    "name": "昴星团望远镜",
     "file": "famous-observatoriesTop20/014_Subaru-Telescope.md"
   },
   {
-    "name": "015_Jodrell-Bank-Observatory",
+    "name": "乔德雷尔班克天文台",
     "file": "famous-observatoriesTop20/015_Jodrell-Bank-Observatory.md"
   },
   {
-    "name": "015_Tokyo-Planetarium",
+    "name": "东京天文馆",
     "file": "top-planetariumsTop20/015_Tokyo-Planetarium.md"
   },
   {
-    "name": "016_Parkes-Observatory",
+    "name": "帕克斯天文台",
     "file": "famous-observatoriesTop20/016_Parkes-Observatory.md"
   },
   {
-    "name": "016_Seoul-Planetarium",
+    "name": "首尔天文馆",
     "file": "top-planetariumsTop20/016_Seoul-Planetarium.md"
   },
   {
-    "name": "017_Mount-Wilson-Observatory",
+    "name": "威尔逊山天文台",
     "file": "famous-observatoriesTop20/017_Mount-Wilson-Observatory.md"
   },
   {
-    "name": "017_Singapore-Science-Centre-Planetarium",
+    "name": "新加坡科学中心天文馆",
     "file": "top-planetariumsTop20/017_Singapore-Science-Centre-Planetarium.md"
   },
   {
-    "name": "018_Hong-Kong-Space-Museum",
+    "name": "香港太空馆",
     "file": "top-planetariumsTop20/018_Hong-Kong-Space-Museum.md"
   },
   {
-    "name": "018_Lowell-Observatory",
+    "name": "洛厄尔天文台",
     "file": "famous-observatoriesTop20/018_Lowell-Observatory.md"
   },
   {
-    "name": "019_Five-hundred-meter-Aperture-Spherical-Telescope",
+    "name": "五百米口径球面射电望远镜（FAST/天眼）",
     "file": "famous-observatoriesTop20/019_Five-hundred-meter-Aperture-Spherical-Telescope.md"
   },
   {
-    "name": "019_Taipei-Astronomy-Museum",
+    "name": "台北天文馆",
     "file": "top-planetariumsTop20/019_Taipei-Astronomy-Museum.md"
   },
   {
-    "name": "020_Adelaide-Planetarium",
+    "name": "阿德莱德天文馆",
     "file": "top-planetariumsTop20/020_Adelaide-Planetarium.md"
   },
   {
-    "name": "020_Lick-Observatory",
+    "name": "利克天文台",
     "file": "famous-observatoriesTop20/020_Lick-Observatory.md"
   },
   {
-    "name": "Galileofaxmuxingweixing",
+    "name": "伽利略发现木星卫星",
     "file": "entities/T1/Galileofaxmuxingweixing.md"
   },
   {
-    "name": "HaRay",
+    "name": "哈雷",
     "file": "entities/T1/HaRay.md"
   },
   {
-    "name": "INDEX",
-    "file": "famous-observatoriesTop20/INDEX.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "famous-observatoriesTop20/INDEX.md"
-  },
-  {
-    "name": "gusxing",
+    "name": "谷神星",
     "file": "entities/T1/gusxing.md"
   }
 ]

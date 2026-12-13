@@ -1,6 +1,5 @@
 # 斯卡拉歌剧院（Teatro alla Scala）
 
-![斯卡拉歌剧院](../images/001_斯卡拉歌剧院.jpg)
 
 ## 简介
 

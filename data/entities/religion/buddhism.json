@@ -1,862 +1,842 @@
 [
   {
-    "name": "001_Bodh-Gaya",
+    "name": "菩提伽耶",
     "file": "buddhist-holy-sitesTop50/001_Bodh-Gaya.md"
   },
   {
-    "name": "001_Diamond-Sutra",
+    "name": "金刚经",
     "file": "buddhist-scripturesTop50/001_Diamond-Sutra.md"
   },
   {
-    "name": "001_DunhuangMogao-CavesMural",
+    "name": "敦煌莫高窟壁画",
     "file": "buddhist-artTop50/001_DunhuangMogao-CavesMural.md"
   },
   {
-    "name": "001_shangzuobufjiao",
+    "name": "上座部佛教",
     "file": "buddhist-sectsTop10/001_shangzuobufjiao.md"
   },
   {
-    "name": "001_shijiamoun",
+    "name": "释迦牟尼",
     "file": "buddhist-mastersTop50/001_shijiamoun.md"
   },
   {
-    "name": "002_Dachengfjiao",
+    "name": "大乘佛教",
     "file": "buddhist-sectsTop10/002_Dachengfjiao.md"
   },
   {
-    "name": "002_Heart-Sutra",
+    "name": "心经",
     "file": "buddhist-scripturesTop50/002_Heart-Sutra.md"
   },
   {
-    "name": "002_Yungang-CavesDaf",
+    "name": "云冈石窟大佛",
     "file": "buddhist-artTop50/002_Yungang-CavesDaf.md"
   },
   {
-    "name": "002_luyeyuan",
+    "name": "鹿野苑",
     "file": "buddhist-holy-sitesTop50/002_luyeyuan.md"
   },
   {
-    "name": "002_mhejiaye",
+    "name": "摩诃迦叶",
     "file": "buddhist-mastersTop50/002_mhejiaye.md"
   },
   {
-    "name": "003_Anantuo",
+    "name": "阿难陀",
     "file": "buddhist-mastersTop50/003_Anantuo.md"
   },
   {
-    "name": "003_Detainshinjia",
+    "name": "拘尸那迦",
     "file": "buddhist-holy-sitesTop50/003_Detainshinjia.md"
   },
   {
-    "name": "003_Longmen-CavesLoushenDaf",
+    "name": "龙门石窟卢舍那大佛",
     "file": "buddhist-artTop50/003_Longmen-CavesLoushenDaf.md"
   },
   {
-    "name": "003_chanzong",
+    "name": "禅宗",
     "file": "buddhist-sectsTop10/003_chanzong.md"
   },
   {
-    "name": "003_fhj",
+    "name": "法华经",
     "file": "buddhist-scripturesTop50/003_fhj.md"
   },
   {
-    "name": "004_Lanpin",
+    "name": "蓝毗尼",
     "file": "buddhist-holy-sitesTop50/004_Lanpin.md"
   },
   {
-    "name": "004_hyanj",
+    "name": "华严经",
     "file": "buddhist-scripturesTop50/004_hyanj.md"
   },
   {
-    "name": "004_jingtuzong",
+    "name": "净土宗",
     "file": "buddhist-sectsTop10/004_jingtuzong.md"
   },
   {
-    "name": "004_mjiMountainskunisu",
+    "name": "麦积山石窟泥塑",
     "file": "buddhist-artTop50/004_mjiMountainskunisu.md"
   },
   {
-    "name": "004_shelf",
+    "name": "舍利弗",
     "file": "buddhist-mastersTop50/004_shelf.md"
   },
   {
-    "name": "005_Dazu-Rock-Carvings",
+    "name": "大足石刻",
     "file": "buddhist-artTop50/005_Dazu-Rock-Carvings.md"
   },
   {
-    "name": "005_Potala-Palace",
+    "name": "布达拉宫",
     "file": "buddhist-holy-sitesTop50/005_Potala-Palace.md"
   },
   {
-    "name": "005_lengyanj",
+    "name": "楞严经",
     "file": "buddhist-scripturesTop50/005_lengyanj.md"
   },
   {
-    "name": "005_mujianlian",
+    "name": "目犍连",
     "file": "buddhist-mastersTop50/005_mujianlian.md"
   },
   {
-    "name": "005_ttaizong",
+    "name": "天台宗",
     "file": "buddhist-sectsTop10/005_ttaizong.md"
   },
   {
-    "name": "006_DazhaoTemple",
+    "name": "大昭寺",
     "file": "buddhist-holy-sitesTop50/006_DazhaoTemple.md"
   },
   {
-    "name": "006_hyanzong",
+    "name": "华严宗",
     "file": "buddhist-sectsTop10/006_hyanzong.md"
   },
   {
-    "name": "006_leMountainDaf",
+    "name": "乐山大佛",
     "file": "buddhist-artTop50/006_leMountainDaf.md"
   },
   {
-    "name": "006_lengjiaj",
+    "name": "楞伽经",
     "file": "buddhist-scripturesTop50/006_lengjiaj.md"
   },
   {
-    "name": "006_xuputi",
+    "name": "须菩提",
     "file": "buddhist-mastersTop50/006_xuputi.md"
   },
   {
-    "name": "007_ShaolTemple",
+    "name": "少林寺",
     "file": "buddhist-holy-sitesTop50/007_ShaolTemple.md"
   },
   {
-    "name": "007_fuBuildingn",
+    "name": "富楼那",
     "file": "buddhist-mastersTop50/007_fuBuildingn.md"
   },
   {
-    "name": "007_fxiangzong",
+    "name": "法相宗",
     "file": "buddhist-sectsTop10/007_fxiangzong.md"
   },
   {
-    "name": "007_jiantuoLuofStatue",
+    "name": "犍陀罗佛像",
     "file": "buddhist-artTop50/007_jiantuoLuofStatue.md"
   },
   {
-    "name": "007_yuanjuej",
+    "name": "圆觉经",
     "file": "buddhist-scripturesTop50/007_yuanjuej.md"
   },
   {
-    "name": "008_AtantuoskuMural",
+    "name": "阿旃陀石窟壁画",
     "file": "buddhist-artTop50/008_AtantuoskuMural.md"
   },
   {
-    "name": "008_Cheval-BlancTemple",
+    "name": "白马寺",
     "file": "buddhist-holy-sitesTop50/008_Cheval-BlancTemple.md"
   },
   {
-    "name": "008_jiaCandanaYan",
+    "name": "迦旃延",
     "file": "buddhist-mastersTop50/008_jiaCandanaYan.md"
   },
   {
-    "name": "008_lvzong",
+    "name": "律宗",
     "file": "buddhist-sectsTop10/008_lvzong.md"
   },
   {
-    "name": "008_wmjiej",
+    "name": "维摩诘经",
     "file": "buddhist-scripturesTop50/008_wmjiej.md"
   },
   {
-    "name": "009_Amituoj",
+    "name": "阿弥陀经",
     "file": "buddhist-scripturesTop50/009_Amituoj.md"
   },
   {
-    "name": "009_Excellentbli",
+    "name": "优波离",
     "file": "buddhist-mastersTop50/009_Excellentbli.md"
   },
   {
-    "name": "009_Longmen-Caves",
+    "name": "龙门石窟",
     "file": "buddhist-holy-sitesTop50/009_Longmen-Caves.md"
   },
   {
-    "name": "009_SanqDaTower",
+    "name": "桑奇大塔",
     "file": "buddhist-artTop50/009_SanqDaTower.md"
   },
   {
-    "name": "009_mizong",
+    "name": "密宗",
     "file": "buddhist-sectsTop10/009_mizong.md"
   },
   {
-    "name": "010_LuoHouLuo",
+    "name": "罗睺罗",
     "file": "buddhist-mastersTop50/010_LuoHouLuo.md"
   },
   {
-    "name": "010_Yungang-Caves",
+    "name": "云冈石窟",
     "file": "buddhist-holy-sitesTop50/010_Yungang-Caves.md"
   },
   {
-    "name": "010_bmyangDaf",
+    "name": "巴米扬大佛",
     "file": "buddhist-artTop50/010_bmyangDaf.md"
   },
   {
-    "name": "010_cangcfjiao",
+    "name": "藏传佛教",
     "file": "buddhist-sectsTop10/010_cangcfjiao.md"
   },
   {
-    "name": "010_wuliangshouj",
+    "name": "无量寿经",
     "file": "buddhist-scripturesTop50/010_wuliangshouj.md"
   },
   {
-    "name": "011_Angkor-Watfjiaofudiao",
+    "name": "吴哥窟佛教浮雕",
     "file": "buddhist-artTop50/011_Angkor-Watfjiaofudiao.md"
   },
   {
-    "name": "011_Ayuk",
+    "name": "阿育王",
     "file": "buddhist-mastersTop50/011_Ayuk.md"
   },
   {
-    "name": "011_Mogao-Caves",
+    "name": "莫高窟",
     "file": "buddhist-holy-sitesTop50/011_Mogao-Caves.md"
   },
   {
-    "name": "011_Templewuliangshouj",
+    "name": "观无量寿经",
     "file": "buddhist-scripturesTop50/011_Templewuliangshouj.md"
   },
   {
-    "name": "012_Mount-Emei",
+    "name": "峨眉山",
     "file": "buddhist-holy-sitesTop50/012_Mount-Emei.md"
   },
   {
-    "name": "012_dcangj",
+    "name": "地藏经",
     "file": "buddhist-scripturesTop50/012_dcangj.md"
   },
   {
-    "name": "012_longshupus",
+    "name": "龙树菩萨",
     "file": "buddhist-mastersTop50/012_longshupus.md"
   },
   {
-    "name": "012_puganfjiaoMural",
+    "name": "蒲甘佛教壁画",
     "file": "buddhist-artTop50/012_puganfjiaoMural.md"
   },
   {
-    "name": "013_5taiMountain",
+    "name": "五台山",
     "file": "buddhist-holy-sitesTop50/013_5taiMountain.md"
   },
   {
-    "name": "013_suketfStatue",
+    "name": "素可泰佛像",
     "file": "buddhist-artTop50/013_suketfStatue.md"
   },
   {
-    "name": "013_tipopus",
+    "name": "提婆菩萨",
     "file": "buddhist-mastersTop50/013_tipopus.md"
   },
   {
-    "name": "013_yaoArchitectj",
+    "name": "药师经",
     "file": "buddhist-scripturesTop50/013_yaoArchitectj.md"
   },
   {
-    "name": "014_ptuoMountain",
+    "name": "普陀山",
     "file": "buddhist-holy-sitesTop50/014_ptuoMountain.md"
   },
   {
-    "name": "014_pxianxingyuanpin",
+    "name": "普贤行愿品",
     "file": "buddhist-scripturesTop50/014_pxianxingyuanpin.md"
   },
   {
-    "name": "014_wuzpus",
+    "name": "无著菩萨",
     "file": "buddhist-mastersTop50/014_wuzpus.md"
   },
   {
-    "name": "014_yangguangDajTower",
+    "name": "仰光大金塔",
     "file": "buddhist-artTop50/014_yangguangDajTower.md"
   },
   {
-    "name": "015_9hMountain",
+    "name": "九华山",
     "file": "buddhist-holy-sitesTop50/015_9hMountain.md"
   },
   {
-    "name": "015_heFilledfjiaoPainting",
+    "name": "和阗佛教绘画",
     "file": "buddhist-artTop50/015_heFilledfjiaoPainting.md"
   },
   {
-    "name": "015_niepanj",
+    "name": "涅槃经",
     "file": "buddhist-scripturesTop50/015_niepanj.md"
   },
   {
-    "name": "015_sqinpus",
+    "name": "世亲菩萨",
     "file": "buddhist-mastersTop50/015_sqinpus.md"
   },
   {
-    "name": "016_Angkor-Wat",
+    "name": "吴哥窟",
     "file": "buddhist-holy-sitesTop50/016_Angkor-Wat.md"
   },
   {
-    "name": "016_KezierskuMural",
+    "name": "克孜尔石窟壁画",
     "file": "buddhist-artTop50/016_KezierskuMural.md"
   },
   {
-    "name": "016_mmingpus",
+    "name": "马鸣菩萨",
     "file": "buddhist-mastersTop50/016_mmingpus.md"
   },
   {
-    "name": "016_shengMalaj",
+    "name": "胜鬘经",
     "file": "buddhist-scripturesTop50/016_shengMalaj.md"
   },
   {
-    "name": "017_Borobudur",
+    "name": "婆罗浮屠",
     "file": "buddhist-holy-sitesTop50/017_Borobudur.md"
   },
   {
-    "name": "017_baiziKeLiKeqianfdong",
+    "name": "柏孜克里克千佛洞",
     "file": "buddhist-artTop50/017_baiziKeLiKeqianfdong.md"
   },
   {
-    "name": "017_tongshoupus",
+    "name": "童受菩萨",
     "file": "buddhist-mastersTop50/017_tongshoupus.md"
   },
   {
-    "name": "017_xieShenmij",
+    "name": "解深密经",
     "file": "buddhist-scripturesTop50/017_xieShenmij.md"
   },
   {
-    "name": "018_Potala-PalaceMural",
+    "name": "布达拉宫壁画",
     "file": "buddhist-artTop50/018_Potala-PalaceMural.md"
   },
   {
-    "name": "018_fyaTemple",
+    "name": "佛牙寺",
     "file": "buddhist-holy-sitesTop50/018_fyaTemple.md"
   },
   {
-    "name": "018_jgangdj",
+    "name": "金刚顶经",
     "file": "buddhist-scripturesTop50/018_jgangdj.md"
   },
   {
-    "name": "018_jueyinzunzhe",
+    "name": "觉音尊者",
     "file": "buddhist-mastersTop50/018_jueyinzunzhe.md"
   },
   {
-    "name": "019_DaDayj",
+    "name": "大日经",
     "file": "buddhist-scripturesTop50/019_DaDayj.md"
   },
   {
-    "name": "019_fxianMaster",
+    "name": "法显大师",
     "file": "buddhist-mastersTop50/019_fxianMaster.md"
   },
   {
-    "name": "019_fxiangTemple",
+    "name": "法相寺",
     "file": "buddhist-holy-sitesTop50/019_fxiangTemple.md"
   },
   {
-    "name": "019_tKaArt",
+    "name": "唐卡艺术",
     "file": "buddhist-artTop50/019_tKaArt.md"
   },
   {
-    "name": "020_HourlunjgangMantuLuo",
+    "name": "时轮金刚曼荼罗",
     "file": "buddhist-artTop50/020_HourlunjgangMantuLuo.md"
   },
   {
-    "name": "020_Suxidj",
+    "name": "苏悉地经",
     "file": "buddhist-scripturesTop50/020_Suxidj.md"
   },
   {
-    "name": "020_jgeTemple",
+    "name": "金阁寺",
     "file": "buddhist-holy-sitesTop50/020_jgeTemple.md"
   },
   {
-    "name": "020_jiumLuosh",
+    "name": "鸠摩罗什",
     "file": "buddhist-mastersTop50/020_jiumLuosh.md"
   },
   {
-    "name": "021_jgangjieMantuLuo",
+    "name": "金刚界曼荼罗",
     "file": "buddhist-artTop50/021_jgangjieMantuLuo.md"
   },
   {
-    "name": "021_putidciNoguanglun",
+    "name": "菩提道次第广论",
     "file": "buddhist-scripturesTop50/021_putidciNoguanglun.md"
   },
   {
-    "name": "021_putidm",
+    "name": "菩提达摩",
     "file": "buddhist-mastersTop50/021_putidm.md"
   },
   {
-    "name": "021_qingshuiTemple",
+    "name": "清水寺",
     "file": "buddhist-holy-sitesTop50/021_qingshuiTemple.md"
   },
   {
-    "name": "022_ZhiYiMaster",
+    "name": "智顗大师",
     "file": "buddhist-mastersTop50/022_ZhiYiMaster.md"
   },
   {
-    "name": "022_eDaTemple",
+    "name": "东大寺",
     "file": "buddhist-holy-sitesTop50/022_eDaTemple.md"
   },
   {
-    "name": "022_fmTempledPalacewwu",
+    "name": "法门寺地宫文物",
     "file": "buddhist-artTop50/022_fmTempledPalacewwu.md"
   },
   {
-    "name": "022_mizongdciNoguanglun",
+    "name": "密宗道次第广论",
     "file": "buddhist-scripturesTop50/022_mizongdciNoguanglun.md"
   },
   {
-    "name": "023_hechaozongdehuaBaiciTempleyin",
+    "name": "何朝宗德化白瓷观音",
     "file": "buddhist-artTop50/023_hechaozongdehuaBaiciTempleyin.md"
   },
   {
-    "name": "023_huCaveTemple",
+    "name": "虎穴寺",
     "file": "buddhist-holy-sitesTop50/023_huCaveTemple.md"
   },
   {
-    "name": "023_jcangMaster",
+    "name": "吉藏大师",
     "file": "buddhist-mastersTop50/023_jcangMaster.md"
   },
   {
-    "name": "023_rupusxinglun",
+    "name": "入菩萨行论",
     "file": "buddhist-scripturesTop50/023_rupusxinglun.md"
   },
   {
-    "name": "024_SuidaisdiaoTempleyinliStatue",
+    "name": "隋代石雕观音立像",
     "file": "buddhist-artTop50/024_SuidaisdiaoTempleyinliStatue.md"
   },
   {
-    "name": "024_qinyous",
+    "name": "亲友书",
     "file": "buddhist-scripturesTop50/024_qinyous.md"
   },
   {
-    "name": "024_swyangbNaTeTemple",
+    "name": "斯瓦扬布纳特寺",
     "file": "buddhist-holy-sitesTop50/024_swyangbNaTeTemple.md"
   },
   {
-    "name": "024_xuanZangMaster",
+    "name": "玄奘大师",
     "file": "buddhist-mastersTop50/024_xuanZangMaster.md"
   },
   {
-    "name": "025_baoxinglun",
+    "name": "宝性论",
     "file": "buddhist-scripturesTop50/025_baoxinglun.md"
   },
   {
-    "name": "025_bdHaDafTower",
+    "name": "博达哈大佛塔",
     "file": "buddhist-holy-sitesTop50/025_bdHaDafTower.md"
   },
   {
-    "name": "025_jianzhenheshang",
+    "name": "鉴真和尚",
     "file": "buddhist-mastersTop50/025_jianzhenheshang.md"
   },
   {
-    "name": "025_zhaoling6junske",
+    "name": "昭陵六骏石刻",
     "file": "buddhist-artTop50/025_zhaoling6junske.md"
   },
   {
-    "name": "026_Atantuosku",
+    "name": "阿旃陀石窟",
     "file": "buddhist-holy-sitesTop50/026_Atantuosku.md"
   },
   {
-    "name": "026_Zhonglun",
+    "name": "中论",
     "file": "buddhist-scripturesTop50/026_Zhonglun.md"
   },
   {
-    "name": "026_huinengMaster",
+    "name": "惠能大师",
     "file": "buddhist-mastersTop50/026_huinengMaster.md"
   },
   {
-    "name": "026_lingyanTemplecaisuLuoh",
+    "name": "灵岩寺彩塑罗汉",
     "file": "buddhist-artTop50/026_lingyanTemplecaisuLuoh.md"
   },
   {
-    "name": "027_alLasku",
+    "name": "埃洛拉石窟",
     "file": "buddhist-holy-sitesTop50/027_alLasku.md"
   },
   {
-    "name": "027_bailun",
+    "name": "百论",
     "file": "buddhist-scripturesTop50/027_bailun.md"
   },
   {
-    "name": "027_shandaoMaster",
+    "name": "善导大师",
     "file": "buddhist-mastersTop50/027_shandaoMaster.md"
   },
   {
-    "name": "027_shuanglTemplecaisu",
+    "name": "双林寺彩塑",
     "file": "buddhist-artTop50/027_shuanglTemplecaisu.md"
   },
   {
-    "name": "028_102mlun",
+    "name": "十二门论",
     "file": "buddhist-scripturesTop50/028_102mlun.md"
   },
   {
-    "name": "028_SanqDaTower",
+    "name": "桑奇大塔",
     "file": "buddhist-holy-sitesTop50/028_SanqDaTower.md"
   },
   {
-    "name": "028_dxuanlvArchitect",
+    "name": "道宣律师",
     "file": "buddhist-mastersTop50/028_dxuanlvArchitect.md"
   },
   {
-    "name": "028_yonghePalacetKa",
+    "name": "雍和宫唐卡",
     "file": "buddhist-artTop50/028_yonghePalacetKa.md"
   },
   {
-    "name": "029_fcangMaster",
+    "name": "法藏大师",
     "file": "buddhist-mastersTop50/029_fcangMaster.md"
   },
   {
-    "name": "029_nlantuoTempleRuins",
+    "name": "那烂陀寺遗址",
     "file": "buddhist-holy-sitesTop50/029_nlantuoTempleRuins.md"
   },
   {
-    "name": "029_sheDachenglun",
+    "name": "摄大乘论",
     "file": "buddhist-scripturesTop50/029_sheDachenglun.md"
   },
   {
-    "name": "029_ylePalaceMural",
+    "name": "永乐宫壁画",
     "file": "buddhist-artTop50/029_ylePalaceMural.md"
   },
   {
-    "name": "030_chengTempleMaster",
+    "name": "澄观大师",
     "file": "buddhist-mastersTop50/030_chengTempleMaster.md"
   },
   {
-    "name": "030_lingyinTemple",
+    "name": "灵隐寺",
     "file": "buddhist-holy-sitesTop50/030_lingyinTemple.md"
   },
   {
-    "name": "030_nliangeDaTemplefStatue",
+    "name": "奈良东大寺佛像",
     "file": "buddhist-artTop50/030_nliangeDaTemplefStatue.md"
   },
   {
-    "name": "030_weishi310lun",
+    "name": "唯识三十论",
     "file": "buddhist-scripturesTop50/030_weishi310lun.md"
   },
   {
-    "name": "031_DwellxiaTemple",
+    "name": "栖霞寺",
     "file": "buddhist-holy-sitesTop50/031_DwellxiaTemple.md"
   },
   {
-    "name": "031_chengweishilun",
+    "name": "成唯识论",
     "file": "buddhist-scripturesTop50/031_chengweishilun.md"
   },
   {
-    "name": "031_jdouqingshuiTempleArchitecture",
+    "name": "京都清水寺建筑",
     "file": "buddhist-artTop50/031_jdouqingshuiTempleArchitecture.md"
   },
   {
-    "name": "031_zongmiMaster",
+    "name": "宗密大师",
     "file": "buddhist-mastersTop50/031_zongmiMaster.md"
   },
   {
-    "name": "032_CountryqingTemple",
+    "name": "国清寺",
     "file": "buddhist-holy-sitesTop50/032_CountryqingTemple.md"
   },
   {
-    "name": "032_Kushelun",
+    "name": "俱舍论",
     "file": "buddhist-scripturesTop50/032_Kushelun.md"
   },
   {
-    "name": "032_LiancangDaf",
+    "name": "镰仓大佛",
     "file": "buddhist-artTop50/032_LiancangDaf.md"
   },
   {
-    "name": "032_zhaozhoucongConsider",
+    "name": "赵州从谂",
     "file": "buddhist-mastersTop50/032_zhaozhoucongConsider.md"
   },
   {
-    "name": "033_GaoliqingciTempleyinStatue",
+    "name": "高丽青瓷观音像",
     "file": "buddhist-artTop50/033_GaoliqingciTempleyinStatue.md"
   },
   {
-    "name": "033_linjiyixuan",
+    "name": "临济义玄",
     "file": "buddhist-mastersTop50/033_linjiyixuan.md"
   },
   {
-    "name": "033_nhTemple",
+    "name": "南华寺",
     "file": "buddhist-holy-sitesTop50/033_nhTemple.md"
   },
   {
-    "name": "033_qingjingdlun",
+    "name": "清净道论",
     "file": "buddhist-scripturesTop50/033_qingjingdlun.md"
   },
   {
-    "name": "034_Changbu",
+    "name": "长部",
     "file": "buddhist-scripturesTop50/034_Changbu.md"
   },
   {
-    "name": "034_deMountainxuanjian",
+    "name": "德山宣鉴",
     "file": "buddhist-mastersTop50/034_deMountainxuanjian.md"
   },
   {
-    "name": "034_fCountryTempleskuan",
+    "name": "佛国寺石窟庵",
     "file": "buddhist-artTop50/034_fCountryTempleskuan.md"
   },
   {
-    "name": "034_yonghePalace",
+    "name": "雍和宫",
     "file": "buddhist-holy-sitesTop50/034_yonghePalace.md"
   },
   {
-    "name": "035_Diamond-Sutraxiej",
+    "name": "金刚经写经",
     "file": "buddhist-artTop50/035_Diamond-Sutraxiej.md"
   },
   {
-    "name": "035_Zhongbu",
+    "name": "中部",
     "file": "buddhist-scripturesTop50/035_Zhongbu.md"
   },
   {
-    "name": "035_xuefyicun",
+    "name": "雪峰义存",
     "file": "buddhist-mastersTop50/035_xuefyicun.md"
   },
   {
-    "name": "035_zhashlbTemple",
+    "name": "扎什伦布寺",
     "file": "buddhist-holy-sitesTop50/035_zhashlbTemple.md"
   },
   {
-    "name": "036_jikSaintjiaoxubei",
+    "name": "集王圣教序碑",
     "file": "buddhist-artTop50/036_jikSaintjiaoxubei.md"
   },
   {
-    "name": "036_sjiaTemple",
+    "name": "萨迦寺",
     "file": "buddhist-holy-sitesTop50/036_sjiaTemple.md"
   },
   {
-    "name": "036_xiangyingbu",
+    "name": "相应部",
     "file": "buddhist-scripturesTop50/036_xiangyingbu.md"
   },
   {
-    "name": "036_yMingyanshou",
+    "name": "永明延寿",
     "file": "buddhist-mastersTop50/036_yMingyanshou.md"
   },
   {
-    "name": "037_Longmen210pin",
+    "name": "龙门二十品",
     "file": "buddhist-artTop50/037_Longmen210pin.md"
   },
   {
-    "name": "037_qiSongchanArchitect",
+    "name": "契嵩禅师",
     "file": "buddhist-mastersTop50/037_qiSongchanArchitect.md"
   },
   {
-    "name": "037_zengzhibu",
+    "name": "增支部",
     "file": "buddhist-scripturesTop50/037_zengzhibu.md"
   },
   {
-    "name": "037_zheClamTemple",
+    "name": "哲蚌寺",
     "file": "buddhist-holy-sitesTop50/037_zheClamTemple.md"
   },
   {
-    "name": "038_Dunhuangxiebsf",
+    "name": "敦煌写本书法",
     "file": "buddhist-artTop50/038_Dunhuangxiebsf.md"
   },
   {
-    "name": "038_KeDiligentYuanwu",
+    "name": "克勤圆悟",
     "file": "buddhist-mastersTop50/038_KeDiligentYuanwu.md"
   },
   {
-    "name": "038_seLaTemple",
+    "name": "色拉寺",
     "file": "buddhist-holy-sitesTop50/038_seLaTemple.md"
   },
   {
-    "name": "038_xbu",
+    "name": "小部",
     "file": "buddhist-scripturesTop50/038_xbu.md"
   },
   {
-    "name": "039_DaHuizongBright",
+    "name": "大慧宗杲",
     "file": "buddhist-mastersTop50/039_DaHuizongBright.md"
   },
   {
-    "name": "039_fjuj",
+    "name": "法句经",
     "file": "buddhist-scripturesTop50/039_fjuj.md"
   },
   {
-    "name": "039_gandanTemple",
+    "name": "甘丹寺",
     "file": "buddhist-holy-sitesTop50/039_gandanTemple.md"
   },
   {
-    "name": "039_zhihuaTemplezhuanluncang",
+    "name": "智化寺转轮藏",
     "file": "buddhist-artTop50/039_zhihuaTemplezhuanluncang.md"
   },
   {
-    "name": "040_LabulengTemple",
+    "name": "拉卜楞寺",
     "file": "buddhist-holy-sitesTop50/040_LabulengTemple.md"
   },
   {
-    "name": "040_ZhongfMingb",
+    "name": "中峰明本",
     "file": "buddhist-mastersTop50/040_ZhongfMingb.md"
   },
   {
-    "name": "040_bshengj",
+    "name": "本生经",
     "file": "buddhist-scripturesTop50/040_bshengj.md"
   },
   {
-    "name": "040_xcangsPaintingMantuLuo",
+    "name": "西藏沙画曼荼罗",
     "file": "buddhist-artTop50/040_xcangsPaintingMantuLuo.md"
   },
   {
-    "name": "041_Islandshi",
+    "name": "岛史",
     "file": "buddhist-scripturesTop50/041_Islandshi.md"
   },
   {
-    "name": "041_SimpleMountaindeqing",
+    "name": "憨山德清",
     "file": "buddhist-mastersTop50/041_SimpleMountaindeqing.md"
   },
   {
-    "name": "041_TowererTemple",
+    "name": "塔尔寺",
     "file": "buddhist-holy-sitesTop50/041_TowererTemple.md"
   },
   {
-    "name": "041_nlantuoTempleRuins",
+    "name": "那烂陀寺遗址",
     "file": "buddhist-artTop50/041_nlantuoTempleRuins.md"
   },
   {
-    "name": "042_Dashi",
+    "name": "大史",
     "file": "buddhist-scripturesTop50/042_Dashi.md"
   },
   {
-    "name": "042_Zibaizhenke",
+    "name": "紫柏真可",
     "file": "buddhist-mastersTop50/042_Zibaizhenke.md"
   },
   {
-    "name": "042_luyeyuanshizizhut",
+    "name": "鹿野苑狮子柱头",
     "file": "buddhist-artTop50/042_luyeyuanshizizhut.md"
   },
   {
-    "name": "042_yongbLak",
+    "name": "雍布拉康",
     "file": "buddhist-holy-sitesTop50/042_yongbLak.md"
   },
   {
-    "name": "043_LianchiPureHong",
+    "name": "莲池袾宏",
     "file": "buddhist-mastersTop50/043_LianchiPureHong.md"
   },
   {
-    "name": "043_alLasku",
+    "name": "埃洛拉石窟",
     "file": "buddhist-artTop50/043_alLasku.md"
   },
   {
-    "name": "043_changzhuTemple",
+    "name": "昌珠寺",
     "file": "buddhist-holy-sitesTop50/043_changzhuTemple.md"
   },
   {
-    "name": "043_shanjianlvpipos",
+    "name": "善见律毗婆沙",
     "file": "buddhist-scripturesTop50/043_shanjianlvpipos.md"
   },
   {
-    "name": "044_4Minutelv",
+    "name": "四分律",
     "file": "buddhist-scripturesTop50/044_4Minutelv.md"
   },
   {
-    "name": "044_LotusYiZhiXu",
+    "name": "蕅益智旭",
     "file": "buddhist-mastersTop50/044_LotusYiZhiXu.md"
   },
   {
-    "name": "044_minzhulTemple",
+    "name": "敏珠林寺",
     "file": "buddhist-holy-sitesTop50/044_minzhulTemple.md"
   },
   {
-    "name": "044_xiangIslandsku",
+    "name": "象岛石窟",
     "file": "buddhist-artTop50/044_xiangIslandsku.md"
   },
   {
-    "name": "045_5Minutelv",
+    "name": "五分律",
     "file": "buddhist-scripturesTop50/045_5Minutelv.md"
   },
   {
-    "name": "045_BaijuTemple",
+    "name": "白居寺",
     "file": "buddhist-holy-sitesTop50/045_BaijuTemple.md"
   },
   {
-    "name": "045_Borobudur",
+    "name": "婆罗浮屠",
     "file": "buddhist-artTop50/045_Borobudur.md"
   },
   {
-    "name": "045_xuyunlaoheshang",
+    "name": "虚云老和尚",
     "file": "buddhist-mastersTop50/045_xuyunlaoheshang.md"
   },
   {
-    "name": "046_10Chantlv",
+    "name": "十诵律",
     "file": "buddhist-scripturesTop50/046_10Chantlv.md"
   },
   {
-    "name": "046_SanyTemple",
+    "name": "桑耶寺",
     "file": "buddhist-holy-sitesTop50/046_SanyTemple.md"
   },
   {
-    "name": "046_suketxchunTemplexingzouf",
+    "name": "素可泰西春寺行走佛",
     "file": "buddhist-artTop50/046_suketxchunTemplexingzouf.md"
   },
   {
-    "name": "046_yinguangMaster",
+    "name": "印光大师",
     "file": "buddhist-mastersTop50/046_yinguangMaster.md"
   },
   {
-    "name": "047_fanwangj",
+    "name": "梵网经",
     "file": "buddhist-scripturesTop50/047_fanwangj.md"
   },
   {
-    "name": "047_miandianpuganfTowerq",
+    "name": "缅甸蒲甘佛塔群",
     "file": "buddhist-artTop50/047_miandianpuganfTowerq.md"
   },
   {
-    "name": "047_taixuMaster",
+    "name": "太虚大师",
     "file": "buddhist-mastersTop50/047_taixuMaster.md"
   },
   {
-    "name": "047_xlTemple",
+    "name": "夏鲁寺",
     "file": "buddhist-holy-sitesTop50/047_xlTemple.md"
   },
   {
-    "name": "048_5taiMountainTempleq",
+    "name": "五台山寺庙群",
     "file": "buddhist-artTop50/048_5taiMountainTempleq.md"
   },
   {
-    "name": "048_Excellentposjiej",
+    "name": "优婆塞戒经",
     "file": "buddhist-scripturesTop50/048_Excellentposjiej.md"
   },
   {
-    "name": "048_hong1fArchitect",
+    "name": "弘一法师",
     "file": "buddhist-mastersTop50/048_hong1fArchitect.md"
   },
   {
-    "name": "048_zhigongtiTemple",
+    "name": "直贡梯寺",
     "file": "buddhist-holy-sitesTop50/048_zhigongtiTemple.md"
   },
   {
-    "name": "049_Adixiazunzhe",
+    "name": "阿底峡尊者",
     "file": "buddhist-mastersTop50/049_Adixiazunzhe.md"
   },
   {
-    "name": "049_Dazu-Rock-Carvings",
+    "name": "大足石刻",
     "file": "buddhist-holy-sitesTop50/049_Dazu-Rock-Carvings.md"
   },
   {
-    "name": "049_Mount-EmeiTempleq",
+    "name": "峨眉山寺庙群",
     "file": "buddhist-artTop50/049_Mount-EmeiTempleq.md"
   },
   {
-    "name": "049_fsuoxingzan",
+    "name": "佛所行赞",
     "file": "buddhist-scripturesTop50/049_fsuoxingzan.md"
   },
   {
-    "name": "050_Datxyuji",
+    "name": "大唐西域记",
     "file": "buddhist-scripturesTop50/050_Datxyuji.md"
   },
   {
-    "name": "050_fmTemple",
+    "name": "法门寺",
     "file": "buddhist-holy-sitesTop50/050_fmTemple.md"
   },
   {
-    "name": "050_jgeTempleArchitecture",
+    "name": "金阁寺建筑",
     "file": "buddhist-artTop50/050_jgeTempleArchitecture.md"
   },
   {
-    "name": "050_zongkabMaster",
+    "name": "宗喀巴大师",
     "file": "buddhist-mastersTop50/050_zongkabMaster.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "buddhist-artTop50/INDEX.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "buddhist-artTop50/INDEX.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "buddhist-artTop50/INDEX.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "buddhist-artTop50/INDEX.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "buddhist-artTop50/INDEX.md"
   }
 ]

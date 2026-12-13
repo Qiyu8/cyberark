@@ -4,86 +4,15 @@
 // ========== 全局数据 ==========
 let navTree = [];  // 导航树数据
 let searchIndex = [];  // 搜索索引
+let searchIndexPromise = null;  // 搜索索引懒加载
 
-const featuredEntities = [
-    {
-        id: 1,
-        name: '李煜',
-        category: '文学',
-        categorySlug: 'literature',
-        subSlug: 'classical-literature',
-        file: 'entities/T1/Leeyu.md',
-        desc: '南唐后主，婉约派代表词人，千古杰作《虞美人》等。',
-        tags: ['南唐', '词人', '婉约派', '千古杰作'],
-        rating: 5,
-        thumbnail: '📖'
-    },
-    {
-        id: 2,
-        name: '蒙娜丽莎',
-        category: '艺术',
-        categorySlug: 'art',
-        subSlug: 'painting',
-        file: 'World-Famous-Paintings-Top100/Renaissance/001_Mona-Lisa.md',
-        desc: '达·芬奇传世名作，文艺复兴时期最具影响力的绘画作品。',
-        tags: ['绘画', '文艺复兴', '达芬奇', '传世'],
-        rating: 5,
-        thumbnail: '🎨'
-    },
-    {
-        id: 3,
-        name: '阿尔伯特·爱因斯坦',
-        category: '科学',
-        categorySlug: 'science',
-        subSlug: 'physics',
-        file: 'nobel-physicsTop50/022_Albert·Einstein.md',
-        desc: '提出相对论，彻底改变了人类对时空的理解。',
-        tags: ['物理', '相对论', '诺贝尔物理学奖', '里程碑'],
-        rating: 5,
-        thumbnail: '🔬'
-    },
-    {
-        id: 4,
-        name: '海南岛战役',
-        category: '军事',
-        categorySlug: 'military',
-        subSlug: 'army-forces',
-        file: 'entities/T1/SeanIslandBattle.md',
-        desc: '1950年中国人民解放军攻打海南岛的战役，解放海南全境。',
-        tags: ['解放战争', '战役', '1950年', '解放军'],
-        rating: 5,
-        thumbnail: '⚔️'
-    },
-    {
-        id: 5,
-        name: '董卓',
-        category: '历史',
-        categorySlug: 'history',
-        subSlug: 'ancient-history',
-        file: 'entities/T1/dongzhuo.md',
-        desc: '东汉末年权臣，废少帝立献帝，暴虐专权。',
-        tags: ['东汉', '权臣', '暴虐', '三国'],
-        rating: 5,
-        thumbnail: '📜'
-    },
-    {
-        id: 6,
-        name: '亚当·斯密',
-        category: '经济',
-        categorySlug: 'economy',
-        subSlug: 'economists',
-        file: 'Global-Top-Economists-Top50/001_Adam-Smith.md',
-        desc: '现代经济学之父，《国富论》作者，提出"看不见的手"。',
-        tags: ['经济学', '国富论', '看不见的手', '古典经济学'],
-        rating: 5,
-        thumbnail: '💰'
-    }
-];
+// 脚本一加载就开始拉导航树；其他页面通过 window.navTreeReady 等待，避免轮询
+const navTreeReady = loadNavTree();
+window.navTreeReady = navTreeReady;
 
 // ========== 初始化 ==========
 document.addEventListener('DOMContentLoaded', async function() {
-    // 加载导航树数据
-    await loadNavTree();
+    await navTreeReady;
 
     // 初始化各个功能模块
     initParticles();
@@ -95,6 +24,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (path.includes('index.html') || path.endsWith('/') || path.endsWith('cyber-ark')) {
         renderCategories();
         renderFeatured();
+        renderHeroStats();
     }
 });
 
@@ -102,19 +32,24 @@ document.addEventListener('DOMContentLoaded', async function() {
 async function loadNavTree() {
     try {
         const response = await fetch('data/nav-tree.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         navTree = await response.json();
-        console.log(`[数据加载] 已加载 ${navTree.length} 个分类，共 ${navTree.reduce((sum, c) => sum + c.subcategoryCount, 0)} 个榜单`);
+        window.navTree = navTree;
+        console.log(`[数据加载] 已加载 ${navTree.length} 个分类，共 ${navTree.reduce((sum, c) => sum + c.entityCount, 0).toLocaleString()} 个实体`);
     } catch (error) {
         console.error('加载导航树数据失败:', error);
     }
 }
 
-// ========== 加载搜索索引（后台异步，不阻塞页面） ==========
-async function loadSearchIndex() {
-    try {
-        const r = await fetch('data/search-index.json');
-        if (r.ok) searchIndex = await r.json();
-    } catch (e) { /* 静默，搜索降级为分类搜索 */ }
+// ========== 加载搜索索引（首次聚焦搜索框时才下载） ==========
+function loadSearchIndex() {
+    if (!searchIndexPromise) {
+        searchIndexPromise = fetch('data/search-index.json')
+            .then(r => r.ok ? r.json() : [])
+            .then(data => { searchIndex = data; return data; })
+            .catch(() => { searchIndex = []; return []; });
+    }
+    return searchIndexPromise;
 }
 
 // ========== 渲染首页分类卡片 ==========
@@ -130,7 +65,7 @@ function renderCategories() {
                 <span class="category-count-badge" style="background: ${cat.color}22; color: ${cat.color}; border-color: ${cat.color}44;">${cat.entityCount.toLocaleString()}</span>
             </div>
             <h3 class="category-name">${cat.name}</h3>
-            <p class="category-desc">${cat.subcategoryCount} 个榜单</p>
+            <p class="category-desc">${cat.rankingCount || cat.subcategoryCount} 个榜单</p>
             <div class="category-color-bar" style="background: linear-gradient(90deg, ${cat.color}, ${cat.color}44);"></div>
             <div class="category-arrow" style="color: ${cat.color};">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -143,14 +78,26 @@ function renderCategories() {
 }
 
 // ========== 渲染精选推荐 ==========
-function renderFeatured() {
+async function renderFeatured() {
     const grid = document.getElementById('featuredGrid');
     if (!grid) return;
 
-    grid.innerHTML = featuredEntities.map((entity, index) => {
+    let items = [];
+    try {
+        const response = await fetch('data/featured.json');
+        if (response.ok) items = await response.json();
+    } catch (error) {
+        console.error('加载精选推荐失败:', error);
+    }
+    if (!items.length) {
+        grid.innerHTML = '';
+        return;
+    }
+
+    grid.innerHTML = items.map((entity, index) => {
         const url = entity.subSlug && entity.file
             ? buildEntityPageUrl(entity.categorySlug, entity.subSlug, entity.file)
-            : `entity-list.html?cat=${entity.categorySlug}`;
+            : `rankings.html?cat=${entity.categorySlug}`;
         return `
             <div class="entity-card" style="animation-delay: ${index * 0.05}s;" onclick="window.location.href='${url}'">
                 <div class="entity-thumbnail">
@@ -161,12 +108,28 @@ function renderFeatured() {
                     <h3 class="entity-name">${entity.name}</h3>
                     <p class="entity-desc">${entity.desc}</p>
                     <div class="entity-tags">
-                        ${entity.tags.slice(0, 3).map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        ${(entity.tags || []).slice(0, 3).map(tag => `<span class="tag">${tag}</span>`).join('')}
                     </div>
                 </div>
             </div>
         `;
     }).join('');
+}
+
+// ========== 首页统计（从导航树实时计算，避免写死数字） ==========
+function renderHeroStats() {
+    if (!navTree.length) return;
+    const totalEntities = navTree.reduce((sum, cat) => sum + cat.entityCount, 0);
+    const totalRankings = navTree.reduce((sum, cat) => sum + (cat.rankingCount || cat.subcategoryCount), 0);
+    const set = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+    };
+    set('statCategories', navTree.length);
+    set('statEntities', totalEntities.toLocaleString());
+    set('statRankings', totalRankings);
+    set('heroCategoryCount', navTree.length);
+    set('aboutCategoryCount', navTree.length);
 }
 
 // ========== 粒子动画系统 ==========
@@ -293,7 +256,10 @@ function initSearch() {
     const input = document.getElementById('globalSearch');
     if (!input) return;
 
-    loadSearchIndex();
+    // 搜索索引较大（~2MB），首次聚焦/输入时才加载
+    input.addEventListener('focus', function() {
+        loadSearchIndex();
+    }, { once: true });
 
     // 挂到 body，用 fixed 定位避免被 flex/overflow 影响
     const dropdown = document.createElement('div');
@@ -360,7 +326,8 @@ function initSearch() {
             const url = buildEntityPageUrl(item.cat, item.sub, item.file);
             const displayName = highlight(item.name, query);
             const parentLabel = [item.catName, item.subName].filter(Boolean).join(' / ');
-            return `<div class="search-dropdown-row"><a class="search-dropdown-item" href="${url}" data-idx="${i}"><span class="item-name">${displayName}</span>&nbsp;&nbsp;&nbsp;<em class="item-parent">${parentLabel}</em></a></div>`;
+            const alts = item.alts ? `<span class="item-alts">· ${item.alts} 处收录</span>` : '';
+            return `<div class="search-dropdown-row"><a class="search-dropdown-item" href="${url}" data-idx="${i}"><span class="item-name">${displayName}</span>&nbsp;&nbsp;&nbsp;<em class="item-parent">${parentLabel}</em>${alts}</a></div>`;
         });
         const total = searchIndex.length ? `共 ${searchIndex.length.toLocaleString()} 个典藏` : '';
         items.push(`<div class="search-dropdown-footer">显示前 ${results.length} 条 · ${total}</div>`);
@@ -374,9 +341,10 @@ function initSearch() {
         activeIndex = -1;
     }
 
-    input.addEventListener('input', function() {
+    input.addEventListener('input', async function() {
         const q = this.value.trim();
         if (!q) { closeDropdown(); return; }
+        if (!searchIndex.length) await loadSearchIndex();
         renderDropdown(fuzzySearch(q), q);
     });
 

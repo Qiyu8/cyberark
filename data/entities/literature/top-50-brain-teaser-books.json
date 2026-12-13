@@ -1,206 +1,202 @@
 [
   {
-    "name": "00-index",
-    "file": "00-index.md"
-  },
-  {
-    "name": "01-Three-Body",
+    "name": "《三体》",
     "file": "01-Three-Body.md"
   },
   {
-    "name": "02-ni1sheng'sStory",
+    "name": "《你一生的故事》",
     "file": "02-ni1sheng'sStory.md"
   },
   {
-    "name": "03-SeablAn",
+    "name": "《海伯利安》",
     "file": "03-SeablAn.md"
   },
   {
-    "name": "04-qiuzhuangshand",
+    "name": "《球状闪电》",
     "file": "04-qiuzhuangshand.md"
   },
   {
-    "name": "05-jd",
+    "name": "《基地》",
     "file": "05-jd.md"
   },
   {
-    "name": "06-Timeless'szhongjie",
+    "name": "《永恒的终结》",
     "file": "06-Timeless'szhongjie.md"
   },
   {
-    "name": "07-taikongmanyou",
+    "name": "《太空漫游》",
     "file": "07-taikongmanyou.md"
   },
   {
-    "name": "08-Hourjian'sOrderxu",
+    "name": "《时间的秩序》",
     "file": "08-Hourjian'sOrderxu.md"
   },
   {
-    "name": "09-yuzhou",
+    "name": "《宇宙》",
     "file": "09-yuzhou.md"
   },
   {
-    "name": "10-yuzhou'sqinxian",
+    "name": "《宇宙的琴弦》",
     "file": "10-yuzhou'sqinxian.md"
   },
   {
-    "name": "11-Interstellar",
+    "name": "《星际穿越》",
     "file": "11-Interstellar.md"
   },
   {
-    "name": "12-fangshengphuimengjiandziyangma",
+    "name": "《仿生人会梦见电子羊吗？》",
     "file": "12-fangshengphuimengjiandziyangma.md"
   },
   {
-    "name": "13-Kelyhu",
+    "name": "《克莱因壶》",
     "file": "13-Kelyhu.md"
   },
   {
-    "name": "14-soLarrys",
+    "name": "《索拉里斯》",
     "file": "14-soLarrys.md"
   },
   {
-    "name": "15-da-Vincimim",
+    "name": "《达芬奇密码》",
     "file": "15-da-Vincimim.md"
   },
   {
-    "name": "16-Baiyexing",
+    "name": "《白夜行》",
     "file": "16-Baiyexing.md"
   },
   {
-    "name": "17-xianyipX'sxianshen",
+    "name": "《嫌疑人X的献身》",
     "file": "17-xianyipX'sxianshen.md"
   },
   {
-    "name": "18-eyi",
+    "name": "《恶意》",
     "file": "18-eyi.md"
   },
   {
-    "name": "19-Suf'ssjie",
+    "name": "《苏菲的世界》",
     "file": "19-Suf'ssjie.md"
   },
   {
-    "name": "20-cunzaiyuxuwu",
+    "name": "《存在与虚无》",
     "file": "20-cunzaiyuxuwu.md"
   },
   {
-    "name": "21-1984",
+    "name": "《1984》",
     "file": "21-1984.md"
   },
   {
-    "name": "22-mliXinsjie",
+    "name": "《美丽新世界》",
     "file": "22-mliXinsjie.md"
   },
   {
-    "name": "23-Humanjianshi",
+    "name": "《人类简史》",
     "file": "23-Humanjianshi.md"
   },
   {
-    "name": "24-1Q84",
+    "name": "《1Q84》",
     "file": "24-1Q84.md"
   },
   {
-    "name": "25-yunt",
+    "name": "《云图》",
     "file": "25-yunt.md"
   },
   {
-    "name": "26-2666",
+    "name": "《2666》",
     "file": "26-2666.md"
   },
   {
-    "name": "27-ruguozaidongye1gelvp",
+    "name": "《如果在冬夜，一个旅人》",
     "file": "27-ruguozaidongye1gelvp.md"
   },
   {
-    "name": "28-youlxs",
+    "name": "《尤利西斯》",
     "file": "28-youlxs.md"
   },
   {
-    "name": "29-zhuiyisishuiYearh",
+    "name": "《追忆似水年华》",
     "file": "29-zhuiyisishuiYearh.md"
   },
   {
-    "name": "30-One-Hundred-Years",
+    "name": "《百年孤独》",
     "file": "30-One-Hundred-Years.md"
   },
   {
-    "name": "31-sikaoKuaiyuMan",
+    "name": "《思考，快与慢》",
     "file": "31-sikaoKuaiyuMan.md"
   },
   {
-    "name": "32-yxiangli",
+    "name": "《影响力》",
     "file": "32-yxiangli.md"
   },
   {
-    "name": "33-wuhezhizhong",
+    "name": "《乌合之众》",
     "file": "33-wuhezhizhong.md"
   },
   {
-    "name": "34-qingxingsikao'sArt",
+    "name": "《清醒思考的艺术》",
     "file": "34-qingxingsikao'sArt.md"
   },
   {
-    "name": "35-qiongchalibaodian",
+    "name": "《穷查理宝典》",
     "file": "35-qiongchalibaodian.md"
   },
   {
-    "name": "36-Disappearance's13jitaijie",
+    "name": "《消失的13级台阶》",
     "file": "36-Disappearance's13jitaijie.md"
   },
   {
-    "name": "37-zhanxingshushapmof",
+    "name": "《占星术杀人魔法》",
     "file": "37-zhanxingshushapmof.md"
   },
   {
-    "name": "38-zhongbiaoHallIncident",
+    "name": "《钟表馆事件》",
     "file": "38-zhongbiaoHallIncident.md"
   },
   {
-    "name": "39-jsebianselong",
+    "name": "《金色变色龙》",
     "file": "39-jsebianselong.md"
   },
   {
-    "name": "40-GreeceguanMaterialZhimi",
+    "name": "《希腊棺材之谜》",
     "file": "40-GreeceguanMaterialZhimi.md"
   },
   {
-    "name": "41-lixiangCountry",
+    "name": "《理想国》",
     "file": "41-lixiangCountry.md"
   },
   {
-    "name": "42-Futurejianshi",
+    "name": "《未来简史》",
     "file": "42-Futurejianshi.md"
   },
   {
-    "name": "43-jinDayjianshi",
+    "name": "《今日简史》",
     "file": "43-jinDayjianshi.md"
   },
   {
-    "name": "44-AnimalEstate",
+    "name": "《动物庄园》",
     "file": "44-AnimalEstate.md"
   },
   {
-    "name": "45-holuanPeriod'saiqing",
+    "name": "《霍乱时期的爱情》",
     "file": "45-holuanPeriod'saiqing.md"
   },
   {
-    "name": "46-meiyoupgeitaxiexin'sshangxiao",
+    "name": "《没有人给他写信的上校》",
     "file": "46-meiyoupgeitaxiexin'sshangxiao.md"
   },
   {
-    "name": "47-zuChang'sqiut",
+    "name": "《族长的秋天》",
     "file": "47-zuChang'sqiut.md"
   },
   {
-    "name": "48-ziPrivate'sjy",
+    "name": "《自私的基因》",
     "file": "48-ziPrivate'sjy.md"
   },
   {
-    "name": "49-wuzhongqiyuan",
+    "name": "《物种起源》",
     "file": "49-wuzhongqiyuan.md"
   },
   {
-    "name": "50-Tao-Te-Ching",
+    "name": "《道德经》",
     "file": "50-Tao-Te-Ching.md"
   }
 ]

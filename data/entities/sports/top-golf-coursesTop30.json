@@ -1,126 +1,122 @@
 [
   {
-    "name": "001_St-Andrews-Old-Course",
+    "name": "圣安德鲁斯老球场（St Andrews Old Course）",
     "file": "001_St-Andrews-Old-Course.md"
   },
   {
-    "name": "002_Pebble-Beach-Golf-Links",
+    "name": "圆石滩高尔夫林克斯（Pebble Beach Golf Links）",
     "file": "002_Pebble-Beach-Golf-Links.md"
   },
   {
-    "name": "003_Pine-Valley-Golf-Club",
+    "name": "松树谷高尔夫俱乐部（Pine Valley Golf Club）",
     "file": "003_Pine-Valley-Golf-Club.md"
   },
   {
-    "name": "004_Augusta-National-Golf-Club",
+    "name": "奥古斯塔国家高尔夫俱乐部（Augusta National Golf Club）",
     "file": "004_Augusta-National-Golf-Club.md"
   },
   {
-    "name": "005_Cypress-Point-Club",
+    "name": "柏树点俱乐部（Cypress Point Club）",
     "file": "005_Cypress-Point-Club.md"
   },
   {
-    "name": "006_Muirfield",
+    "name": "缪菲尔德（Muirfield）",
     "file": "006_Muirfield.md"
   },
   {
-    "name": "007_Royal-County-Down-Golf-Club",
+    "name": "皇家乡村高尔夫俱乐部（Royal County Down Golf Club）",
     "file": "007_Royal-County-Down-Golf-Club.md"
   },
   {
-    "name": "008_Royal-Portrush-Golf-Club",
+    "name": "皇家波特拉什高尔夫俱乐部（Royal Portrush Golf Club）",
     "file": "008_Royal-Portrush-Golf-Club.md"
   },
   {
-    "name": "009_Sand-Hills-Golf-Club",
+    "name": "沙丘高尔夫度假村（Sand Hills Golf Club）",
     "file": "009_Sand-Hills-Golf-Club.md"
   },
   {
-    "name": "010_Royal-Birkdale-Golf-Club",
+    "name": "皇家伯克戴尔高尔夫俱乐部（Royal Birkdale Golf Club）",
     "file": "010_Royal-Birkdale-Golf-Club.md"
   },
   {
-    "name": "011_Shinnecock-Hills-Golf-Club",
+    "name": "辛纳科克山高尔夫俱乐部（Shinnecock Hills Golf Club）",
     "file": "011_Shinnecock-Hills-Golf-Club.md"
   },
   {
-    "name": "012_Royal-Troon-Golf-Club",
+    "name": "皇家特伦高尔夫俱乐部（Royal Troon Golf Club）",
     "file": "012_Royal-Troon-Golf-Club.md"
   },
   {
-    "name": "013_Turnberry-Ailsa-Course",
+    "name": "坦伯利（艾尔萨球场）（Turnberry (Ailsa Course)）",
     "file": "013_Turnberry-Ailsa-Course.md"
   },
   {
-    "name": "014_Congressional-Country-Club",
+    "name": "国会乡村俱乐部（Congressional Country Club）",
     "file": "014_Congressional-Country-Club.md"
   },
   {
-    "name": "015_The-Ocean-Course-at-Kiawah-Island",
+    "name": "基洼岛大洋球场（The Ocean Course at Kiawah Island）",
     "file": "015_The-Ocean-Course-at-Kiawah-Island.md"
   },
   {
-    "name": "016_Royal-Dornoch-Golf-Club",
+    "name": "皇家多诺赫高尔夫俱乐部（Royal Dornoch Golf Club）",
     "file": "016_Royal-Dornoch-Golf-Club.md"
   },
   {
-    "name": "017_SentryWorld",
+    "name": "哨兵世界（SentryWorld）",
     "file": "017_SentryWorld.md"
   },
   {
-    "name": "018_Royal-St-Georges-Golf-Club",
+    "name": "皇家圣乔治高尔夫俱乐部（Royal St George's Golf Club）",
     "file": "018_Royal-St-Georges-Golf-Club.md"
   },
   {
-    "name": "019_TPC-Sawgrass-Stadium-Course",
+    "name": "TPC 锯草球场（TPC Sawgrass (Stadium Course)）",
     "file": "019_TPC-Sawgrass-Stadium-Course.md"
   },
   {
-    "name": "020_Ballybunion-Golf-Club",
+    "name": "巴利巴尼高尔夫俱乐部（Ballybunion Golf Club）",
     "file": "020_Ballybunion-Golf-Club.md"
   },
   {
-    "name": "021_Royal-Melbourne-Golf-Club-West-Course",
+    "name": "皇家墨尔本高尔夫俱乐部（西球场）（Royal Melbourne Golf Club (West Course)）",
     "file": "021_Royal-Melbourne-Golf-Club-West-Course.md"
   },
   {
-    "name": "022_Whistling-Straits",
+    "name": "鲸岩高尔夫俱乐部（Whistling Straits）",
     "file": "022_Whistling-Straits.md"
   },
   {
-    "name": "023_PGA-National-Champion-Course",
+    "name": "PGA 国家度假村冠军球场（PGA National (Champion Course)）",
     "file": "023_PGA-National-Champion-Course.md"
   },
   {
-    "name": "024_Valderrama-Golf-Club",
+    "name": "瓦尔拉姆高尔夫俱乐部（Valderrama Golf Club）",
     "file": "024_Valderrama-Golf-Club.md"
   },
   {
-    "name": "025_Carnoustie-Golf-Links",
+    "name": "卡诺斯蒂高尔夫林克斯（Carnoustie Golf Links）",
     "file": "025_Carnoustie-Golf-Links.md"
   },
   {
-    "name": "026_Streamsong-Resort-Red-Course",
+    "name": "Streamsong 度假村（红球场）（Streamsong Resort (Red Course)）",
     "file": "026_Streamsong-Resort-Red-Course.md"
   },
   {
-    "name": "027_Royal-Liverpool-Golf-Club",
+    "name": "皇家利物浦高尔夫俱乐部（Royal Liverpool Golf Club）",
     "file": "027_Royal-Liverpool-Golf-Club.md"
   },
   {
-    "name": "028_Golf-de-Chantilly",
+    "name": "绍莱高尔夫俱乐部（Golf de Chantilly）",
     "file": "028_Golf-de-Chantilly.md"
   },
   {
-    "name": "029_Aronimink-Golf-Club",
+    "name": "亚伦希尔高尔夫俱乐部（Aronimink Golf Club）",
     "file": "029_Aronimink-Golf-Club.md"
   },
   {
-    "name": "030_Bay-Harbor-Golf-Club",
+    "name": "海湾港高尔夫俱乐部（Bay Harbor Golf Club）",
     "file": "030_Bay-Harbor-Golf-Club.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

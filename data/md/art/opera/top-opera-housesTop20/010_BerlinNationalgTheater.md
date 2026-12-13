@@ -1,6 +1,5 @@
 # 柏林国家歌剧院（Staatsoper Unter den Linden）
 
-![柏林国家歌剧院](../images/010_柏林国家歌剧院.jpg)
 
 ## 简介
 

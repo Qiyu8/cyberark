@@ -1,6 +1,5 @@
 # 巴伐利亚国家歌剧院（Bayerische Staatsoper）
 
-![巴伐利亚国家歌剧院](../images/011_巴伐利亚国家歌剧院.jpg)
 
 ## 简介
 

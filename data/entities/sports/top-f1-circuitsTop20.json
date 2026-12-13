@@ -1,86 +1,82 @@
 [
   {
-    "name": "001_Circuit-de-Monaco",
+    "name": "摩纳哥赛道（Circuit de Monaco）",
     "file": "001_Circuit-de-Monaco.md"
   },
   {
-    "name": "002_Silverstone-Circuit",
+    "name": "银石赛道（Silverstone Circuit）",
     "file": "002_Silverstone-Circuit.md"
   },
   {
-    "name": "003_Circuit-de-Spa-Francorchamps",
+    "name": "斯帕-弗朗科尔尚赛道（Circuit de Spa-Francorchamps）",
     "file": "003_Circuit-de-Spa-Francorchamps.md"
   },
   {
-    "name": "004_Autodromo-Nazionale-di-Monza",
+    "name": "蒙扎国家赛车场（Autodromo Nazionale di Monza）",
     "file": "004_Autodromo-Nazionale-di-Monza.md"
   },
   {
-    "name": "005_Suzuka-International-Racing-Course",
+    "name": "铃鹿国际赛车场（Suzuka International Racing Course）",
     "file": "005_Suzuka-International-Racing-Course.md"
   },
   {
-    "name": "006_Circuit-Gilles-Villeneuve",
+    "name": "维伦纽夫赛道（Circuit Gilles Villeneuve）",
     "file": "006_Circuit-Gilles-Villeneuve.md"
   },
   {
-    "name": "007_Autódromo-José-Carlos-Pace-Interlagos",
+    "name": "英特拉格斯赛道（Autódromo José Carlos Pace (Interlagos)）",
     "file": "007_Autódromo-José-Carlos-Pace-Interlagos.md"
   },
   {
-    "name": "008_Yas-Marina-Circuit",
+    "name": "亚斯码头赛道（Yas Marina Circuit）",
     "file": "008_Yas-Marina-Circuit.md"
   },
   {
-    "name": "009_Marina-Bay-Street-Circuit",
+    "name": "滨海湾街道赛道（Marina Bay Street Circuit）",
     "file": "009_Marina-Bay-Street-Circuit.md"
   },
   {
-    "name": "010_Circuit-of-the-Americas-COTA",
+    "name": "美洲赛道（COTA）（Circuit of the Americas (COTA)）",
     "file": "010_Circuit-of-the-Americas-COTA.md"
   },
   {
-    "name": "011_Shanghai-International-Circuit",
+    "name": "上海国际赛车场（Shanghai International Circuit）",
     "file": "011_Shanghai-International-Circuit.md"
   },
   {
-    "name": "012_Red-Bull-Ring",
+    "name": "红牛环赛道（Red Bull Ring）",
     "file": "012_Red-Bull-Ring.md"
   },
   {
-    "name": "013_Hungaroring",
+    "name": "亨格罗林赛道（Hungaroring）",
     "file": "013_Hungaroring.md"
   },
   {
-    "name": "014_Circuit-de-Barcelona-Catalunya",
+    "name": "巴塞罗那-加泰罗尼亚赛道（Circuit de Barcelona-Catalunya）",
     "file": "014_Circuit-de-Barcelona-Catalunya.md"
   },
   {
-    "name": "015_Baku-City-Circuit",
+    "name": "巴库城市赛道（Baku City Circuit）",
     "file": "015_Baku-City-Circuit.md"
   },
   {
-    "name": "016_Albert-Park-Circuit-Melbourne-Grand-Prix-Circuit",
+    "name": "阿尔伯特公园赛道（Albert Park Circuit (Melbourne Grand Prix Circuit)）",
     "file": "016_Albert-Park-Circuit-Melbourne-Grand-Prix-Circuit.md"
   },
   {
-    "name": "017_Bahrain-International-Circuit",
+    "name": "巴林国际赛车场（Bahrain International Circuit）",
     "file": "017_Bahrain-International-Circuit.md"
   },
   {
-    "name": "018_Circuit-Zandvoort",
+    "name": "赞德沃特赛道（Circuit Zandvoort）",
     "file": "018_Circuit-Zandvoort.md"
   },
   {
-    "name": "019_Jeddah-Corniche-Circuit",
+    "name": "吉达滨海赛道（Jeddah Corniche Circuit）",
     "file": "019_Jeddah-Corniche-Circuit.md"
   },
   {
-    "name": "020_Hockenheimring",
+    "name": "霍根海姆赛道（Hockenheimring）",
     "file": "020_Hockenheimring.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

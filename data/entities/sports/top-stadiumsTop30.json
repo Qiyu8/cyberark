@@ -1,126 +1,122 @@
 [
   {
-    "name": "001_Colosseum",
+    "name": "罗马斗兽场（Colosseum）",
     "file": "001_Colosseum.md"
   },
   {
-    "name": "002_Wembley-Stadium",
+    "name": "温布利球场（Wembley Stadium）",
     "file": "002_Wembley-Stadium.md"
   },
   {
-    "name": "003_Maracana-Stadium",
+    "name": "马拉卡纳体育场（Maracana Stadium）",
     "file": "003_Maracana-Stadium.md"
   },
   {
-    "name": "004_Camp-Nou",
+    "name": "诺坎普球场（Camp Nou）",
     "file": "004_Camp-Nou.md"
   },
   {
-    "name": "005_Beijing-National-Stadium-Birds-Nest",
+    "name": "北京国家体育场（鸟巢）（Beijing National Stadium (Bird's Nest)）",
     "file": "005_Beijing-National-Stadium-Birds-Nest.md"
   },
   {
-    "name": "006_Santiago-Bernabeu-Stadium",
+    "name": "圣地亚哥·伯纳乌球场（Santiago Bernabeu Stadium）",
     "file": "006_Santiago-Bernabeu-Stadium.md"
   },
   {
-    "name": "007_Old-Trafford",
+    "name": "老特拉福德球场（Old Trafford）",
     "file": "007_Old-Trafford.md"
   },
   {
-    "name": "008_Signal-Iduna-Park",
+    "name": "西格纳尔·伊杜纳公园球场（Signal Iduna Park）",
     "file": "008_Signal-Iduna-Park.md"
   },
   {
-    "name": "009_San-Siro-Stadium",
+    "name": "圣西罗球场（San Siro Stadium）",
     "file": "009_San-Siro-Stadium.md"
   },
   {
-    "name": "010_Allianz-Arena",
+    "name": "安联球场（Allianz Arena）",
     "file": "010_Allianz-Arena.md"
   },
   {
-    "name": "011_Estadio-Azteca",
+    "name": "阿兹台克球场（Estadio Azteca）",
     "file": "011_Estadio-Azteca.md"
   },
   {
-    "name": "012_Yankee-Stadium",
+    "name": "洋基体育场（Yankee Stadium）",
     "file": "012_Yankee-Stadium.md"
   },
   {
-    "name": "013_Madison-Square-Garden",
+    "name": "麦迪逊广场花园（Madison Square Garden）",
     "file": "013_Madison-Square-Garden.md"
   },
   {
-    "name": "014_Stade-de-France",
+    "name": "法兰西体育场（Stade de France）",
     "file": "014_Stade-de-France.md"
   },
   {
-    "name": "015_Melbourne-Cricket-Ground",
+    "name": "墨尔本板球场（Melbourne Cricket Ground）",
     "file": "015_Melbourne-Cricket-Ground.md"
   },
   {
-    "name": "016_AT&T-Stadium",
+    "name": "AT&T体育场（AT&T Stadium）",
     "file": "016_AT&T-Stadium.md"
   },
   {
-    "name": "017_Wimbledon-Centre-Court",
+    "name": "温布尔登中心球场（Wimbledon Centre Court）",
     "file": "017_Wimbledon-Centre-Court.md"
   },
   {
-    "name": "018_Dodger-Stadium",
+    "name": "道奇体育场（Dodger Stadium）",
     "file": "018_Dodger-Stadium.md"
   },
   {
-    "name": "019_Anfield",
+    "name": "安菲尔德球场（Anfield）",
     "file": "019_Anfield.md"
   },
   {
-    "name": "020_Mercedes-Benz-Stadium",
+    "name": "梅赛德斯-奔驰体育场（Mercedes-Benz Stadium）",
     "file": "020_Mercedes-Benz-Stadium.md"
   },
   {
-    "name": "021_Rose-Bowl",
+    "name": "罗斯碗（Rose Bowl）",
     "file": "021_Rose-Bowl.md"
   },
   {
-    "name": "022_Circuit-de-Monaco",
+    "name": "蒙特卡洛赛道（Circuit de Monaco）",
     "file": "022_Circuit-de-Monaco.md"
   },
   {
-    "name": "023_Silverstone-Circuit",
+    "name": "银石赛道（Silverstone Circuit）",
     "file": "023_Silverstone-Circuit.md"
   },
   {
-    "name": "024_London-Stadium",
+    "name": "伦敦奥林匹克体育场（London Stadium）",
     "file": "024_London-Stadium.md"
   },
   {
-    "name": "025_Singapore-National-Stadium",
+    "name": "新加坡国家体育场（Singapore National Stadium）",
     "file": "025_Singapore-National-Stadium.md"
   },
   {
-    "name": "026_Celtic-Park",
+    "name": "凯尔特人公园球场（Celtic Park）",
     "file": "026_Celtic-Park.md"
   },
   {
-    "name": "027_Olympiastadion-Berlin",
+    "name": "柏林奥林匹克体育场（Olympiastadion Berlin）",
     "file": "027_Olympiastadion-Berlin.md"
   },
   {
-    "name": "028_Fenway-Park",
+    "name": "芬威公园球场（Fenway Park）",
     "file": "028_Fenway-Park.md"
   },
   {
-    "name": "029_Sydney-Cricket-Ground",
+    "name": "悉尼板球场（Sydney Cricket Ground）",
     "file": "029_Sydney-Cricket-Ground.md"
   },
   {
-    "name": "030_Suzuka-Circuit",
+    "name": "铃鹿赛道（Suzuka Circuit）",
     "file": "030_Suzuka-Circuit.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

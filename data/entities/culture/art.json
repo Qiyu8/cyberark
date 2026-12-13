@@ -1,502 +1,502 @@
 [
   {
-    "name": "01_HandinHand_shouLashou_",
+    "name": "🤝 Hand in Hand (手拉手)",
     "file": "music/olympic-anthems/entities/T1/01_HandinHand_shouLashou_.md"
   },
   {
-    "name": "01_TCLChinaDaTheater",
+    "name": "🎬 TCL中国大剧院（TCL Chinese Theatre）",
     "file": "cinema/entities/T1/01_TCLChinaDaTheater.md"
   },
   {
-    "name": "01_tfunLan",
+    "name": "🧿 蒂芙尼蓝（Tiffany Blue）",
     "file": "color/entities/T1/01_tfunLan.md"
   },
   {
-    "name": "01_zhiailisi",
+    "name": "💕 致爱丽丝",
     "file": "music/piano-pieces/entities/T1/01_zhiailisi.md"
   },
   {
-    "name": "02_Barcelona_bsLuon_",
+    "name": "🎤 Barcelona (巴塞罗那)",
     "file": "music/olympic-anthems/entities/T1/02_Barcelona_bsLuon_.md"
   },
   {
-    "name": "02_KelyLan",
+    "name": "🔵 克莱因蓝（International Klein Blue）",
     "file": "color/entities/T1/02_KelyLan.md"
   },
   {
-    "name": "02_MoonlightSonata",
+    "name": "🌙 月光奏鸣曲",
     "file": "music/piano-pieces/entities/T1/02_MoonlightSonata.md"
   },
   {
-    "name": "02_hjAlbertConcert-Hall",
+    "name": "👑 皇家阿尔伯特音乐厅（Royal Albert Hall）",
     "file": "cinema/entities/T1/02_hjAlbertConcert-Hall.md"
   },
   {
-    "name": "03_BoheLv",
+    "name": "🌿 薄荷绿（Mint Green）",
     "file": "color/entities/T1/03_BoheLv.md"
   },
   {
-    "name": "03_ThePoweroftheDream_mengxiang'sliliang_",
+    "name": "🌟 The Power of the Dream (梦想的力量)",
     "file": "music/olympic-anthems/entities/T1/03_ThePoweroftheDream_mengxiang'sliliang_.md"
   },
   {
-    "name": "03_junduijinxingqu",
+    "name": "🪖 军队进行曲",
     "file": "music/piano-pieces/entities/T1/03_junduijinxingqu.md"
   },
   {
-    "name": "03_msKeDaTheater",
+    "name": "🎭 莫斯科大剧院（Bolshoi Theatre）",
     "file": "cinema/entities/T1/03_msKeDaTheater.md"
   },
   {
-    "name": "04_Reach_chongxiangdianf_",
+    "name": "🏔️ Reach (冲向巅峰)",
     "file": "music/olympic-anthems/entities/T1/04_Reach_chongxiangdianf_.md"
   },
   {
-    "name": "04_menghuanqu",
+    "name": "💭 梦幻曲",
     "file": "music/piano-pieces/entities/T1/04_menghuanqu.md"
   },
   {
-    "name": "04_shanhuCheng",
+    "name": "🪸 珊瑚橙（Living Coral）",
     "file": "color/entities/T1/04_shanhuCheng.md"
   },
   {
-    "name": "04_wyeNaNationalgTheater",
+    "name": "🎻 维也纳国家歌剧院（Wiener Staatsoper）",
     "file": "cinema/entities/T1/04_wyeNaNationalgTheater.md"
   },
   {
-    "name": "05_CannesFilm-FestivalLoumaerDaTheater",
+    "name": "🏆 戛纳电影节卢米埃尔大剧院（Palais des Festivals - Grand Théâtre Lumière）",
     "file": "cinema/entities/T1/05_CannesFilm-FestivalLoumaerDaTheater.md"
   },
   {
-    "name": "05_TheFlame_Sainthuo_",
+    "name": "🔥 The Flame (圣火)",
     "file": "music/olympic-anthems/entities/T1/05_TheFlame_Sainthuo_.md"
   },
   {
-    "name": "05_bogenNoHong",
+    "name": "🍷 勃艮第红（Burgundy）",
     "file": "color/entities/T1/05_bogenNoHong.md"
   },
   {
-    "name": "05_xDogyuanwuqu",
+    "name": "🐕 小狗圆舞曲",
     "file": "music/piano-pieces/entities/T1/05_xDogyuanwuqu.md"
   },
   {
-    "name": "06_Heroes_yxiong_",
+    "name": "🦸 Heroes (英雄)",
     "file": "music/olympic-anthems/entities/T1/06_Heroes_yxiong_.md"
   },
   {
-    "name": "06_Montrosej",
+    "name": "🌹 玫瑰金（Rose Gold）",
     "file": "color/entities/T1/06_Montrosej.md"
   },
   {
-    "name": "06_Revolutionlianxiqu",
+    "name": "✊ 革命练习曲",
     "file": "music/piano-pieces/entities/T1/06_Revolutionlianxiqu.md"
   },
   {
-    "name": "06_VenicefenghuangTheater",
+    "name": "🔥 威尼斯凤凰剧院（Teatro La Fenice）",
     "file": "cinema/entities/T1/06_VenicefenghuangTheater.md"
   },
   {
-    "name": "07_New-YorkDadouhuigTheater",
+    "name": "🗽 纽约大都会歌剧院（Metropolitan Opera House）",
     "file": "cinema/entities/T1/07_New-YorkDadouhuigTheater.md"
   },
   {
-    "name": "07_Oceania_DayangContinent_",
+    "name": "🌊 Oceania (大洋洲)",
     "file": "music/olympic-anthems/entities/T1/07_Oceania_DayangContinent_.md"
   },
   {
-    "name": "07_yudiPrelude",
+    "name": "🌧️ 雨滴前奏曲",
     "file": "music/piano-pieces/entities/T1/07_yudiPrelude.md"
   },
   {
-    "name": "07_zumuLv",
+    "name": "💎 祖母绿（Emerald Green）",
     "file": "color/entities/T1/07_zumuLv.md"
   },
   {
-    "name": "08_HermesCheng",
+    "name": "📦 爱马仕橙（Hermès Orange）",
     "file": "color/entities/T1/08_HermesCheng.md"
   },
   {
-    "name": "08_PasstheFlame_cdiSainthuo_",
+    "name": "🏃 Pass the Flame (传递圣火)",
     "file": "music/olympic-anthems/entities/T1/08_PasstheFlame_cdiSainthuo_.md"
   },
   {
-    "name": "08_Sydney-Opera",
+    "name": "⛵ 悉尼歌剧院（Sydney Opera House）",
     "file": "cinema/entities/T1/08_Sydney-Opera.md"
   },
   {
-    "name": "08_beichuangSonata",
+    "name": "💔 悲怆奏鸣曲",
     "file": "music/piano-pieces/entities/T1/08_beichuangSonata.md"
   },
   {
-    "name": "09_OneWorldOneDream_tong1gesjietong1gemengxiang_",
+    "name": "🌍 One World One Dream (同一个世界同一个梦想)",
     "file": "music/olympic-anthems/entities/T1/09_OneWorldOneDream_tong1gesjietong1gemengxiang_.md"
   },
   {
-    "name": "09_ShanghaiDaTheater",
+    "name": "🏯 上海大剧院（Shanghai Grand Theatre）",
     "file": "cinema/entities/T1/09_ShanghaiDaTheater.md"
   },
   {
-    "name": "09_Turkeyjinxingqu",
+    "name": "🇹🇷 土耳其进行曲",
     "file": "music/piano-pieces/entities/T1/09_Turkeyjinxingqu.md"
   },
   {
-    "name": "09_xunyicaoZi",
+    "name": "💜 薰衣草紫（Lavender Purple）",
     "file": "color/entities/T1/09_xunyicaoZi.md"
   },
   {
-    "name": "10_BerlinaileConcert-Hall",
+    "name": "🎵 柏林爱乐音乐厅（Berlin Philharmonie）",
     "file": "cinema/entities/T1/10_BerlinaileConcert-Hall.md"
   },
   {
-    "name": "10_Lvsongsse",
+    "name": "🦚 绿松石色（Turquoise）",
     "file": "color/entities/T1/10_Lvsongsse.md"
   },
   {
-    "name": "10_YouandMe_woheni_",
+    "name": "🎵 You and Me (我和你)",
     "file": "music/olympic-anthems/entities/T1/10_YouandMe_woheni_.md"
   },
   {
-    "name": "10_xxingxingbianzouqu",
+    "name": "⭐ 小星星变奏曲",
     "file": "music/piano-pieces/entities/T1/10_xxingxingbianzouqu.md"
   },
   {
-    "name": "11_Shaof'sqidao",
+    "name": "🙏 少女的祈祷",
     "file": "music/piano-pieces/entities/T1/11_Shaof'sqidao.md"
   },
   {
-    "name": "12_ALabfenggqu",
+    "name": "🕌 阿拉伯风格曲",
     "file": "music/piano-pieces/entities/T1/12_ALabfenggqu.md"
   },
   {
-    "name": "13_Moonlight",
+    "name": "🌕 月光",
     "file": "music/piano-pieces/entities/T1/13_Moonlight.md"
   },
   {
-    "name": "14_mengZhong'shunli",
+    "name": "💒 梦中的婚礼",
     "file": "music/piano-pieces/entities/T1/14_mengZhong'shunli.md"
   },
   {
-    "name": "15_qiuDayPrivateyu",
+    "name": "🍂 秋日私语",
     "file": "music/piano-pieces/entities/T1/15_qiuDayPrivateyu.md"
   },
   {
-    "name": "16_shuibian'sAdilina",
+    "name": "💧 水边的阿狄丽娜",
     "file": "music/piano-pieces/entities/T1/16_shuibian'sAdilina.md"
   },
   {
-    "name": "17_ai'sjinian",
+    "name": "💝 爱的纪念",
     "file": "music/piano-pieces/entities/T1/17_ai'sjinian.md"
   },
   {
-    "name": "18_mingyunSymphony（PianoEdition）",
+    "name": "⚡ 命运交响曲（钢琴版）",
     "file": "music/piano-pieces/entities/T1/18_mingyunSymphony（PianoEdition）.md"
   },
   {
-    "name": "19_teLake",
+    "name": "🦢 天鹅湖",
     "file": "music/piano-pieces/entities/T1/19_teLake.md"
   },
   {
-    "name": "20_LansednaoRiver",
+    "name": "💙 蓝色多瑙河",
     "file": "music/piano-pieces/entities/T1/20_LansednaoRiver.md"
   },
   {
-    "name": "21_Canon",
+    "name": "♾️ 卡农",
     "file": "music/piano-pieces/entities/T1/21_Canon.md"
   },
   {
-    "name": "22_Gxianshang'syongtandiao",
+    "name": "🎻 G弦上的咏叹调",
     "file": "music/piano-pieces/entities/T1/22_Gxianshang'syongtandiao.md"
   },
   {
-    "name": "23_xbuwuqu",
+    "name": "🎩 小步舞曲",
     "file": "music/piano-pieces/entities/T1/23_xbuwuqu.md"
   },
   {
-    "name": "24_youmoqu",
+    "name": "😄 幽默曲",
     "file": "music/piano-pieces/entities/T1/24_youmoqu.md"
   },
   {
-    "name": "25_sLaovwuqu",
+    "name": "💃 斯拉夫舞曲",
     "file": "music/piano-pieces/entities/T1/25_sLaovwuqu.md"
   },
   {
-    "name": "26_HungarywuquNo5No",
+    "name": "🇭🇺 匈牙利舞曲第5号",
     "file": "music/piano-pieces/entities/T1/26_HungarywuquNo5No.md"
   },
   {
-    "name": "27_yaolanqu",
+    "name": "👶 摇篮曲",
     "file": "music/piano-pieces/entities/T1/27_yaolanqu.md"
   },
   {
-    "name": "28_aizhimeng",
+    "name": "💗 爱之梦",
     "file": "music/piano-pieces/entities/T1/28_aizhimeng.md"
   },
   {
-    "name": "29_zhongsheng",
+    "name": "🔔 钟声",
     "file": "music/piano-pieces/entities/T1/29_zhongsheng.md"
   },
   {
-    "name": "30_HungarykuangxiangquNo2No",
+    "name": "🇭🇺 匈牙利狂想曲第2号",
     "file": "music/piano-pieces/entities/T1/30_HungarykuangxiangquNo2No.md"
   },
   {
-    "name": "31_AnweiquNo3No",
+    "name": "🤗 安慰曲第3号",
     "file": "music/piano-pieces/entities/T1/31_AnweiquNo3No.md"
   },
   {
-    "name": "32_huanxiangjixingqu",
+    "name": "💫 幻想即兴曲",
     "file": "music/piano-pieces/entities/T1/32_huanxiangjixingqu.md"
   },
   {
-    "name": "33_yxiongPolandwuqu",
+    "name": "🦅 英雄波兰舞曲",
     "file": "music/piano-pieces/entities/T1/33_yxiongPolandwuqu.md"
   },
   {
-    "name": "34_xushiquNo1No",
+    "name": "📖 叙事曲第1号",
     "file": "music/piano-pieces/entities/T1/34_xushiquNo1No.md"
   },
   {
-    "name": "35_zunyu（PianoQuintet）",
+    "name": "🐟 鳟鱼（钢琴五重奏）",
     "file": "music/piano-pieces/entities/T1/35_zunyu（PianoQuintet）.md"
   },
   {
-    "name": "36_Musicshunjian",
+    "name": "⏱️ 音乐瞬间",
     "file": "music/piano-pieces/entities/T1/36_Musicshunjian.md"
   },
   {
-    "name": "37_yeMontrose",
+    "name": "🌹 野玫瑰",
     "file": "music/piano-pieces/entities/T1/37_yeMontrose.md"
   },
   {
-    "name": "38_geimuqin",
+    "name": "👩 给母亲",
     "file": "music/piano-pieces/entities/T1/38_geimuqin.md"
   },
   {
-    "name": "39_xingkong",
+    "name": "🌌 星空",
     "file": "music/piano-pieces/entities/T1/39_xingkong.md"
   },
   {
-    "name": "40_sixiangqu",
+    "name": "🏡 思乡曲",
     "file": "music/piano-pieces/entities/T1/40_sixiangqu.md"
   },
   {
-    "name": "41_KeLuodykuangxiangqu",
+    "name": "🇭🇷 克罗地亚狂想曲",
     "file": "music/piano-pieces/entities/T1/41_KeLuodykuangxiangqu.md"
   },
   {
-    "name": "42_chuEgyptji",
+    "name": "🚪 出埃及记",
     "file": "music/piano-pieces/entities/T1/42_chuEgyptji.md"
   },
   {
-    "name": "43_yefengfeiwu",
+    "name": "🐝 野蜂飞舞",
     "file": "music/piano-pieces/entities/T1/43_yefengfeiwu.md"
   },
   {
-    "name": "44_penquan",
+    "name": "⛲ 喷泉",
     "file": "music/piano-pieces/entities/T1/44_penquan.md"
   },
   {
-    "name": "45_yeyingzaigchang",
+    "name": "🐦 夜莺在歌唱",
     "file": "music/piano-pieces/entities/T1/45_yeyingzaigchang.md"
   },
   {
-    "name": "46_Joker",
+    "name": "🤡 小丑",
     "file": "music/piano-pieces/entities/T1/46_Joker.md"
   },
   {
-    "name": "47_guangMingxing",
+    "name": "☀️ 光明行",
     "file": "music/piano-pieces/entities/T1/47_guangMingxing.md"
   },
   {
-    "name": "48_HuangRiverPianoConcerto",
+    "name": "🌊 黄河钢琴协奏曲",
     "file": "music/piano-pieces/entities/T1/48_HuangRiverPianoConcerto.md"
   },
   {
-    "name": "49_liangzhuViolinConcerto（PianoEdition）",
+    "name": "🦋 梁祝小提琴协奏曲（钢琴版）",
     "file": "music/piano-pieces/entities/T1/49_liangzhuViolinConcerto（PianoEdition）.md"
   },
   {
-    "name": "50_mhua3nong（PianoEdition）",
+    "name": "🌸 梅花三弄（钢琴版）",
     "file": "music/piano-pieces/entities/T1/50_mhua3nong（PianoEdition）.md"
   },
   {
-    "name": "Aerp",
+    "name": "☁️ 阿尔普",
     "file": "painting/entities/T1/Aerp.md"
   },
   {
-    "name": "Al·Moore",
+    "name": "阿兰·摩尔",
     "file": "comics/entities/T1/Al·Moore.md"
   },
   {
-    "name": "Andchong",
+    "name": "安达充",
     "file": "comics/entities/T1/Andchong.md"
   },
   {
-    "name": "Andy·Warhol",
+    "name": "⭐ 安迪·沃霍尔",
     "file": "painting/entities/T1/Andy·Warhol.md"
   },
   {
-    "name": "Aohaozai",
+    "name": "奥浩哉",
     "file": "comics/entities/T1/Aohaozai.md"
   },
   {
-    "name": "Aojf",
+    "name": "🌸 奥基弗",
     "file": "painting/entities/T1/Aojf.md"
   },
   {
-    "name": "AosTe·Joe",
+    "name": "奥斯特·乔",
     "file": "comics/entities/T1/AosTe·Joe.md"
   },
   {
-    "name": "Caravaggio",
+    "name": "🕯️ 卡拉瓦乔",
     "file": "painting/entities/T1/Caravaggio.md"
   },
   {
-    "name": "Constable",
+    "name": "🌿 康斯特布尔",
     "file": "painting/entities/T1/Constable.md"
   },
   {
-    "name": "Courbet",
+    "name": "🪨 库尔贝",
     "file": "painting/entities/T1/Courbet.md"
   },
   {
-    "name": "Dali",
+    "name": "⏰ 达利",
     "file": "painting/entities/T1/Dali.md"
   },
   {
-    "name": "Damuwp",
+    "name": "大暮维人",
     "file": "comics/entities/T1/Damuwp.md"
   },
   {
-    "name": "Daumier",
+    "name": "✒️ 杜米埃",
     "file": "painting/entities/T1/Daumier.md"
   },
   {
-    "name": "David",
+    "name": "⚔️ 大卫",
     "file": "painting/entities/T1/David.md"
   },
   {
-    "name": "Degas",
+    "name": "💃 德加",
     "file": "painting/entities/T1/Degas.md"
   },
   {
-    "name": "Delacroix",
+    "name": "🔥 德拉克洛瓦",
     "file": "painting/entities/T1/Delacroix.md"
   },
   {
-    "name": "Eugene·KaLier",
+    "name": "🌹 尤金·卡里尔",
     "file": "painting/entities/T1/Eugene·KaLier.md"
   },
   {
-    "name": "Fanzeng",
+    "name": "👺 范曾",
     "file": "painting/entities/T1/Chinese-painters/Fanzeng.md"
   },
   {
-    "name": "Frank·Miller",
+    "name": "弗兰克·米勒",
     "file": "comics/entities/T1/Frank·Miller.md"
   },
   {
-    "name": "GaoBridgeyang1",
+    "name": "高桥阳一",
     "file": "comics/entities/T1/GaoBridgeyang1.md"
   },
   {
-    "name": "Gauguin",
+    "name": "🌴 高更",
     "file": "painting/entities/T1/Gauguin.md"
   },
   {
-    "name": "Gericault",
+    "name": "🌊 籍里柯",
     "file": "painting/entities/T1/Gericault.md"
   },
   {
-    "name": "Goya",
+    "name": "⚡ 戈雅",
     "file": "painting/entities/T1/Goya.md"
   },
   {
-    "name": "Huangbhong",
+    "name": "🌑 黄宾虹",
     "file": "painting/entities/T1/Chinese-painters/Huangbhong.md"
   },
   {
-    "name": "Huangyulang",
+    "name": "黄玉郎",
     "file": "comics/entities/T1/Huangyulang.md"
   },
   {
-    "name": "Huangzhou",
+    "name": "🐎 黄胄",
     "file": "painting/entities/T1/Chinese-painters/Huangzhou.md"
   },
   {
-    "name": "Ingres",
+    "name": "📏 安格尔",
     "file": "painting/entities/T1/Ingres.md"
   },
   {
-    "name": "Jack·Keb",
+    "name": "杰克·科比",
     "file": "comics/entities/T1/Jack·Keb.md"
   },
   {
-    "name": "Johns",
+    "name": "🚩 约翰斯",
     "file": "painting/entities/T1/Johns.md"
   },
   {
-    "name": "Kandinsky",
+    "name": "🌀 康定斯基",
     "file": "painting/entities/T1/Kandinsky.md"
   },
   {
-    "name": "KasTe",
+    "name": "👶 卡萨特",
     "file": "painting/entities/T1/KasTe.md"
   },
   {
-    "name": "Klimt",
+    "name": "✨ 克里姆特",
     "file": "painting/entities/T1/Klimt.md"
   },
   {
-    "name": "LeeKuchan",
+    "name": "🦅 李苦禅",
     "file": "painting/entities/T1/Chinese-painters/LeeKuchan.md"
   },
   {
-    "name": "Leekeran",
+    "name": "🏞️ 李可染",
     "file": "painting/entities/T1/Chinese-painters/Leekeran.md"
   },
   {
-    "name": "Liqtengst",
+    "name": "🎺 里奇滕斯坦",
     "file": "painting/entities/T1/Liqtengst.md"
   },
   {
-    "name": "LuoSenbg",
+    "name": "🛏️ 罗森伯格",
     "file": "painting/entities/T1/LuoSenbg.md"
   },
   {
-    "name": "LuoZhongli",
+    "name": "👨 罗中立",
     "file": "painting/entities/T1/Chinese-painters/LuoZhongli.md"
   },
   {
-    "name": "Luodan",
+    "name": "🗿 罗丹",
     "file": "painting/entities/T1/Luodan.md"
   },
   {
-    "name": "LuosKe",
+    "name": "🟠 罗斯科",
     "file": "painting/entities/T1/LuosKe.md"
   },
   {
-    "name": "Luost",
+    "name": "📜 罗塞蒂",
     "file": "painting/entities/T1/Luost.md"
   },
   {
-    "name": "Mark·tb",
+    "name": "🕉️ 马克·托比",
     "file": "painting/entities/T1/Mark·tb.md"
   },
   {
-    "name": "Matisse",
+    "name": "🦁 马蒂斯",
     "file": "painting/entities/T1/Matisse.md"
   },
   {
-    "name": "Michelangelo",
+    "name": "🏛️ 米开朗基罗",
     "file": "painting/entities/T1/Michelangelo.md"
   },
   {
-    "name": "Miller",
+    "name": "🌾 米勒",
     "file": "painting/entities/T1/Miller.md"
   },
   {
-    "name": "Mondrian",
+    "name": "▬ 蒙德里安",
     "file": "painting/entities/T1/Mondrian.md"
   },
   {
@@ -504,523 +504,499 @@
     "file": "comics/entities/T1/ONE.md"
   },
   {
-    "name": "Picasso",
+    "name": "🎭 毕加索",
     "file": "painting/entities/T1/Picasso.md"
   },
   {
-    "name": "Raphael",
+    "name": "👼 拉斐尔",
     "file": "painting/entities/T1/Raphael.md"
   },
   {
-    "name": "Rembrandt",
+    "name": "💡 伦勃朗",
     "file": "painting/entities/T1/Rembrandt.md"
   },
   {
-    "name": "Renoir",
+    "name": "🌺 雷诺阿",
     "file": "painting/entities/T1/Renoir.md"
   },
   {
-    "name": "Robert·KeLam",
+    "name": "罗伯特·克拉姆",
     "file": "comics/entities/T1/Robert·KeLam.md"
   },
   {
-    "name": "Rubens",
+    "name": "🎭 鲁本斯",
     "file": "painting/entities/T1/Rubens.md"
   },
   {
-    "name": "Schiele",
+    "name": "📍 席勒",
     "file": "painting/entities/T1/Schiele.md"
   },
   {
-    "name": "Seurat",
+    "name": "🔴 修拉",
     "file": "painting/entities/T1/Seurat.md"
   },
   {
-    "name": "TowerlTe",
+    "name": "🍰 塔伦特",
     "file": "painting/entities/T1/TowerlTe.md"
   },
   {
-    "name": "Turner",
+    "name": "🌅 透纳",
     "file": "painting/entities/T1/Turner.md"
   },
   {
-    "name": "Van-Gogh",
+    "name": "🌻 梵高",
     "file": "painting/entities/T1/Van-Gogh.md"
   },
   {
-    "name": "Vermeer",
+    "name": "🌟 维米尔",
     "file": "painting/entities/T1/Vermeer.md"
   },
   {
-    "name": "Warhol",
+    "name": "🎬 沃霍尔",
     "file": "painting/entities/T1/Warhol.md"
   },
   {
-    "name": "aerRe",
+    "name": "埃尔热",
     "file": "comics/entities/T1/aerRe.md"
   },
   {
-    "name": "anbqshi",
+    "name": "岸本齐史",
     "file": "comics/entities/T1/anbqshi.md"
   },
   {
-    "name": "bKeMan",
+    "name": "🎪 贝克曼",
     "file": "painting/entities/T1/bKeMan.md"
   },
   {
-    "name": "bLaKe",
+    "name": "🎸 布拉克",
     "file": "painting/entities/T1/bLaKe.md"
   },
   {
-    "name": "bd",
+    "name": "🎭 本顿",
     "file": "painting/entities/T1/bd.md"
   },
   {
-    "name": "bisLuo",
+    "name": "🏙️ 毕沙罗",
     "file": "painting/entities/T1/bisLuo.md"
   },
   {
-    "name": "blKe",
+    "name": "💧 波洛克",
     "file": "painting/entities/T1/blKe.md"
   },
   {
-    "name": "blhTe",
+    "name": "🎭 布莱希特",
     "file": "painting/entities/T1/blhTe.md"
   },
   {
-    "name": "btiaosi",
+    "name": "北条司",
     "file": "comics/entities/T1/btiaosi.md"
   },
   {
-    "name": "byTe",
+    "name": "🏛️ 波因特",
     "file": "painting/entities/T1/byTe.md"
   },
   {
-    "name": "changyu",
+    "name": "🌺 常玉",
     "file": "painting/entities/T1/changyu.md"
   },
   {
-    "name": "changyu",
-    "file": "painting/entities/T1/changyu.md"
-  },
-  {
-    "name": "chendanqing",
+    "name": "🏔️ 陈丹青",
     "file": "painting/entities/T1/Chinese-painters/chendanqing.md"
   },
   {
-    "name": "cheng10fa",
+    "name": "💃 程十发",
     "file": "painting/entities/T1/Chinese-painters/cheng10fa.md"
   },
   {
-    "name": "chenyifei",
+    "name": "🎼 陈逸飞",
     "file": "painting/entities/T1/Chinese-painters/chenyifei.md"
   },
   {
-    "name": "da-Vinci",
+    "name": "🎨 达·芬奇",
     "file": "painting/entities/T1/da-Vinci.md"
   },
   {
-    "name": "deerw",
+    "name": "🏛️ 德尔沃",
     "file": "painting/entities/T1/deerw.md"
   },
   {
-    "name": "dekn",
+    "name": "👩 德库宁",
     "file": "painting/entities/T1/dekn.md"
   },
   {
-    "name": "del",
+    "name": "🎨 德朗",
     "file": "painting/entities/T1/del.md"
   },
   {
-    "name": "deln",
+    "name": "⭕ 德劳内",
     "file": "painting/entities/T1/deln.md"
   },
   {
-    "name": "flz·Keln",
+    "name": "✒️ 弗朗兹·克莱恩",
     "file": "painting/entities/T1/flz·Keln.md"
   },
   {
-    "name": "flz·merKe",
+    "name": "🐴 弗朗兹·马尔克",
     "file": "painting/entities/T1/flz·merKe.md"
   },
   {
-    "name": "fn",
+    "name": "👨‍👩‍👧 费宁",
     "file": "painting/entities/T1/fn.md"
   },
   {
-    "name": "fubaos",
+    "name": "🎋 傅抱石",
     "file": "painting/entities/T1/Chinese-painters/fubaos.md"
   },
   {
-    "name": "fujianyib",
+    "name": "富坚义博",
     "file": "comics/entities/T1/fujianyib.md"
   },
   {
-    "name": "gHallchun1",
+    "name": "古馆春一",
     "file": "comics/entities/T1/gHallchun1.md"
   },
   {
-    "name": "gLis",
+    "name": "🪟 格里斯",
     "file": "painting/entities/T1/gLis.md"
   },
   {
-    "name": "guizhenghe",
+    "name": "桂正和",
     "file": "comics/entities/T1/guizhenghe.md"
   },
   {
-    "name": "heMonthshenhong",
+    "name": "和月伸宏",
     "file": "comics/entities/T1/heMonthshenhong.md"
   },
   {
-    "name": "hejy",
+    "name": "👩 何家英",
     "file": "painting/entities/T1/Chinese-painters/hejy.md"
   },
   {
-    "name": "hengTe",
+    "name": "💡 亨特",
     "file": "painting/entities/T1/hengTe.md"
   },
   {
-    "name": "hmierd",
+    "name": "🏠 汉密尔顿",
     "file": "painting/entities/T1/hmierd.md"
   },
   {
-    "name": "hop",
+    "name": "🌃 霍普",
     "file": "painting/entities/T1/hop.md"
   },
   {
-    "name": "huais",
+    "name": "🌾 怀斯",
     "file": "painting/entities/T1/huais.md"
   },
   {
-    "name": "huangchuanhong",
+    "name": "荒川弘",
     "file": "comics/entities/T1/huangchuanhong.md"
   },
   {
-    "name": "huisLe",
+    "name": "🎵 惠斯勒",
     "file": "painting/entities/T1/huisLe.md"
   },
   {
-    "name": "jLiKe",
+    "name": "🏛️ 基里科",
     "file": "painting/entities/T1/jLiKe.md"
   },
   {
-    "name": "jers·deer·Otto",
+    "name": "吉尔斯·德尔·奥托",
     "file": "comics/entities/T1/jers·deer·Otto.md"
   },
   {
-    "name": "jer·aer·glb",
+    "name": "吉尔·埃尔·格莱布",
     "file": "comics/entities/T1/jer·aer·glb.md"
   },
   {
-    "name": "jhNa",
+    "name": "🌆 基希纳",
     "file": "painting/entities/T1/jhNa.md"
   },
   {
-    "name": "jianMountainchuang",
+    "name": "谏山创",
     "file": "comics/entities/T1/jianMountainchuang.md"
   },
   {
-    "name": "jiejianxiaxia",
+    "name": "芥见下下",
     "file": "comics/entities/T1/jiejianxiaxia.md"
   },
   {
-    "name": "jim",
+    "name": "几米",
     "file": "comics/entities/T1/jim.md"
   },
   {
-    "name": "jingshangxiongyan",
+    "name": "井上雄彦",
     "file": "comics/entities/T1/jingshangxiongyan.md"
   },
   {
-    "name": "jiubaodaip",
+    "name": "久保带人",
     "file": "comics/entities/T1/jiubaodaip.md"
   },
   {
-    "name": "kaob",
+    "name": "🔩 考布",
     "file": "painting/entities/T1/kaob.md"
   },
   {
-    "name": "kb",
+    "name": "🦋 库宾",
     "file": "painting/entities/T1/kb.md"
   },
   {
-    "name": "kpKa",
+    "name": "🛫 库普卡",
     "file": "painting/entities/T1/kpKa.md"
   },
   {
-    "name": "kyingchun",
+    "name": "🌊 王迎春",
     "file": "painting/entities/T1/Chinese-painters/kyingchun.md"
   },
   {
-    "name": "lRe",
+    "name": "⚙️ 莱热",
     "file": "painting/entities/T1/lRe.md"
   },
   {
-    "name": "ld",
+    "name": "👗 莱顿",
     "file": "painting/entities/T1/ld.md"
   },
   {
-    "name": "lfengmian",
+    "name": "🎭 林风眠",
     "file": "painting/entities/T1/lfengmian.md"
   },
   {
-    "name": "lfengmian",
-    "file": "painting/entities/T1/lfengmian.md"
-  },
-  {
-    "name": "lhtengst",
+    "name": "🌼 利希滕斯坦",
     "file": "painting/entities/T1/lhtengst.md"
   },
   {
-    "name": "liuwx",
+    "name": "👨‍👩‍👧 刘文西",
     "file": "painting/entities/T1/Chinese-painters/liuwx.md"
   },
   {
-    "name": "liuxe",
+    "name": "🏗️ 刘小东",
     "file": "painting/entities/T1/Chinese-painters/liuxe.md"
   },
   {
-    "name": "lshenbg",
+    "name": "🗑️ 劳申伯格",
     "file": "painting/entities/T1/lshenbg.md"
   },
   {
-    "name": "mKe",
+    "name": "😱 蒙克",
     "file": "painting/entities/T1/mKe.md"
   },
   {
-    "name": "mLuo",
+    "name": "🌙 米罗",
     "file": "painting/entities/T1/mLuo.md"
   },
   {
-    "name": "man",
+    "name": "🎷 马奈",
     "file": "painting/entities/T1/man.md"
   },
   {
-    "name": "mbwus（Jean·jLuo）",
+    "name": "莫比乌斯（让·吉罗）",
     "file": "comics/entities/T1/mbwus（Jean·jLuo）.md"
   },
   {
-    "name": "mglTe",
+    "name": "🕊️ 马格利特",
     "file": "painting/entities/T1/mglTe.md"
   },
   {
-    "name": "ml",
+    "name": "🌺 米莱",
     "file": "painting/entities/T1/ml.md"
   },
   {
-    "name": "mld",
+    "name": "🏺 莫兰迪",
     "file": "painting/entities/T1/mld.md"
   },
   {
-    "name": "mn",
+    "name": "🌸 莫奈",
     "file": "painting/entities/T1/mn.md"
   },
   {
-    "name": "muCityxuehu",
+    "name": "木城雪户",
     "file": "comics/entities/T1/muCityxuehu.md"
   },
   {
-    "name": "nerde",
+    "name": "🌊 诺尔德",
     "file": "painting/entities/T1/nerde.md"
   },
   {
-    "name": "ner·gMan",
+    "name": "尼尔·盖曼",
     "file": "comics/entities/T1/ner·gMan.md"
   },
   {
-    "name": "niaoMountainMing",
+    "name": "鸟山明",
     "file": "comics/entities/T1/niaoMountainMing.md"
   },
   {
-    "name": "niuMan",
+    "name": "📏 纽曼",
     "file": "painting/entities/T1/niuMan.md"
   },
   {
-    "name": "nsTe",
+    "name": "🌳 恩斯特",
     "file": "painting/entities/T1/nsTe.md"
   },
   {
-    "name": "pantshou",
+    "name": "🪷 潘天寿",
     "file": "painting/entities/T1/Chinese-painters/pantshou.md"
   },
   {
-    "name": "panyuliang",
+    "name": "👩‍🎨 潘玉良",
     "file": "painting/entities/T1/panyuliang.md"
   },
   {
-    "name": "panyuliang",
-    "file": "painting/entities/T1/panyuliang.md"
-  },
-  {
-    "name": "phsty",
+    "name": "🏖️ 佩希施泰因",
     "file": "painting/entities/T1/phsty.md"
   },
   {
-    "name": "puzezhishu",
+    "name": "浦泽直树",
     "file": "comics/entities/T1/puzezhishu.md"
   },
   {
-    "name": "qBais",
+    "name": "🦐 齐白石",
     "file": "painting/entities/T1/qBais.md"
   },
   {
-    "name": "qBais",
-    "file": "painting/entities/T1/qBais.md"
-  },
-  {
-    "name": "shichuijiantail",
+    "name": "矢吹健太朗",
     "file": "comics/entities/T1/shichuijiantail.md"
   },
   {
-    "name": "shouzhongzhichong",
+    "name": "手冢治虫",
     "file": "comics/entities/T1/shouzhongzhichong.md"
   },
   {
-    "name": "sjTe",
+    "name": "👑 萨金特",
     "file": "painting/entities/T1/sjTe.md"
   },
   {
-    "name": "sl",
+    "name": "🏔️ 石鲁",
     "file": "painting/entities/T1/Chinese-painters/sl.md"
   },
   {
-    "name": "slangzhengzong",
+    "name": "士郎正宗",
     "file": "comics/entities/T1/slangzhengzong.md"
   },
   {
-    "name": "sshang",
+    "name": "⛰️ 塞尚",
     "file": "painting/entities/T1/sshang.md"
   },
   {
-    "name": "st·Lee",
+    "name": "斯坦·李",
     "file": "comics/entities/T1/st·Lee.md"
   },
   {
-    "name": "tengbshu",
+    "name": "藤本树",
     "file": "comics/entities/T1/tengbshu.md"
   },
   {
-    "name": "tj",
+    "name": "🪨 唐吉",
     "file": "painting/entities/T1/tj.md"
   },
   {
-    "name": "wTehaos",
+    "name": "🦢 沃特豪斯",
     "file": "painting/entities/T1/wTehaos.md"
   },
   {
-    "name": "weitianrong1lang",
+    "name": "尾田荣一郎",
     "file": "comics/entities/T1/weitianrong1lang.md"
   },
   {
-    "name": "wude",
+    "name": "🌽 伍德",
     "file": "painting/entities/T1/wude.md"
   },
   {
-    "name": "wuguanZhong",
+    "name": "🏔️ 吴冠中",
     "file": "painting/entities/T1/wuguanZhong.md"
   },
   {
-    "name": "wuguanZhong",
-    "file": "painting/entities/T1/wuguanZhong.md"
-  },
-  {
-    "name": "wuguanxiong",
+    "name": "👤 吴冠雄",
     "file": "painting/entities/T1/Chinese-painters/wuguanxiong.md"
   },
   {
-    "name": "wulunzun",
+    "name": "武论尊",
     "file": "comics/entities/T1/wulunzun.md"
   },
   {
-    "name": "wuzhonghusqing",
+    "name": "吾峠呼世晴",
     "file": "comics/entities/T1/wuzhonghusqing.md"
   },
   {
-    "name": "wuzuop",
+    "name": "🐂 吴作人",
     "file": "painting/entities/T1/Chinese-painters/wuzuop.md"
   },
   {
-    "name": "xKeerski",
+    "name": "👗 西科尔斯基",
     "file": "painting/entities/T1/xKeerski.md"
   },
   {
-    "name": "xiepode·fer",
+    "name": "谢泼德·费尔",
     "file": "comics/entities/T1/xiepode·fer.md"
   },
   {
-    "name": "xsl",
+    "name": "🌳 西斯莱",
     "file": "painting/entities/T1/xsl.md"
   },
   {
-    "name": "xtianjian",
+    "name": "小畑健",
     "file": "comics/entities/T1/xtianjian.md"
   },
   {
-    "name": "xubeihong",
+    "name": "🐴 徐悲鸿",
     "file": "painting/entities/T1/xubeihong.md"
   },
   {
-    "name": "xubeihong",
-    "file": "painting/entities/T1/xubeihong.md"
-  },
-  {
-    "name": "xulei",
+    "name": "🪶 徐累",
     "file": "painting/entities/T1/Chinese-painters/xulei.md"
   },
   {
-    "name": "xuxian",
+    "name": "徐贤",
     "file": "comics/entities/T1/xuxian.md"
   },
   {
-    "name": "xweiwXin",
+    "name": "西尾维新",
     "file": "comics/entities/T1/xweiwXin.md"
   },
   {
-    "name": "yAnyang",
+    "name": "永安洋",
     "file": "comics/entities/T1/yAnyang.md"
   },
   {
-    "name": "yanMingjun",
+    "name": "岩明均",
     "file": "comics/entities/T1/yanMingjun.md"
   },
   {
-    "name": "yangfeiyun",
+    "name": "👩‍❤‍👨 杨飞云",
     "file": "painting/entities/T1/Chinese-painters/yangfeiyun.md"
   },
   {
-    "name": "yanglizhou",
+    "name": "🐄 杨力舟",
     "file": "painting/entities/T1/Chinese-painters/yanglizhou.md"
   },
   {
-    "name": "yuHong",
+    "name": "👶 喻红",
     "file": "painting/entities/T1/Chinese-painters/yuHong.md"
   },
   {
-    "name": "yuanzheov",
+    "name": "原哲夫",
     "file": "comics/entities/T1/yuanzheov.md"
   },
   {
-    "name": "zdeyong",
+    "name": "朱德庸",
     "file": "comics/entities/T1/zdeyong.md"
   },
   {
-    "name": "zhangDaqian",
+    "name": "⛰️ 张大千",
     "file": "painting/entities/T1/Chinese-painters/zhangDaqian.md"
   },
   {
-    "name": "zhangjian",
+    "name": "👩‍💼 张见",
     "file": "painting/entities/T1/Chinese-painters/zhangjian.md"
   },
   {
-    "name": "zhaozhen",
+    "name": "赵真",
     "file": "comics/entities/T1/zhaozhen.md"
   },
   {
-    "name": "zhengyuanjie",
+    "name": "郑渊洁",
     "file": "comics/entities/T1/zhengyuanjie.md"
   },
   {
-    "name": "zhuimingGaozhi",
+    "name": "椎名高志",
     "file": "comics/entities/T1/zhuimingGaozhi.md"
   }
 ]

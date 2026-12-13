@@ -1,14 +1,14 @@
 [
   {
-    "name": "SeaCountrytzhi",
+    "name": "《海国图志》",
     "file": "entities/T1/SeaCountrytzhi.md"
   },
   {
-    "name": "kxizidian",
+    "name": "《康熙字典》成书",
     "file": "entities/T1/kxizidian.md"
   },
   {
-    "name": "zhouyouguang",
+    "name": "周有光",
     "file": "entities/T1/zhouyouguang.md"
   }
 ]

@@ -1,6 +1,5 @@
 # 马林斯基剧院新舞台（Mariinsky Theatre Second Stage）
 
-![马林斯基剧院新舞台](../images/020_马林斯基剧院新舞台.jpg)
 
 ## 简介
 

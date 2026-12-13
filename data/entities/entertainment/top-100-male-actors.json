@@ -1,406 +1,394 @@
 [
   {
-    "name": "01_Marlon_Brando",
+    "name": "马龙·白兰度 Marlon Brando",
     "file": "01_Marlon_Brando.md"
   },
   {
-    "name": "02_James_Dean",
+    "name": "詹姆斯·迪恩 James Dean",
     "file": "02_James_Dean.md"
   },
   {
-    "name": "03_Al_Pacino",
+    "name": "阿尔·帕西诺 Al Pacino",
     "file": "03_Al_Pacino.md"
   },
   {
-    "name": "04_Robert_De_Niro",
+    "name": "罗伯特·德尼罗 Robert De Niro",
     "file": "04_Robert_De_Niro.md"
   },
   {
-    "name": "05_Tom_Kels",
+    "name": "汤姆·克鲁斯 Tom Cruise",
     "file": "05_Tom_Kels.md"
   },
   {
-    "name": "06_Brad_Pitt",
+    "name": "布拉德·皮特 Brad Pitt",
     "file": "06_Brad_Pitt.md"
   },
   {
-    "name": "07_Leonardo_DiCaprio",
+    "name": "莱昂纳多·迪卡普里奥 Leonardo DiCaprio",
     "file": "07_Leonardo_DiCaprio.md"
   },
   {
-    "name": "08_Johnny_Depp",
+    "name": "约翰尼·德普 Johnny Depp",
     "file": "08_Johnny_Depp.md"
   },
   {
-    "name": "09_Daniel_Day-Lewis",
+    "name": "丹尼尔·戴-刘易斯 Daniel Day-Lewis",
     "file": "09_Daniel_Day-Lewis.md"
   },
   {
-    "name": "100_Wang_Qianyuan",
+    "name": "王千源 Wang Qianyuan",
     "file": "100_Wang_Qianyuan.md"
   },
   {
-    "name": "10_Anthony_Hopkins",
+    "name": "安东尼·霍普金斯 Anthony Hopkins",
     "file": "10_Anthony_Hopkins.md"
   },
   {
-    "name": "11_Sean_Connery",
+    "name": "肖恩·康纳利 Sean Connery",
     "file": "11_Sean_Connery.md"
   },
   {
-    "name": "12_Denzel_Washington",
+    "name": "丹泽尔·华盛顿 Denzel Washington",
     "file": "12_Denzel_Washington.md"
   },
   {
-    "name": "13_Morgan_Freeman",
+    "name": "摩根·弗里曼 Morgan Freeman",
     "file": "13_Morgan_Freeman.md"
   },
   {
-    "name": "14_Harrison_Ford",
+    "name": "哈里森·福特 Harrison Ford",
     "file": "14_Harrison_Ford.md"
   },
   {
-    "name": "15_Tom_Hanks",
+    "name": "汤姆·汉克斯 Tom Hanks",
     "file": "15_Tom_Hanks.md"
   },
   {
-    "name": "16_George_Clooney",
+    "name": "乔治·克鲁尼 George Clooney",
     "file": "16_George_Clooney.md"
   },
   {
-    "name": "17_Matt_Damon",
+    "name": "马特·达蒙 Matt Damon",
     "file": "17_Matt_Damon.md"
   },
   {
-    "name": "18_Ben_Affleck",
+    "name": "本·阿弗莱克 Ben Affleck",
     "file": "18_Ben_Affleck.md"
   },
   {
-    "name": "19_Kevin_Costner",
+    "name": "凯文·科斯特纳 Kevin Costner",
     "file": "19_Kevin_Costner.md"
   },
   {
-    "name": "20_Russell_Crowe",
+    "name": "罗素·克劳 Russell Crowe",
     "file": "20_Russell_Crowe.md"
   },
   {
-    "name": "21_Christian_Bale",
+    "name": "克里斯蒂安·贝尔 Christian Bale",
     "file": "21_Christian_Bale.md"
   },
   {
-    "name": "22_Keanu_Reeves",
+    "name": "基努·里维斯 Keanu Reeves",
     "file": "22_Keanu_Reeves.md"
   },
   {
-    "name": "23_Will_Smith",
+    "name": "威尔·史密斯 Will Smith",
     "file": "23_Will_Smith.md"
   },
   {
-    "name": "24_Jason_Statham",
+    "name": "杰森·斯坦森 Jason Statham",
     "file": "24_Jason_Statham.md"
   },
   {
-    "name": "25_Ryan_Gosling",
+    "name": "瑞安·高斯林 Ryan Gosling",
     "file": "25_Ryan_Gosling.md"
   },
   {
-    "name": "26_Ryan_Reynolds",
+    "name": "瑞安·雷诺兹 Ryan Reynolds",
     "file": "26_Ryan_Reynolds.md"
   },
   {
-    "name": "27_Robert_Downey_Jr",
+    "name": "小罗伯特·唐尼 Robert Downey Jr.",
     "file": "27_Robert_Downey_Jr.md"
   },
   {
-    "name": "28_Dwayne_Johnson",
+    "name": "道恩·强森 Dwayne Johnson",
     "file": "28_Dwayne_Johnson.md"
   },
   {
-    "name": "29_Chris_Hemsworth",
+    "name": "克里斯·海姆斯沃斯 Chris Hemsworth",
     "file": "29_Chris_Hemsworth.md"
   },
   {
-    "name": "30_Chris_Evans",
+    "name": "克里斯·埃文斯 Chris Evans",
     "file": "30_Chris_Evans.md"
   },
   {
-    "name": "31_Samuel_L_Jackson",
+    "name": "塞缪尔·L·杰克逊 Samuel L. Jackson",
     "file": "31_Samuel_L_Jackson.md"
   },
   {
-    "name": "32_Gary_Oldman",
+    "name": "加里·奥德曼 Gary Oldman",
     "file": "32_Gary_Oldman.md"
   },
   {
-    "name": "33_Idris_Elba",
+    "name": "伊德里斯·厄尔巴 Idris Elba",
     "file": "33_Idris_Elba.md"
   },
   {
-    "name": "34_Benedict_Cumberbatch",
+    "name": "本尼迪克特·康伯巴奇 Benedict Cumberbatch",
     "file": "34_Benedict_Cumberbatch.md"
   },
   {
-    "name": "35_Nicolas_Cage",
+    "name": "尼古拉斯·凯奇 Nicolas Cage",
     "file": "35_Nicolas_Cage.md"
   },
   {
-    "name": "36_Sylvester_Stallone",
+    "name": "西尔维斯特·史泰龙 Sylvester Stallone",
     "file": "36_Sylvester_Stallone.md"
   },
   {
-    "name": "37_Arnold_Schwarzenegger",
+    "name": "阿诺德·施瓦辛格 Arnold Schwarzenegger",
     "file": "37_Arnold_Schwarzenegger.md"
   },
   {
-    "name": "38_Vin_Diesel",
+    "name": "范·迪塞尔 Vin Diesel",
     "file": "38_Vin_Diesel.md"
   },
   {
-    "name": "39_Liam_Neeson",
+    "name": "连姆·尼森 Liam Neeson",
     "file": "39_Liam_Neeson.md"
   },
   {
-    "name": "40_Bradley_Cooper",
+    "name": "布拉德利·库珀 Bradley Cooper",
     "file": "40_Bradley_Cooper.md"
   },
   {
-    "name": "41_Channing_Tatum",
+    "name": "查宁·塔图姆 Channing Tatum",
     "file": "41_Channing_Tatum.md"
   },
   {
-    "name": "42_Heath_Ledger",
+    "name": "希斯·莱杰 Heath Ledger",
     "file": "42_Heath_Ledger.md"
   },
   {
-    "name": "43_Hugh_Jackman",
+    "name": "休·杰克曼 Hugh Jackman",
     "file": "43_Hugh_Jackman.md"
   },
   {
-    "name": "44_Jack_Nicholson",
+    "name": "杰克·尼科尔森 Jack Nicholson",
     "file": "44_Jack_Nicholson.md"
   },
   {
-    "name": "45_Kevin_Bacon",
+    "name": "凯文·贝肯 Kevin Bacon",
     "file": "45_Kevin_Bacon.md"
   },
   {
-    "name": "46_Tim_Robbins",
+    "name": "蒂姆·罗宾斯 Tim Robbins",
     "file": "46_Tim_Robbins.md"
   },
   {
-    "name": "47_Mark_Wahlberg",
+    "name": "马克·沃尔伯格 Mark Wahlberg",
     "file": "47_Mark_Wahlberg.md"
   },
   {
-    "name": "48_Joel_Coen",
+    "name": "乔尔·金布罗 Joel Kinnaman",
     "file": "48_Joel_Coen.md"
   },
   {
-    "name": "49_Chiwetel_Ejiofor",
+    "name": "切瓦特·埃加福特 Chiwetel Ejiofor",
     "file": "49_Chiwetel_Ejiofor.md"
   },
   {
-    "name": "50_Oscar_Isaac",
+    "name": "奥斯卡·艾萨克 Oscar Isaac",
     "file": "50_Oscar_Isaac.md"
   },
   {
-    "name": "51_Timothee_Chalamet",
+    "name": "蒂莫西·查拉梅 Timothée Chalamet",
     "file": "51_Timothee_Chalamet.md"
   },
   {
-    "name": "52_Zachary_Levi",
+    "name": "扎克瑞·莱维 Zachary Levi",
     "file": "52_Zachary_Levi.md"
   },
   {
-    "name": "53_Edgar_Ramirez",
+    "name": "埃德加·拉米雷兹 Edgar Ramírez",
     "file": "53_Edgar_Ramirez.md"
   },
   {
-    "name": "54_Mads_Mikkelsen",
+    "name": "麦斯·米科尔森 Mads Mikkelsen",
     "file": "54_Mads_Mikkelsen.md"
   },
   {
-    "name": "55_Taron_Egerton",
+    "name": "塔伦·埃格顿 Taron Egerton",
     "file": "55_Taron_Egerton.md"
   },
   {
-    "name": "56_Dave_Bautista",
+    "name": "戴夫·包赞巴克 Dave Bautista",
     "file": "56_Dave_Bautista.md"
   },
   {
-    "name": "57_Orlando_Bloom",
+    "name": "奥兰多·布鲁姆 Orlando Bloom",
     "file": "57_Orlando_Bloom.md"
   },
   {
-    "name": "58_Ethan_Hawke",
+    "name": "伊桑·霍克 Ethan Hawke",
     "file": "58_Ethan_Hawke.md"
   },
   {
-    "name": "59_Joseph_Gordon-Levitt",
+    "name": "约瑟夫·高登-莱维特 Joseph Gordon-Levitt",
     "file": "59_Joseph_Gordon-Levitt.md"
   },
   {
-    "name": "60_Armie_Hammer",
+    "name": "艾米·汉莫 Armie Hammer",
     "file": "60_Armie_Hammer.md"
   },
   {
-    "name": "61_Michael_B_Jordan",
+    "name": "迈克尔·B·乔丹 Michael B. Jordan",
     "file": "61_Michael_B_Jordan.md"
   },
   {
-    "name": "62_Chadwick_Boseman",
+    "name": "查德威克·鲍斯曼 Chadwick Boseman",
     "file": "62_Chadwick_Boseman.md"
   },
   {
-    "name": "63_Jason_Momoa",
+    "name": "杰森·莫玛 Jason Momoa",
     "file": "63_Jason_Momoa.md"
   },
   {
-    "name": "64_Chris_Pratt",
+    "name": "克里斯·帕拉特 Chris Pratt",
     "file": "64_Chris_Pratt.md"
   },
   {
-    "name": "65_Henry_Cavill",
+    "name": "亨利·卡维尔 Henry Cavill",
     "file": "65_Henry_Cavill.md"
   },
   {
-    "name": "66_Andrew_Garfield",
+    "name": "安德鲁·加菲尔德 Andrew Garfield",
     "file": "66_Andrew_Garfield.md"
   },
   {
-    "name": "67_Tom_Holland",
+    "name": "汤姆·霍兰德 Tom Holland",
     "file": "67_Tom_Holland.md"
   },
   {
-    "name": "68_Mark_Ruffalo",
+    "name": "马克·鲁法洛 Mark Ruffalo",
     "file": "68_Mark_Ruffalo.md"
   },
   {
-    "name": "69_Jeremy_Renner",
+    "name": "杰瑞米·雷纳 Jeremy Renner",
     "file": "69_Jeremy_Renner.md"
   },
   {
-    "name": "70_Bradley_Whitford",
+    "name": "布莱德利·惠特福德 Bradley Whitford",
     "file": "70_Bradley_Whitford.md"
   },
   {
-    "name": "71_Paul_Walker",
+    "name": "保罗·沃克 Paul Walker",
     "file": "71_Paul_Walker.md"
   },
   {
-    "name": "72_Paul_Rudd",
+    "name": "保罗·路德 Paul Rudd",
     "file": "72_Paul_Rudd.md"
   },
   {
-    "name": "73_Josh_Brolin",
+    "name": "乔什·布洛林 Josh Brolin",
     "file": "73_Josh_Brolin.md"
   },
   {
-    "name": "74_Benedict_Wong",
+    "name": "本尼迪克特·王 Benedict Wong",
     "file": "74_Benedict_Wong.md"
   },
   {
-    "name": "75_Brad_Pitt",
+    "name": "布莱德·彼特 Brad Pitt",
     "file": "75_Brad_Pitt.md"
   },
   {
-    "name": "76_Gal_Gadot",
+    "name": "盖尔·加朵 Gal Gadot",
     "file": "76_Gal_Gadot.md"
   },
   {
-    "name": "77_Kris_Wu",
+    "name": "吴亦凡 Kris Wu",
     "file": "77_Kris_Wu.md"
   },
   {
-    "name": "78_Tom_Kels",
-    "file": "78_Tom_Kels.md"
-  },
-  {
-    "name": "79_Leonardo_DiCaprio",
-    "file": "79_Leonardo_DiCaprio.md"
-  },
-  {
-    "name": "80_Robert_pdSen",
+    "name": "罗伯特·帕丁森 Robert Pattinson",
     "file": "80_Robert_pdSen.md"
   },
   {
-    "name": "81_Jackie_Chan",
+    "name": "成龙 Jackie Chan",
     "file": "81_Jackie_Chan.md"
   },
   {
-    "name": "82_Jet_Li",
+    "name": "李连杰 Jet Li",
     "file": "82_Jet_Li.md"
   },
   {
-    "name": "83_Chow_Yun-fat",
+    "name": "周润发 Chow Yun-fat",
     "file": "83_Chow_Yun-fat.md"
   },
   {
-    "name": "84_Andy_Lau",
+    "name": "刘德华 Andy Lau",
     "file": "84_Andy_Lau.md"
   },
   {
-    "name": "85_Tony_Leung",
+    "name": "梁朝伟 Tony Leung",
     "file": "85_Tony_Leung.md"
   },
   {
-    "name": "86_Zhang_Hanyu",
+    "name": "张涵予 Zhang Hanyu",
     "file": "86_Zhang_Hanyu.md"
   },
   {
-    "name": "87_Wu_Jing",
+    "name": "吴京 Wu Jing",
     "file": "87_Wu_Jing.md"
   },
   {
-    "name": "88_Shen_Teng",
+    "name": "沈腾 Shen Teng",
     "file": "88_Shen_Teng.md"
   },
   {
-    "name": "89_Donnie_Yen",
+    "name": "甄子丹 Donnie Yen",
     "file": "89_Donnie_Yen.md"
   },
   {
-    "name": "90_Eddie_Peng",
+    "name": "彭于晏 Peng Yuyan",
     "file": "90_Eddie_Peng.md"
   },
   {
-    "name": "91_Huang_Bo",
+    "name": "黄渤 Huang Bo",
     "file": "91_Huang_Bo.md"
   },
   {
-    "name": "92_Deng_Chao",
+    "name": "邓超 Deng Chao",
     "file": "92_Deng_Chao.md"
   },
   {
-    "name": "93_Wang_Baoqiang",
+    "name": "王宝强 Wang Baoqiang",
     "file": "93_Wang_Baoqiang.md"
   },
   {
-    "name": "94_Louis_Koo",
+    "name": "古天乐 Louis Koo",
     "file": "94_Louis_Koo.md"
   },
   {
-    "name": "95_Liu_Ye",
+    "name": "刘烨 Liu Ye",
     "file": "95_Liu_Ye.md"
   },
   {
-    "name": "96_Ge_You",
+    "name": "葛优 Ge You",
     "file": "96_Ge_You.md"
   },
   {
-    "name": "97_Zhang_Yi",
+    "name": "张译 Zhang Yi",
     "file": "97_Zhang_Yi.md"
   },
   {
-    "name": "98_Lei_Jiayin",
+    "name": "雷佳音 Lei Jiayin",
     "file": "98_Lei_Jiayin.md"
   },
   {
-    "name": "99_Jackson_Yee",
+    "name": "易烊千玺 Yiyang Qixuan",
     "file": "99_Jackson_Yee.md"
-  },
-  {
-    "name": "top-100-male-actors_index",
-    "file": "top-100-male-actors_index.md"
   }
 ]

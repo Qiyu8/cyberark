@@ -1,6 +1,5 @@
 # 悉尼歌剧院（Sydney Opera House）
 
-![悉尼歌剧院](../images/008_悉尼歌剧院.jpg)
 
 ## 简介
 

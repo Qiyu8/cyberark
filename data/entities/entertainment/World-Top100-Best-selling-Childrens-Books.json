@@ -1,406 +1,402 @@
 [
   {
-    "name": "001_Little-Prince",
+    "name": "001 小王子",
     "file": "001_Little-Prince.md"
   },
   {
-    "name": "002_Haoe'smaomaochong",
+    "name": "002 好饿的毛毛虫",
     "file": "002_Haoe'smaomaochong.md"
   },
   {
-    "name": "003_xl'swang",
+    "name": "003 夏洛的网",
     "file": "003_xl'swang.md"
   },
   {
-    "name": "004_caicaiwoyoudaini",
+    "name": "004 猜猜我有多爱你",
     "file": "004_caicaiwoyoudaini.md"
   },
   {
-    "name": "005_yeshouCountry",
+    "name": "005 野兽国",
     "file": "005_yeshouCountry.md"
   },
   {
-    "name": "006_xzhupqSeries",
+    "name": "006 小猪佩奇系列",
     "file": "006_xzhupqSeries.md"
   },
   {
-    "name": "007_ailisimengyouxianjing",
+    "name": "007 爱丽丝梦游仙境",
     "file": "007_ailisimengyouxianjing.md"
   },
   {
-    "name": "008_bu1yang'sKamLa",
+    "name": "008 不一样的卡梅拉",
     "file": "008_bu1yang'sKamLa.md"
   },
   {
-    "name": "009_liulfengsheng",
+    "name": "009 柳林风声",
     "file": "009_liulfengsheng.md"
   },
   {
-    "name": "010_bnxiongqingjingEducationhuib",
+    "name": "010 博恩熊情境教育绘本",
     "file": "010_bnxiongqingjingEducationhuib.md"
   },
   {
-    "name": "011_huole100wanci'smao",
+    "name": "011 活了100万次的猫",
     "file": "011_huole100wanci'smao.md"
   },
   {
-    "name": "012_Peter·pan",
+    "name": "012 彼得·潘",
     "file": "012_Peter·pan.md"
   },
   {
-    "name": "013_chuangbian'sxdoudou",
+    "name": "013 窗边的小豆豆",
     "file": "013_chuangbian'sxdoudou.md"
   },
   {
-    "name": "014_caofangzi",
+    "name": "014 草房子",
     "file": "014_caofangzi.md"
   },
   {
-    "name": "015_Nielsqielvxingji",
+    "name": "015 尼尔斯骑鹅旅行记",
     "file": "015_Nielsqielvxingji.md"
   },
   {
-    "name": "016_shuihaizi",
+    "name": "016 水孩子",
     "file": "016_shuihaizi.md"
   },
   {
-    "name": "017_huapopo",
+    "name": "017 花婆婆",
     "file": "017_huapopo.md"
   },
   {
-    "name": "018_yeye1dingyoubanf",
+    "name": "018 爷爷一定有办法",
     "file": "018_yeye1dingyoubanf.md"
   },
   {
-    "name": "019_ffshengqile",
+    "name": "019 菲菲生气了",
     "file": "019_ffshengqile.md"
   },
   {
-    "name": "020_LvMountainqiang'sAnni",
+    "name": "020 绿山墙的安妮",
     "file": "020_LvMountainqiang'sAnni.md"
   },
   {
-    "name": "021_chaliheqiaoKeligongchang",
+    "name": "021 查理和巧克力工厂",
     "file": "021_chaliheqiaoKeligongchang.md"
   },
   {
-    "name": "022_xxiongbaobaoSeries",
+    "name": "022 小熊宝宝系列",
     "file": "022_xxiongbaobaoSeries.md"
   },
   {
-    "name": "023_qiuyin'sDiary",
+    "name": "023 蚯蚓的日记",
     "file": "023_qiuyin'sDiary.md"
   },
   {
-    "name": "024_San-Maoliulangji",
+    "name": "024 三毛流浪记",
     "file": "024_San-Maoliulangji.md"
   },
   {
-    "name": "025_DaZhonghxunbaoSeries",
+    "name": "025 大中华寻宝系列",
     "file": "025_DaZhonghxunbaoSeries.md"
   },
   {
-    "name": "026_NanyLegendary",
+    "name": "026 纳尼亚传奇",
     "file": "026_NanyLegendary.md"
   },
   {
-    "name": "027_taojxtu",
+    "name": "027 逃家小兔",
     "file": "027_taojxtu.md"
   },
   {
-    "name": "028_meitnaohebuGaoxing",
+    "name": "028 没头脑和不高兴",
     "file": "028_meitnaohebuGaoxing.md"
   },
   {
-    "name": "029_caihongse'shua",
+    "name": "029 彩虹色的花",
     "file": "029_caihongse'shua.md"
   },
   {
-    "name": "030_qingTongkuihua",
+    "name": "030 青铜葵花",
     "file": "030_qingTongkuihua.md"
   },
   {
-    "name": "031_chuixNo'ste",
+    "name": "031 吹小号的天鹅",
     "file": "031_chuixNo'ste.md"
   },
   {
-    "name": "032_xiaomaoDiary",
+    "name": "032 笑猫日记",
     "file": "032_xiaomaoDiary.md"
   },
   {
-    "name": "033_Haoe'sxshe",
+    "name": "033 好饿的小蛇",
     "file": "033_Haoe'sxshe.md"
   },
   {
-    "name": "034_fuyuzi",
+    "name": "034 父与子",
     "file": "034_fuyuzi.md"
   },
   {
-    "name": "035_sqxiaocSeries",
+    "name": "035 神奇校车系列",
     "file": "035_sqxiaocSeries.md"
   },
   {
-    "name": "036_Changwazipp",
+    "name": "036 长袜子皮皮",
     "file": "036_Changwazipp.md"
   },
   {
-    "name": "037_SeadiliangwanLi",
+    "name": "037 海底两万里",
     "file": "037_SeadiliangwanLi.md"
   },
   {
-    "name": "038_Lvyexianzong",
+    "name": "038 绿野仙踪",
     "file": "038_Lvyexianzong.md"
   },
   {
-    "name": "039_pplzongdongyuan",
+    "name": "039 皮皮鲁总动员",
     "file": "039_pplzongdongyuan.md"
   },
   {
-    "name": "040_MonthLiang'sweid",
+    "name": "040 月亮的味道",
     "file": "040_MonthLiang'sweid.md"
   },
   {
-    "name": "041_Afanti'sStory",
+    "name": "041 阿凡提的故事",
     "file": "041_Afanti'sStory.md"
   },
   {
-    "name": "042_810thuanyoudqiu",
+    "name": "042 八十天环游地球",
     "file": "042_810thuanyoudqiu.md"
   },
   {
-    "name": "043_benlang'sStory",
+    "name": "043 笨狼的故事",
     "file": "043_benlang'sStory.md"
   },
   {
-    "name": "044_nanshengjiaLiquanc",
+    "name": "044 男生贾里全传",
     "file": "044_nanshengjiaLiquanc.md"
   },
   {
-    "name": "045_ddlxianji",
+    "name": "045 丁丁历险记",
     "file": "045_ddlxianji.md"
   },
   {
-    "name": "046_sbimliang",
+    "name": "046 神笔马良",
     "file": "046_sbimliang.md"
   },
   {
-    "name": "047_xpihaiDiarySeries",
+    "name": "047 小屁孩日记系列",
     "file": "047_xpihaiDiarySeries.md"
   },
   {
-    "name": "048_daocaop",
+    "name": "048 稻草人",
     "file": "048_daocaop.md"
   },
   {
-    "name": "049_PalacexdyekonglongSeries",
+    "name": "049 宫西达也恐龙系列",
     "file": "049_PalacexdyekonglongSeries.md"
   },
   {
-    "name": "050_YisoFable",
+    "name": "050 伊索寓言",
     "file": "050_YisoFable.md"
   },
   {
-    "name": "051_GreenFairy-Tale",
+    "name": "051 格林童话",
     "file": "051_GreenFairy-Tale.md"
   },
   {
-    "name": "052_AntushengFairy-Tale",
+    "name": "052 安徒生童话",
     "file": "052_AntushengFairy-Tale.md"
   },
   {
-    "name": "053_xbtqyuji",
+    "name": "053 小布头奇遇记",
     "file": "053_xbtqyuji.md"
   },
   {
-    "name": "054_Tomsoylxianji",
+    "name": "054 汤姆索亚历险记",
     "file": "054_Tomsoylxianji.md"
   },
   {
-    "name": "055_shiluo's1jiao",
+    "name": "055 失落的一角",
     "file": "055_shiluo's1jiao.md"
   },
   {
-    "name": "056_aixinshu",
+    "name": "056 爱心树",
     "file": "056_aixinshu.md"
   },
   {
-    "name": "057_bbxiongSeries",
+    "name": "057 贝贝熊系列",
     "file": "057_bbxiongSeries.md"
   },
   {
-    "name": "058_Three-BodyShaoYearEdition",
+    "name": "058 三体少年版",
     "file": "058_Three-BodyShaoYearEdition.md"
   },
   {
-    "name": "059_MountainSeaj",
+    "name": "059 山海经",
     "file": "059_MountainSeaj.md"
   },
   {
-    "name": "060_yachiDajieXinxianshi",
+    "name": "060 牙齿大街新鲜事",
     "file": "060_yachiDajieXinxianshi.md"
   },
   {
-    "name": "061_lbinXunpiaoliuji",
+    "name": "061 鲁滨逊漂流记",
     "file": "061_lbinXunpiaoliuji.md"
   },
   {
-    "name": "062_hulRiverc",
+    "name": "062 呼兰河传",
     "file": "062_hulRiverc.md"
   },
   {
-    "name": "063_xzhupqDaFilmSeries",
+    "name": "063 小猪佩奇大电影系列",
     "file": "063_xzhupqDaFilmSeries.md"
   },
   {
-    "name": "064_10wangeweishme",
+    "name": "064 十万个为什么",
     "file": "064_10wangeweishme.md"
   },
   {
-    "name": "065_yangcongtlxianji",
+    "name": "065 洋葱头历险记",
     "file": "065_yangcongtlxianji.md"
   },
   {
-    "name": "066_wobaba",
+    "name": "066 我爸爸",
     "file": "066_wobaba.md"
   },
   {
-    "name": "067_womama",
+    "name": "067 我妈妈",
     "file": "067_womama.md"
   },
   {
-    "name": "068_lnhu'sStory",
+    "name": "068 列那狐的故事",
     "file": "068_lnhu'sStory.md"
   },
   {
-    "name": "069_Humanqiyuan'sStory",
+    "name": "069 人类起源的故事",
     "file": "069_Humanqiyuan'sStory.md"
   },
   {
-    "name": "070_huamul",
+    "name": "070 花木兰",
     "file": "070_huamul.md"
   },
   {
-    "name": "071_Little-PrincelitisEdition",
+    "name": "071 小王子立体书版",
     "file": "071_Little-PrincelitisEdition.md"
   },
   {
-    "name": "072_xdAnimalStoryji",
+    "name": "072 西顿动物故事集",
     "file": "072_xdAnimalStoryji.md"
   },
   {
-    "name": "073_GreeceMythStory",
+    "name": "073 希腊神话故事",
     "file": "073_GreeceMythStory.md"
   },
   {
-    "name": "074_Adai'ssjie",
+    "name": "074 阿呆的世界",
     "file": "074_Adai'ssjie.md"
   },
   {
-    "name": "075_xfeixiaPeterpanhuibEdition",
+    "name": "075 小飞侠彼得潘绘本版",
     "file": "075_xfeixiaPeterpanhuibEdition.md"
   },
   {
-    "name": "076_duziLi'sxhuoc",
+    "name": "076 肚子里的小火车",
     "file": "076_duziLi'sxhuoc.md"
   },
   {
-    "name": "077_meitnaohebuGaoxingpinyinEdition",
+    "name": "077 没头脑和不高兴拼音版",
     "file": "077_meitnaohebuGaoxingpinyinEdition.md"
   },
   {
-    "name": "078_chengyuStory",
+    "name": "078 成语故事",
     "file": "078_chengyuStory.md"
   },
   {
-    "name": "079_Suf'ssjie",
+    "name": "079 苏菲的世界",
     "file": "079_Suf'ssjie.md"
   },
   {
-    "name": "080_LvyexianzonghuibEdition",
+    "name": "080 绿野仙踪绘本版",
     "file": "080_LvyexianzonghuibEdition.md"
   },
   {
-    "name": "081_CitynJiushi",
+    "name": "081 城南旧事",
     "file": "081_CitynJiushi.md"
   },
   {
-    "name": "082_xiegeiertong'sChinaHistory",
+    "name": "082 写给儿童的中国历史",
     "file": "082_xiegeiertong'sChinaHistory.md"
   },
   {
-    "name": "083_chuixNo'stepinyinEdition",
+    "name": "083 吹小号的天鹅拼音版",
     "file": "083_chuixNo'stepinyinEdition.md"
   },
   {
-    "name": "084_DajiaoyatiaoBallet",
+    "name": "084 大脚丫跳芭蕾",
     "file": "084_DajiaoyatiaoBallet.md"
   },
   {
-    "name": "085_hlerjiangsjieshi",
+    "name": "085 希利尔讲世界史",
     "file": "085_hlerjiangsjieshi.md"
   },
   {
-    "name": "086_bukesiyi'slvcheng",
+    "name": "086 不可思议的旅程",
     "file": "086_bukesiyi'slvcheng.md"
   },
   {
-    "name": "087_jiahuaCountrylxianji",
+    "name": "087 假话国历险记",
     "file": "087_jiahuaCountrylxianji.md"
   },
   {
-    "name": "088_xiegeiertong'ssjieHistory",
+    "name": "088 写给儿童的世界历史",
     "file": "088_xiegeiertong'ssjieHistory.md"
   },
   {
-    "name": "089_doukouTown'sjuminheqiangdao",
+    "name": "089 豆蔻镇的居民和强盗",
     "file": "089_doukouTown'sjuminheqiangdao.md"
   },
   {
-    "name": "090_liulfengshengpinyinEdition",
+    "name": "090 柳林风声拼音版",
     "file": "090_liulfengshengpinyinEdition.md"
   },
   {
-    "name": "091_NielsqielvxingjichatEdition",
+    "name": "091 尼尔斯骑鹅旅行记插图版",
     "file": "091_NielsqielvxingjichatEdition.md"
   },
   {
-    "name": "092_SeadiliangwanLiqingShaoEdition",
+    "name": "092 海底两万里青少版",
     "file": "092_SeadiliangwanLiqingShaoEdition.md"
   },
   {
-    "name": "093_glfyouji",
+    "name": "093 格列佛游记",
     "file": "093_glfyouji.md"
   },
   {
-    "name": "094_muouqyuji",
+    "name": "094 木偶奇遇记",
     "file": "094_muouqyuji.md"
   },
   {
-    "name": "095_fanerNaKehuanClassictaozhuang",
+    "name": "095 凡尔纳科幻经典套装",
     "file": "095_fanerNaKehuanClassictaozhuang.md"
   },
   {
-    "name": "096_wo'sqingxuxguaishou",
+    "name": "096 我的情绪小怪兽",
     "file": "096_wo'sqingxuxguaishou.md"
   },
   {
-    "name": "097_kongziAnalectsStory",
+    "name": "097 孔子论语故事",
     "file": "097_kongziAnalectsStory.md"
   },
   {
-    "name": "098_xzhupqwoaiDaziran",
+    "name": "098 小猪佩奇我爱大自然",
     "file": "098_xzhupqwoaiDaziran.md"
   },
   {
-    "name": "099_ChinaMythStory",
+    "name": "099 中国神话故事",
     "file": "099_ChinaMythStory.md"
   },
   {
-    "name": "100_DaZhonghxunbaojiSeries",
+    "name": "100 大中华寻宝记系列",
     "file": "100_DaZhonghxunbaojiSeries.md"
-  },
-  {
-    "name": "index",
-    "file": "index.md"
   }
 ]

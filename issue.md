@@ -1,83 +1,39 @@
-一、高优先级（影响功能/稳定性）
+# 修复记录
 
-1. 修复损坏的 Python 构建脚本
-build.py、generate_all.py、generate_files.py 均存在语法错误和字符串截断。这是最大的技术债务——一旦需要批量生成或更新数据，这些脚本完全不可用。建议：
+原 issue.md 中的问题已全部处理，本次修复以 `build.py` 为中心，保证数据只有一条可信链路。
 
-重写 build.py，职责单一：从 data/md/ 扫描文件，生成 nav-tree.json 和 entities/*.json
-用 Python 标准库即可，不需要引入复杂依赖
+## 原清单状态
 
-2. 实现搜索功能
-搜索框 UI 已存在，但 performSearch() 未实现。13,780 个实体没有搜索等于废了一半价值。
+| 优先级 | 问题 | 状态 | 说明 |
+|---|---|---|---|
+| 🔴 高 | 修复构建脚本 | ✅ | 原 `build.py` / `generate_all.py` / `generate_files.py` 内容损坏，已删除；重写 `build.py`（标准库，含校验与 `--check`） |
+| 🔴 高 | 实现搜索 | ✅ | `data/search-index.json` 由构建生成；按名称去重、标注收录处数；前端懒加载 |
+| 🔴 高 | 分页 / 懒加载 | ✅ | `entity-list.html` 每页 24 条，骨架屏 + 按页加载封面 |
+| 🟡 中 | 统一路径处理 | ✅ | `pathUtils.js` 统一 URL/路径；构建端 `build.py::_md_path` 与其保持同一规则；删除 `window._cyberArk` 传参 |
+| 🟡 中 | 错误处理 | ✅ | 构建直接报错并退出；前端 nav-tree/搜索失败有兜底；未找到 md 时详情页给出提示 |
+| 🟡 中 | featured 数据化 | ✅ | 移到 `data/featured.json`，构建时校验文件存在 |
+| 🟢 低 | 无障碍 | ⬜ | 未系统处理（aria-label、对比度、键盘导航仍需专项） |
+| 🟢 低 | CSS 变量整理 | ⬜ | `style.css` 未重构，避免与本次数据修复混在一起 |
+| 🟢 低 | 移动端动画 | ⬜ | 粒子动画尚未按 `prefers-reduced-motion` 降级 |
 
-轻量方案：构建时生成一个扁平的 search-index.json（name + category + subSlug），前端加载后做客户端模糊匹配
-无需引入 Elasticsearch，fuse.js（~10KB）足够
+## 本次额外修复
 
-3. 分页 / 虚拟滚动
-部分 ranking 下实体数量很大（如绘画 104 条），全量渲染无分页会导致 DOM 膨胀。建议：
+- 21 个数据目录 vs 14 个导航分类：删除 7 个与主分类逐字节重复的孤儿目录（architecture / business / ecology / food / healthcare / puzzle / religion-culture），1,312 条重复实体不再出现。
+- 26 个指向不存在 JSON 的导航链接：16 个空榜单从 taxonomy 移除，10 个子榜单补齐嵌套 JSON/md，占位与详情页不再 404。
+- `economy/entrepreneurs` 双层目录导致的 101 条断链：物理合并目录。
+- 19 组 38 个完全重复的榜单 JSON：随孤儿目录删除。
+- 129 条指向 `INDEX.md` 的伪实体、145 条榜单内重复文件、19 条索引/总览页、46 条同名同身份重复条目：构建时剔除并记录。
+- 同名但确属不同作品的条目（如梵高/毕加索/伦勃朗的《自画像》）不再被误删。
+- 搜索索引分类名错乱（art/music 被标成"娱乐"）：改为按分类+榜单生成，0 处不一致。
+- `entity.html` 重复调用画廊加载、每次详情页最多 100 次 HEAD 探测：已移除。
+- `entity-list.html` 隐式全局 `childDirSlug`、`window.navTree` 恒为空、妮可·基德曼硬编码分支：已修复/移除。
+- `category.html`（引用不存在的全局变量，整页坏死）、根目录重复的 `wukong.html`、`nav-tree2.json`、`nav-summary.json`：已删除。
+- 129 MB 图片：删除 33 张未引用的原图（保留 WebP），两张仍在用的 PNG 转 WebP，仓库体积从约 149 MB 降到约 40 MB。
+- 新增 `404.html`、`robots.txt`、`sitemap.xml`、meta description/OG。
+- CI 增加 `python build.py --check`，生成物与数据不一致时阻断部署。
 
-entity-list.html 加简单分页（每页 24 条）
-或用 Intersection Observer 实现懒加载
+## 仍建议后续处理
 
----
-
-
-二、中优先级（体验/健壮性）
-
-4. 统一路径处理逻辑
-近期 commit 历史显示大量 bug 集中在嵌套目录路径拼接（parentSubSlug、childDirSlug）。根本原因是路径逻辑散落在多处。建议：
-
-在 script.js 中提取一个 buildEntityUrl(cat, sub, filePath) 纯函数，所有地方统一调用
-消除 window._cyberArk 这种全局变量传参方式，改用 URL 参数或模块化传递
-
-5. 错误处理
-当前 JSON/Markdown 文件缺失时静默失败，用户看到空白页。建议：
-
-fetch 失败时显示友好提示（"内容暂未收录"）
-控制台输出具体失败路径，方便调试
-
-6. 硬编码的 featured 实体
-script.js 中首页 6 个精选实体是硬编码的。建议移到 data/featured.json，内容更新无需改代码。
-
-
----
-
-
-三、低优先级（长期改善）
-
-7. 无障碍（Accessibility）
-分类卡片缺少 aria-label
-颜色对比度（深空背景 + 半透明文字）部分区域不达 WCAG AA
-键盘导航未测试
-
-8. CSS 变量整理
-style.css 1170 行，部分颜色值（如 rgba(0, 212, 255, 0.1)）重复出现而未用变量。建议统一到 :root 变量块。
-
-
-9. 移动端触摸体验
-粒子 canvas 动画在低端手机上可能卡顿，建议检测 prefers-reduced-motion 后禁用。
-
-
----
-
-
-总结
-
-| 优先级 | 问题 | 工作量 |
-
-|--------|------|--------|
-
-| 🔴 高 | 修复构建脚本 | 中 |
-
-| 🔴 高 | 实现搜索 | 中 |
-
-| 🔴 高 | 分页/懒加载 | 小 |
-
-| 🟡 中 | 统一路径函数 | 小 |
-
-| 🟡 中 | 错误处理 | 小 |
-
-| 🟡 中 | featured 数据化 | 小 |
-
-| 🟢 低 | 无障碍 | 大 |
-
-| 🟢 低 | CSS 整理 | 小 |
+1. 实体详情页静态预渲染（SEO / 分享卡片）。
+2. `style.css` 变量化与无障碍专项。
+3. 把未被引用的 277 个 md 做一次人工取舍（删除或补进榜单）。

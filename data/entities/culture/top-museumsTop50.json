@@ -1,206 +1,202 @@
 [
   {
-    "name": "001_Louvre",
+    "name": "卢浮宫（Louvre Museum）",
     "file": "001_Louvre.md"
   },
   {
-    "name": "002_British-Museum",
+    "name": "大英博物馆（British Museum）",
     "file": "002_British-Museum.md"
   },
   {
-    "name": "003_Metropolitan-Museum",
+    "name": "大都会艺术博物馆（Metropolitan Museum of Art）",
     "file": "003_Metropolitan-Museum.md"
   },
   {
-    "name": "004_Vatican-Museums",
+    "name": "梵蒂冈博物馆（Vatican Museums）",
     "file": "004_Vatican-Museums.md"
   },
   {
-    "name": "005_Uffizi",
+    "name": "乌菲兹美术馆（Uffizi Gallery）",
     "file": "005_Uffizi.md"
   },
   {
-    "name": "006_pLadMuseum",
+    "name": "普拉多博物馆（Prado Museum）",
     "file": "006_pLadMuseum.md"
   },
   {
-    "name": "007_NationalMuseum",
+    "name": "国立博物馆（Rijksmuseum）",
     "file": "007_NationalMuseum.md"
   },
   {
-    "name": "008_aermTowershMuseum",
+    "name": "艾尔米塔什博物馆（Hermitage Museum）",
     "file": "008_aermTowershMuseum.md"
   },
   {
-    "name": "009_SmithsonianNationalziranHistoryMuseum",
+    "name": "史密森尼国家自然历史博物馆（Smithsonian National Museum of Natural History）",
     "file": "009_SmithsonianNationalziranHistoryMuseum.md"
   },
   {
-    "name": "010_taibPalace-Museum",
+    "name": "台北故宫博物院（National Palace Museum）",
     "file": "010_taibPalace-Museum.md"
   },
   {
-    "name": "011_TokyoNationalMuseum",
+    "name": "东京国立博物馆（Tokyo National Museum）",
     "file": "011_TokyoNationalMuseum.md"
   },
   {
-    "name": "012_New-YorkContemporaryArtMuseum",
+    "name": "纽约现代艺术博物馆（Museum of Modern Art (MoMA)）",
     "file": "012_New-YorkContemporaryArtMuseum.md"
   },
   {
-    "name": "013_Tate-Modern",
+    "name": "泰特现代美术馆（Tate Modern）",
     "file": "013_Tate-Modern.md"
   },
   {
-    "name": "014_AosMuseum",
+    "name": "奥赛博物馆（Musee d'Orsay）",
     "file": "014_AosMuseum.md"
   },
   {
-    "name": "015_EgyptMuseum",
+    "name": "埃及博物馆（Egyptian Museum）",
     "file": "015_EgyptMuseum.md"
   },
   {
-    "name": "016_ChinaNationalMuseum",
+    "name": "中国国家博物馆（National Museum of China）",
     "file": "016_ChinaNationalMuseum.md"
   },
   {
-    "name": "017_jdouNationalMuseum",
+    "name": "京都国立博物馆（Kyoto National Museum）",
     "file": "017_jdouNationalMuseum.md"
   },
   {
-    "name": "018_yadianNationalkaogMuseum",
+    "name": "雅典国家考古博物馆（National Archaeological Museum of Athens）",
     "file": "018_yadianNationalkaogMuseum.md"
   },
   {
-    "name": "019_BerlinMuseumIsland",
+    "name": "柏林博物馆岛（Museum Island）",
     "file": "019_BerlinMuseumIsland.md"
   },
   {
-    "name": "020_wdlyyuAlbertMuseum",
+    "name": "维多利亚与阿尔伯特博物馆（Victoria and Albert Museum）",
     "file": "020_wdlyyuAlbertMuseum.md"
   },
   {
-    "name": "021_zhiJiagArtInstitute",
+    "name": "芝加哥艺术学院（Art Institute of Chicago）",
     "file": "021_zhiJiagArtInstitute.md"
   },
   {
-    "name": "022_bsdArt-Museum",
+    "name": "波士顿美术馆（Museum of Fine Arts Boston）",
     "file": "022_bsdArt-Museum.md"
   },
   {
-    "name": "023_LondonNationalArt-Museum",
+    "name": "伦敦国家美术馆（National Gallery London）",
     "file": "023_LondonNationalArt-Museum.md"
   },
   {
-    "name": "024_Paul·gtMuseum",
+    "name": "保罗·盖蒂博物馆（J. Paul Getty Museum）",
     "file": "024_Paul·gtMuseum.md"
   },
   {
-    "name": "025_sofykhouArtCenter",
+    "name": "索菲亚王后艺术中心（Museo Nacional Centro de Arte Reina Sofia）",
     "file": "025_sofykhouArtCenter.md"
   },
   {
-    "name": "026_munHeilaoPaintingchenlHall",
+    "name": "慕尼黑老绘画陈列馆（Alte Pinakothek）",
     "file": "026_munHeilaoPaintingchenlHall.md"
   },
   {
-    "name": "027_wyeNaArtshiMuseum",
+    "name": "维也纳艺术史博物馆（Kunsthistorisches Museum）",
     "file": "027_wyeNaArtshiMuseum.md"
   },
   {
-    "name": "028_RomeNationalMuseum",
+    "name": "罗马国家博物馆（National Roman Museum）",
     "file": "028_RomeNationalMuseum.md"
   },
   {
-    "name": "029_lshanyanCountyliArtMuseum",
+    "name": "洛杉矶县立艺术博物馆（Los Angeles County Museum of Art (LACMA)）",
     "file": "029_lshanyanCountyliArtMuseum.md"
   },
   {
-    "name": "030_ShanghaiMuseum",
+    "name": "上海博物馆（Shanghai Museum）",
     "file": "030_ShanghaiMuseum.md"
   },
   {
-    "name": "031_njbwuInstitute",
+    "name": "南京博物院（Nanjing Museum）",
     "file": "031_njbwuInstitute.md"
   },
   {
-    "name": "032_LakenProvinceMuseum",
+    "name": "湖南省博物馆（Hunan Museum）",
     "file": "032_LakenProvinceMuseum.md"
   },
   {
-    "name": "033_ShaanxiHistoryMuseum",
+    "name": "陕西省历史博物馆（Shaanxi History Museum）",
     "file": "033_ShaanxiHistoryMuseum.md"
   },
   {
-    "name": "034_LakebProvinceMuseum",
+    "name": "湖北省博物馆（Hubei Provincial Museum）",
     "file": "034_LakebProvinceMuseum.md"
   },
   {
-    "name": "035_RivernProvincebwuInstitute",
+    "name": "河南省博物院（Henan Museum）",
     "file": "035_RivernProvincebwuInstitute.md"
   },
   {
-    "name": "036_zheJiangProvinceMuseum",
+    "name": "浙江省博物馆（Zhejiang Provincial Museum）",
     "file": "036_zheJiangProvinceMuseum.md"
   },
   {
-    "name": "037_liaonProvinceMuseum",
+    "name": "辽宁省博物馆（Liaoning Provincial Museum）",
     "file": "037_liaonProvinceMuseum.md"
   },
   {
-    "name": "038_Palace-Museum",
+    "name": "故宫博物院（Palace Museum (Forbidden City)）",
     "file": "038_Palace-Museum.md"
   },
   {
-    "name": "039_3xingduiMuseum",
+    "name": "三星堆博物馆（Sanxingdui Museum）",
     "file": "039_3xingduiMuseum.md"
   },
   {
-    "name": "040_qinBeginninghelingbwuInstitute",
+    "name": "秦始皇帝陵博物院（Emperor Qinshihuang's Mausoleum Site Museum）",
     "file": "040_qinBeginninghelingbwuInstitute.md"
   },
   {
-    "name": "041_Potala-Palace",
+    "name": "布达拉宫（Potala Palace）",
     "file": "041_Potala-Palace.md"
   },
   {
-    "name": "042_DunhuangResearchInstitute",
+    "name": "敦煌研究院（Dunhuang Academy）",
     "file": "042_DunhuangResearchInstitute.md"
   },
   {
-    "name": "043_Yungang-Caves",
+    "name": "云冈石窟（Yungang Grottoes）",
     "file": "043_Yungang-Caves.md"
   },
   {
-    "name": "044_Longmen-Caves",
+    "name": "龙门石窟（Longmen Grottoes）",
     "file": "044_Longmen-Caves.md"
   },
   {
-    "name": "045_Dazu-Rock-Carvings",
+    "name": "大足石刻（Dazu Rock Carvings）",
     "file": "045_Dazu-Rock-Carvings.md"
   },
   {
-    "name": "046_chengdebishuMountainzhuang",
+    "name": "承德避暑山庄（Chengde Mountain Resort）",
     "file": "046_chengdebishuMountainzhuang.md"
   },
   {
-    "name": "047_AnhuibwuInstitute",
+    "name": "安徽博物院（Anhui Museum）",
     "file": "047_AnhuibwuInstitute.md"
   },
   {
-    "name": "048_ShaanxiMuseum",
+    "name": "陕西省博物馆（Shaanxi Museum）",
     "file": "048_ShaanxiMuseum.md"
   },
   {
-    "name": "049_4chuanProvincebwuInstitute",
+    "name": "四川省博物院（Sichuan Museum）",
     "file": "049_4chuanProvincebwuInstitute.md"
   },
   {
-    "name": "050_zheJiangProvinceArt-Museum",
+    "name": "浙江省美术馆（Zhejiang Art Museum）",
     "file": "050_zheJiangProvinceArt-Museum.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

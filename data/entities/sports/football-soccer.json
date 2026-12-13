@@ -1,146 +1,142 @@
 [
   {
-    "name": "01_bl",
+    "name": "贝利",
     "file": "World-Top-Football-Players-Top30/01_bl.md"
   },
   {
-    "name": "02_mLadNa",
+    "name": "马拉多纳",
     "file": "World-Top-Football-Players-Top30/02_mLadNa.md"
   },
   {
-    "name": "03_mx",
+    "name": "梅西",
     "file": "World-Top-Football-Players-Top30/03_mx.md"
   },
   {
-    "name": "04_CLuo",
+    "name": "C罗",
     "file": "World-Top-Football-Players-Top30/04_CLuo.md"
   },
   {
-    "name": "05_KelYiov",
+    "name": "克鲁伊夫",
     "file": "World-Top-Football-Players-Top30/05_KelYiov.md"
   },
   {
-    "name": "06_bKenbaoer",
+    "name": "贝肯鲍尔",
     "file": "World-Top-Football-Players-Top30/06_bKenbaoer.md"
   },
   {
-    "name": "07_dstfn",
+    "name": "迪斯蒂法诺",
     "file": "World-Top-Football-Players-Top30/07_dstfn.md"
   },
   {
-    "name": "08_psKash",
+    "name": "普斯卡什",
     "file": "World-Top-Football-Players-Top30/08_psKash.md"
   },
   {
-    "name": "09_Jialcha",
+    "name": "加林查",
     "file": "World-Top-Football-Players-Top30/09_Jialcha.md"
   },
   {
-    "name": "10_LuoNaerd",
+    "name": "罗纳尔多",
     "file": "World-Top-Football-Players-Top30/10_LuoNaerd.md"
   },
   {
-    "name": "11_qdn",
+    "name": "齐达内",
     "file": "World-Top-Football-Players-Top30/11_qdn.md"
   },
   {
-    "name": "12_LuoNaerdnAo",
+    "name": "罗纳尔迪尼奥",
     "file": "World-Top-Football-Players-Top30/12_LuoNaerdnAo.md"
   },
   {
-    "name": "13_mLe",
+    "name": "穆勒",
     "file": "World-Top-Football-Players-Top30/13_mLe.md"
   },
   {
-    "name": "14_pLatn",
+    "name": "普拉蒂尼",
     "file": "World-Top-Football-Players-Top30/14_pLatn.md"
   },
   {
-    "name": "15_bJoe",
+    "name": "巴乔",
     "file": "World-Top-Football-Players-Top30/15_bJoe.md"
   },
   {
-    "name": "16_mertn",
+    "name": "马尔蒂尼",
     "file": "World-Top-Football-Players-Top30/16_mertn.md"
   },
   {
-    "name": "17_glTe",
+    "name": "古利特",
     "file": "World-Top-Football-Players-Top30/17_glTe.md"
   },
   {
-    "name": "18_Fanbsteng",
+    "name": "范巴斯滕",
     "file": "World-Top-Football-Players-Top30/18_Fanbsteng.md"
   },
   {
-    "name": "19_LiJayKarlde",
+    "name": "里杰卡尔德",
     "file": "World-Top-Football-Players-Top30/19_LiJayKarlde.md"
   },
   {
-    "name": "20_bb·chaerd",
+    "name": "博比·查尔顿",
     "file": "World-Top-Football-Players-Top30/20_bb·chaerd.md"
   },
   {
-    "name": "21_youxbAo",
+    "name": "尤西比奥",
     "file": "World-Top-Football-Players-Top30/21_youxbAo.md"
   },
   {
-    "name": "22_George·bsTe",
+    "name": "乔治·贝斯特",
     "file": "World-Top-Football-Players-Top30/22_George·bsTe.md"
   },
   {
-    "name": "23_RomeLiAo",
+    "name": "罗马里奥",
     "file": "World-Top-Football-Players-Top30/23_RomeLiAo.md"
   },
   {
-    "name": "24_btstTower",
+    "name": "巴蒂斯图塔",
     "file": "World-Top-Football-Players-Top30/24_btstTower.md"
   },
   {
-    "name": "25_qLawTe",
+    "name": "齐拉维特",
     "file": "World-Top-Football-Players-Top30/25_qLawTe.md"
   },
   {
-    "name": "26_Kaf",
+    "name": "卡福",
     "file": "World-Top-Football-Players-Top30/26_Kaf.md"
   },
   {
-    "name": "27_ndewde",
+    "name": "内德维德",
     "file": "World-Top-Football-Players-Top30/27_ndewde.md"
   },
   {
-    "name": "28_Henry",
+    "name": "亨利",
     "file": "World-Top-Football-Players-Top30/28_Henry.md"
   },
   {
-    "name": "29_Kan",
+    "name": "卡恩",
     "file": "World-Top-Football-Players-Top30/29_Kan.md"
   },
   {
-    "name": "30_yax",
+    "name": "雅辛",
     "file": "World-Top-Football-Players-Top30/30_yax.md"
   },
   {
-    "name": "Internationalfootball-soccerlianschuangli",
+    "name": "国际足球联赛创立",
     "file": "entities/T1/Internationalfootball-soccerlianschuangli.md"
   },
   {
-    "name": "KaKa",
+    "name": "卡卡",
     "file": "entities/T1/KaKa.md"
   },
   {
-    "name": "LaYiAoLa",
+    "name": "拉伊奥拉",
     "file": "entities/T2/LaYiAoLa.md"
   },
   {
-    "name": "Pierre·de·gubaidan",
+    "name": "皮埃尔·德·顾拜旦",
     "file": "entities/T1/Pierre·de·gubaidan.md"
   },
   {
-    "name": "index",
-    "file": "World-Top-Football-Players-Top30/index.md"
-  },
-  {
-    "name": "smlq",
+    "name": "胡安·安东尼奥·萨马兰奇",
     "file": "entities/T1/smlq.md"
   }
 ]

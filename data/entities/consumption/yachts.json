@@ -1,86 +1,82 @@
 [
   {
-    "name": "01-History",
+    "name": "历史号（History Supreme）",
     "file": "01-History.md"
   },
   {
-    "name": "02-Marquis",
+    "name": "侯爵号（Azzam）",
     "file": "02-Marquis.md"
   },
   {
-    "name": "03-DayshiNo",
+    "name": "日食号（Eclipse）",
     "file": "03-DayshiNo.md"
   },
   {
-    "name": "04-huanyNo",
+    "name": "幻影号（Dubai (yacht)）",
     "file": "04-huanyNo.md"
   },
   {
-    "name": "05-LuoNaNo",
+    "name": "罗纳号（Al Said）",
     "file": "05-LuoNaNo.md"
   },
   {
-    "name": "06-kongqueNo",
+    "name": "孔雀号（Serene）",
     "file": "06-kongqueNo.md"
   },
   {
-    "name": "07-8chiNo",
+    "name": "八尺号（Octopus）",
     "file": "07-8chiNo.md"
   },
   {
-    "name": "08-ppengNo",
+    "name": "皮蓬号（Pelorus）",
     "file": "08-ppengNo.md"
   },
   {
-    "name": "09-chaoXinxingNo",
+    "name": "超新星号（Supernova）",
     "file": "09-chaoXinxingNo.md"
   },
   {
-    "name": "10-bsdongNo",
+    "name": "波塞冬号（Rising Sun）",
     "file": "10-bsdongNo.md"
   },
   {
-    "name": "11-yuanquanNo",
+    "name": "圆圈号（Dilbar）",
     "file": "11-yuanquanNo.md"
   },
   {
-    "name": "12-msKeDagNo",
+    "name": "莫斯科大公号（Sailing Yacht A）",
     "file": "12-msKeDagNo.md"
   },
   {
-    "name": "13-djNo",
+    "name": "电机号（Motor Yacht A）",
     "file": "13-djNo.md"
   },
   {
-    "name": "14-xiaoNo",
+    "name": "枭号（Topaz）",
     "file": "14-xiaoNo.md"
   },
   {
-    "name": "15-dLiyNo",
+    "name": "达里亚号（Katara）",
     "file": "15-dLiyNo.md"
   },
   {
-    "name": "16-jingsNo",
+    "name": "精神号（Madsummer）",
     "file": "16-jingsNo.md"
   },
   {
-    "name": "17-taiyangsNo",
+    "name": "太阳神号（Solaris）",
     "file": "17-taiyangsNo.md"
   },
   {
-    "name": "18-tHallNo",
+    "name": "天堂号（Amadea）",
     "file": "18-tHallNo.md"
   },
   {
-    "name": "19-bjixingNo",
+    "name": "北极星号（Nord）",
     "file": "19-bjixingNo.md"
   },
   {
-    "name": "20-MonthsNo",
+    "name": "月神号（Luna）",
     "file": "20-MonthsNo.md"
-  },
-  {
-    "name": "index",
-    "file": "index.md"
   }
 ]

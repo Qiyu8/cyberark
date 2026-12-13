@@ -1,6 +1,6 @@
 # 蒙奇·D·路飞
 
-![封面](resource/luffy.png)
+![封面](resource/luffy.webp)
 
 ## 基本信息
 

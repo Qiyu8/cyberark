@@ -1,126 +1,122 @@
 [
   {
-    "name": "001_Val-dIsere-La-Grande-Casse",
+    "name": "瓦勒迪泽尔格兰德赛车道",
     "file": "001_Val-dIsere-La-Grande-Casse.md"
   },
   {
-    "name": "002_Zermatt-Hohseeli",
+    "name": "策马特哈德塞格拉特",
     "file": "002_Zermatt-Hohseeli.md"
   },
   {
-    "name": "003_Verbier-Tortin",
+    "name": "韦尔比尔柔道赛车道",
     "file": "003_Verbier-Tortin.md"
   },
   {
-    "name": "004_Chamonix-Vallee-Blanche",
+    "name": "霞慕尼白色山谷",
     "file": "004_Chamonix-Vallee-Blanche.md"
   },
   {
-    "name": "005_St.-Moritz-Corviglia",
+    "name": "圣莫里茨柯贝格",
     "file": "005_St.-Moritz-Corviglia.md"
   },
   {
-    "name": "006_Kitzbuhel-Hahnenkamm",
+    "name": "基茨比厄尔哈嫩卡姆",
     "file": "006_Kitzbuhel-Hahnenkamm.md"
   },
   {
-    "name": "007_Whistler-Blackcomb",
+    "name": "惠斯勒黑梳山",
     "file": "007_Whistler-Blackcomb.md"
   },
   {
-    "name": "008_Jackson-Hole-Corbets-Couloir",
+    "name": "杰克逊霍尔科西卡特",
     "file": "008_Jackson-Hole-Corbets-Couloir.md"
   },
   {
-    "name": "009_Vail-Back-Bowls",
+    "name": "韦尔后 bowls",
     "file": "009_Vail-Back-Bowls.md"
   },
   {
-    "name": "010_Park-City-Giant-Steps",
+    "name": "帕克城巨人步道",
     "file": "010_Park-City-Giant-Steps.md"
   },
   {
-    "name": "011_Klein-Scheidegg",
+    "name": "克莱恩舍内塔滑雪道",
     "file": "011_Klein-Scheidegg.md"
   },
   {
-    "name": "012_Aspen-Highlands",
+    "name": "阿斯彭高地滑雪道",
     "file": "012_Aspen-Highlands.md"
   },
   {
-    "name": "013_Berchtesgaden-Jenner",
+    "name": "贝希特斯加登耶拿峰",
     "file": "013_Berchtesgaden-Jenner.md"
   },
   {
-    "name": "014_Livigno",
+    "name": "利维尼奥滑雪道",
     "file": "014_Livigno.md"
   },
   {
-    "name": "015_Solden-Rettenbach-Glacier",
+    "name": "索尔登冰川滑雪道",
     "file": "015_Solden-Rettenbach-Glacier.md"
   },
   {
-    "name": "016_Niseko-Annupuri",
+    "name": "努德伊森山滑雪道",
     "file": "016_Niseko-Annupuri.md"
   },
   {
-    "name": "017_Furano-Ski-Area",
+    "name": "富良野滑雪道",
     "file": "017_Furano-Ski-Area.md"
   },
   {
-    "name": "018_Gulmarg",
+    "name": "狗万良滑雪道",
     "file": "018_Gulmarg.md"
   },
   {
-    "name": "019_Cardrona-Alpine-Resort",
+    "name": "卡德罗纳滑雪道",
     "file": "019_Cardrona-Alpine-Resort.md"
   },
   {
-    "name": "020_Thaiwoo-Ski-Resort",
+    "name": "太舞滑雪道",
     "file": "020_Thaiwoo-Ski-Resort.md"
   },
   {
-    "name": "021_Yabuli-Ski-Resort",
+    "name": "亚布力滑雪道",
     "file": "021_Yabuli-Ski-Resort.md"
   },
   {
-    "name": "022_Le-Roc-Brune",
+    "name": "勒罗克布吕略滑雪道",
     "file": "022_Le-Roc-Brune.md"
   },
   {
-    "name": "023_Stowe-Mountain-Resort",
+    "name": "斯托诺桑度假村滑雪道",
     "file": "023_Stowe-Mountain-Resort.md"
   },
   {
-    "name": "024_Selkirk-Mountains",
+    "name": "塞尔抽克滑雪道",
     "file": "024_Selkirk-Mountains.md"
   },
   {
-    "name": "025_Alberg-Lech",
+    "name": "奥伯格滑雪道",
     "file": "025_Alberg-Lech.md"
   },
   {
-    "name": "026_Shymbulak",
+    "name": "希尔顿黑山滑雪道",
     "file": "026_Shymbulak.md"
   },
   {
-    "name": "027_Bonneval-sur-Arc",
+    "name": "博纳维尔滑雪道",
     "file": "027_Bonneval-sur-Arc.md"
   },
   {
-    "name": "028_Holmenkollen",
+    "name": "挪威霍尔门科伦滑雪道",
     "file": "028_Holmenkollen.md"
   },
   {
-    "name": "029_Trentino-Val-di-Fiemme",
+    "name": "特伦迪诺滑雪道",
     "file": "029_Trentino-Val-di-Fiemme.md"
   },
   {
-    "name": "030_Albertville-Méribel",
+    "name": "阿尔贝维尔滑雪道",
     "file": "030_Albertville-Méribel.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

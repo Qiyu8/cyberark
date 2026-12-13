@@ -4,8 +4,9 @@
     "name": "艺术",
     "icon": "🎨",
     "color": "#E74C3C",
-    "subcategoryCount": 17,
-    "entityCount": 691,
+    "subcategoryCount": 16,
+    "rankingCount": 16,
+    "entityCount": 674,
     "subcategories": [
       {
         "slug": "architectural-art",
@@ -23,24 +24,18 @@
         "slug": "classical-art",
         "name": "古典艺术",
         "entityCount": 3,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "contemporary-art",
-        "name": "当代艺术",
-        "entityCount": 0,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "dance",
         "name": "舞蹈",
-        "entityCount": 21,
-        "hasSubDirs": true
+        "entityCount": 20,
+        "hasSubDirs": false
       },
       {
         "slug": "design",
         "name": "设计",
-        "entityCount": 73,
+        "entityCount": 71,
         "hasSubDirs": true
       },
       {
@@ -58,49 +53,49 @@
       {
         "slug": "most-famous-buildingsTop50",
         "name": "世界最著名建筑 Top50",
-        "entityCount": 51,
+        "entityCount": 50,
         "hasSubDirs": false
       },
       {
         "slug": "music",
         "name": "音乐",
-        "entityCount": 93,
+        "entityCount": 91,
         "hasSubDirs": true
       },
       {
         "slug": "opera",
         "name": "歌剧",
-        "entityCount": 21,
-        "hasSubDirs": true
+        "entityCount": 20,
+        "hasSubDirs": false
       },
       {
         "slug": "painting",
         "name": "绘画",
-        "entityCount": 104,
-        "hasSubDirs": true
+        "entityCount": 97,
+        "hasSubDirs": false
       },
       {
         "slug": "painting-calligraphy",
         "name": "书画",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "photography",
         "name": "摄影",
-        "entityCount": 51,
-        "hasSubDirs": true
+        "entityCount": 50,
+        "hasSubDirs": false
       },
       {
         "slug": "sculpture",
         "name": "雕塑",
-        "entityCount": 31,
-        "hasSubDirs": true
+        "entityCount": 30,
+        "hasSubDirs": false
       },
       {
         "slug": "top-artistsTop100",
         "name": "世界顶级艺术家 Top100",
-        "entityCount": 101,
+        "entityCount": 100,
         "hasSubDirs": false
       },
       {
@@ -116,25 +111,20 @@
     "name": "消费",
     "icon": "🛒",
     "color": "#D35400",
-    "subcategoryCount": 15,
-    "entityCount": 726,
+    "subcategoryCount": 13,
+    "rankingCount": 13,
+    "entityCount": 808,
     "subcategories": [
       {
         "slug": "automobiles",
         "name": "汽车",
-        "entityCount": 71,
+        "entityCount": 70,
         "hasSubDirs": true
       },
       {
         "slug": "collectibles",
         "name": "收藏品",
-        "entityCount": 134,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "e-commerce",
-        "name": "电商",
-        "entityCount": 0,
+        "entityCount": 130,
         "hasSubDirs": true
       },
       {
@@ -144,51 +134,33 @@
         "hasSubDirs": false
       },
       {
-        "slug": "fmcg",
-        "name": "快消品",
-        "entityCount": 0,
-        "hasSubDirs": true
-      },
-      {
         "slug": "jewelry",
         "name": "珠宝",
         "entityCount": 50,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "luxury-goods",
         "name": "奢侈品",
-        "entityCount": 147,
+        "entityCount": 140,
         "hasSubDirs": true
       },
       {
         "slug": "luxury-homes",
         "name": "豪宅",
         "entityCount": 50,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "nev",
-        "name": "新能源车",
-        "entityCount": 0,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "pets",
         "name": "宠物",
-        "entityCount": 22,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "retail",
-        "name": "零售",
-        "entityCount": 0,
+        "entityCount": 20,
         "hasSubDirs": true
       },
       {
         "slug": "top-hotelsTop50",
         "name": "世界顶级酒店 Top50",
-        "entityCount": 51,
+        "entityCount": 50,
         "hasSubDirs": false
       },
       {
@@ -201,18 +173,18 @@
         "slug": "ultra-luxury",
         "name": "超奢品",
         "entityCount": 100,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "yachts",
         "name": "游艇",
-        "entityCount": 21,
+        "entityCount": 20,
         "hasSubDirs": false
       },
       {
         "slug": "World-Top-Restaurants-Top50",
         "name": "世界顶级餐厅 Top50",
-        "entityCount": 49,
+        "entityCount": 48,
         "hasSubDirs": false
       },
       {
@@ -229,43 +201,44 @@
     "icon": "🎭",
     "color": "#16A085",
     "subcategoryCount": 13,
-    "entityCount": 587,
+    "rankingCount": 13,
+    "entityCount": 517,
     "subcategories": [
       {
         "slug": "academics",
         "name": "学术",
         "entityCount": 3,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "art",
         "name": "艺术",
-        "entityCount": 256,
+        "entityCount": 250,
         "hasSubDirs": true
       },
       {
         "slug": "classical-philosophy",
         "name": "古典哲学",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "cultural-heritageTop50",
         "name": "世界文化遗产 Top50",
-        "entityCount": 51,
+        "entityCount": 50,
         "hasSubDirs": false
       },
       {
         "slug": "education",
         "name": "教育",
         "entityCount": 4,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "law",
         "name": "法律",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "literary-award-winners",
@@ -277,37 +250,37 @@
         "slug": "media",
         "name": "媒体",
         "entityCount": 3,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "modern-philosophy",
         "name": "现代哲学",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "philosophy",
         "name": "哲学",
-        "entityCount": 102,
+        "entityCount": 101,
         "hasSubDirs": true
       },
       {
         "slug": "thought",
         "name": "思想",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "top-museumsTop50",
         "name": "世界顶级博物馆 Top50",
-        "entityCount": 51,
+        "entityCount": 50,
         "hasSubDirs": false
       },
       {
         "slug": "traditional-culture",
         "name": "传统文化",
         "entityCount": 2,
-        "hasSubDirs": true
+        "hasSubDirs": false
       }
     ]
   },
@@ -316,93 +289,81 @@
     "name": "经济",
     "icon": "💰",
     "color": "#F39C12",
-    "subcategoryCount": 15,
-    "entityCount": 564,
+    "subcategoryCount": 12,
+    "rankingCount": 12,
+    "entityCount": 558,
     "subcategories": [
       {
         "slug": "construction",
         "name": "建筑",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "economists",
         "name": "经济学家",
-        "entityCount": 53,
+        "entityCount": 52,
         "hasSubDirs": true
       },
       {
         "slug": "emerging-markets",
         "name": "新兴市场",
         "entityCount": 1,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "energy-economy",
-        "name": "能源经济",
-        "entityCount": 0,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "entrepreneurs",
         "name": "企业家",
-        "entityCount": 101
+        "entityCount": 100,
+        "hasSubDirs": false
       },
       {
         "slug": "global-financial",
         "name": "全球金融",
         "entityCount": 2,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "industry",
         "name": "工业",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "infrastructure",
         "name": "基础设施",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "investment-banksTop50",
         "name": "世界投资银行 Top50",
-        "entityCount": 51,
+        "entityCount": 50,
         "hasSubDirs": false
-      },
-      {
-        "slug": "major-economies",
-        "name": "主要经济体",
-        "entityCount": 0,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "trade-logistics",
-        "name": "贸易物流",
-        "entityCount": 0,
-        "hasSubDirs": true
       },
       {
         "slug": "GHVR",
         "name": "全球高价值资源",
-        "entityCount": 51
+        "entityCount": 50,
+        "hasSubDirs": false
       },
       {
         "slug": "billionaires",
         "name": "富豪",
-        "entityCount": 200
+        "entityCount": 200,
+        "hasSubDirs": true
       },
       {
         "slug": "top-business-schools",
         "name": "世界顶级商学院",
-        "entityCount": 51
+        "entityCount": 50,
+        "hasSubDirs": false
       },
       {
         "slug": "top-investors",
         "name": "顶级投资人",
-        "entityCount": 51
+        "entityCount": 50,
+        "hasSubDirs": false
       }
     ]
   },
@@ -411,26 +372,15 @@
     "name": "教育",
     "icon": "📚",
     "color": "#9B59B6",
-    "subcategoryCount": 11,
-    "entityCount": 652,
+    "subcategoryCount": 8,
+    "rankingCount": 8,
+    "entityCount": 651,
     "subcategories": [
-      {
-        "slug": "education-policy",
-        "name": "教育政策",
-        "entityCount": 0,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "online-education",
-        "name": "在线教育",
-        "entityCount": 0,
-        "hasSubDirs": true
-      },
       {
         "slug": "primary-education",
         "name": "基础教育",
         "entityCount": 2,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "top-business-schoolsTop50",
@@ -442,7 +392,7 @@
         "slug": "top-high-schools",
         "name": "世界顶级高中",
         "entityCount": 100,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "top-law-schoolsTop50",
@@ -466,18 +416,12 @@
         "slug": "top-primary-schools",
         "name": "世界顶级小学",
         "entityCount": 100,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "top-universities",
         "name": "世界顶级大学",
-        "entityCount": 290,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "vocational-education",
-        "name": "职业教育",
-        "entityCount": 0,
+        "entityCount": 289,
         "hasSubDirs": true
       }
     ]
@@ -488,7 +432,8 @@
     "icon": "🎮",
     "color": "#1ABC9C",
     "subcategoryCount": 22,
-    "entityCount": 4003,
+    "rankingCount": 22,
+    "entityCount": 3905,
     "subcategories": [
       {
         "slug": "Anime-Characters-Top100",
@@ -523,26 +468,26 @@
       {
         "slug": "World-Top100-Actresses",
         "name": "世界顶级女演员 Top100",
-        "entityCount": 101,
+        "entityCount": 72,
         "hasSubDirs": false
       },
       {
         "slug": "World-Top100-Best-selling-Childrens-Books",
         "name": "世界最畅销童书 Top100",
-        "entityCount": 101,
+        "entityCount": 100,
         "hasSubDirs": false
       },
       {
         "slug": "accommodation",
         "name": "住宿",
-        "entityCount": 101,
-        "hasSubDirs": true
+        "entityCount": 100,
+        "hasSubDirs": false
       },
       {
         "slug": "circuses",
         "name": "马戏团",
-        "entityCount": 21,
-        "hasSubDirs": true
+        "entityCount": 20,
+        "hasSubDirs": false
       },
       {
         "slug": "film-tv",
@@ -553,80 +498,74 @@
       {
         "slug": "games",
         "name": "游戏",
-        "entityCount": 320,
+        "entityCount": 292,
         "hasSubDirs": true
       },
       {
         "slug": "martial-arts",
         "name": "武术",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "movies",
         "name": "电影",
-        "entityCount": 832,
+        "entityCount": 821,
         "hasSubDirs": true
       },
       {
         "slug": "music",
         "name": "音乐",
-        "entityCount": 1073,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "social-media",
-        "name": "社交媒体",
-        "entityCount": 0,
+        "entityCount": 1065,
         "hasSubDirs": true
       },
       {
         "slug": "sports",
         "name": "体育",
         "entityCount": 2,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "top-100-male-actors",
         "name": "世界顶级男演员 Top100",
-        "entityCount": 101,
+        "entityCount": 98,
         "hasSubDirs": false
       },
       {
         "slug": "tourism",
         "name": "旅游",
-        "entityCount": 332,
+        "entityCount": 316,
         "hasSubDirs": true
       },
       {
         "slug": "traditional-opera",
         "name": "传统戏曲",
         "entityCount": 3,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "travel",
         "name": "旅行",
-        "entityCount": 252,
+        "entityCount": 205,
         "hasSubDirs": true
       },
       {
         "slug": "variety-shows",
         "name": "综艺节目",
-        "entityCount": 52,
+        "entityCount": 51,
         "hasSubDirs": true
       },
       {
         "slug": "world-top-zoosTop50",
         "name": "世界顶级动物园 Top50",
-        "entityCount": 51,
+        "entityCount": 50,
         "hasSubDirs": false
       },
       {
         "slug": "educational-toys",
         "name": "益智玩具",
-        "entityCount": 51,
-        "hasSubDirs": true
+        "entityCount": 50,
+        "hasSubDirs": false
       }
     ]
   },
@@ -636,7 +575,8 @@
     "icon": "📜",
     "color": "#E67E22",
     "subcategoryCount": 15,
-    "entityCount": 391,
+    "rankingCount": 15,
+    "entityCount": 389,
     "subcategories": [
       {
         "slug": "World-Famous-Royal-Dynasties-Top50",
@@ -654,67 +594,67 @@
         "slug": "age-of-exploration",
         "name": "大航海时代",
         "entityCount": 3,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "ancient-civilizations",
         "name": "古代文明",
         "entityCount": 19,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "ancient-history",
         "name": "古代史",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "cultural-history",
         "name": "文化史",
         "entityCount": 3,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "disasters",
         "name": "灾难",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "explorers",
         "name": "探险家",
-        "entityCount": 53,
+        "entityCount": 52,
         "hasSubDirs": false
       },
       {
         "slug": "famous-archaeological-sitesTop50",
         "name": "世界著名考古遗址 Top50",
-        "entityCount": 51,
+        "entityCount": 50,
         "hasSubDirs": false
       },
       {
         "slug": "history-of-science",
         "name": "科学史",
         "entityCount": 50,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "medieval-history",
         "name": "中世纪史",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "modern-history",
         "name": "近代史",
         "entityCount": 34,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "napoleonic-era",
         "name": "拿破仑时代",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "war-history",
@@ -726,7 +666,7 @@
         "slug": "wwii-history",
         "name": "二战史",
         "entityCount": 2,
-        "hasSubDirs": true
+        "hasSubDirs": false
       }
     ]
   },
@@ -736,73 +676,74 @@
     "icon": "📖",
     "color": "#C0392B",
     "subcategoryCount": 14,
-    "entityCount": 668,
+    "rankingCount": 14,
+    "entityCount": 655,
     "subcategories": [
       {
         "slug": "children-literature",
         "name": "儿童文学",
-        "entityCount": 101,
-        "hasSubDirs": true
+        "entityCount": 100,
+        "hasSubDirs": false
       },
       {
         "slug": "classical-literature",
         "name": "古典文学",
         "entityCount": 3,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "classical-poetry",
         "name": "古典诗歌",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "drama-theater",
         "name": "戏剧",
         "entityCount": 3,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "modern-literature",
         "name": "现代文学",
         "entityCount": 3,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "nobel-literature",
         "name": "诺贝尔文学奖",
-        "entityCount": 100,
+        "entityCount": 99,
         "hasSubDirs": true
       },
       {
         "slug": "nobel-literature-worksTop100",
         "name": "诺贝尔文学奖作品 Top100",
-        "entityCount": 101,
+        "entityCount": 100,
         "hasSubDirs": false
       },
       {
         "slug": "novels",
         "name": "小说",
-        "entityCount": 101,
-        "hasSubDirs": true
+        "entityCount": 100,
+        "hasSubDirs": false
       },
       {
         "slug": "poetry",
         "name": "诗歌",
         "entityCount": 100,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "prose",
         "name": "散文",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "sci-fi",
         "name": "科幻",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "top-100-literati",
@@ -813,13 +754,13 @@
       {
         "slug": "top-50-brain-booster-books",
         "name": "最启智书籍 Top50",
-        "entityCount": 50,
+        "entityCount": 43,
         "hasSubDirs": false
       },
       {
         "slug": "top-50-brain-teaser-books",
         "name": "最烧脑书籍 Top50",
-        "entityCount": 51,
+        "entityCount": 50,
         "hasSubDirs": false
       }
     ]
@@ -829,56 +770,51 @@
     "name": "军事",
     "icon": "⚔️",
     "color": "#C0392B",
-    "subcategoryCount": 10,
-    "entityCount": 277,
+    "subcategoryCount": 9,
+    "rankingCount": 9,
+    "entityCount": 273,
     "subcategories": [
       {
         "slug": "World-Top100-Military-Leaders",
         "name": "世界顶级军事领袖 Top100",
-        "entityCount": 101,
+        "entityCount": 100,
         "hasSubDirs": false
       },
       {
         "slug": "air-forces",
         "name": "空军",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "aircraft-carriers",
         "name": "航空母舰",
-        "entityCount": 31,
+        "entityCount": 30,
         "hasSubDirs": false
       },
       {
         "slug": "army-forces",
         "name": "陆军",
         "entityCount": 2,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "cyber-warfare",
-        "name": "网络战",
-        "entityCount": 0,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "fighter-jets",
         "name": "战斗机",
-        "entityCount": 52,
+        "entityCount": 51,
         "hasSubDirs": false
       },
       {
         "slug": "naval-forces",
         "name": "海军",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "nuclear-strategy",
         "name": "核战略",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "submarines",
@@ -889,7 +825,7 @@
       {
         "slug": "tanks",
         "name": "坦克",
-        "entityCount": 31,
+        "entityCount": 30,
         "hasSubDirs": false
       }
     ]
@@ -899,68 +835,63 @@
     "name": "政治",
     "icon": "🏛️",
     "color": "#4A90D9",
-    "subcategoryCount": 10,
+    "subcategoryCount": 9,
+    "rankingCount": 9,
     "entityCount": 47,
     "subcategories": [
       {
         "slug": "cross-strait",
         "name": "两岸关系",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "diplomatic-relations",
         "name": "外交关系",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "europe",
         "name": "欧洲政治",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "geopolitics",
         "name": "地缘政治",
         "entityCount": 4,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "global-governance",
-        "name": "全球治理",
-        "entityCount": 0,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "international-organizations",
         "name": "国际组织",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "international-relations",
         "name": "国际关系",
         "entityCount": 3,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "labor-movements",
         "name": "劳工运动",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "national-governance",
         "name": "国家治理",
         "entityCount": 34,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "social-movements",
         "name": "社会运动",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       }
     ]
   },
@@ -970,42 +901,37 @@
     "icon": "🙏",
     "color": "#8E44AD",
     "subcategoryCount": 5,
-    "entityCount": 36,
+    "rankingCount": 5,
+    "entityCount": 246,
     "subcategories": [
       {
         "slug": "major-religions",
         "name": "主要宗教",
         "entityCount": 28,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "new-religious-movements",
-        "name": "新兴宗教运动",
-        "entityCount": 0,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "religion-culture",
         "name": "宗教文化",
         "entityCount": 3,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "religion-politics",
         "name": "宗教政治",
         "entityCount": 4,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "religious-organizations",
         "name": "宗教组织",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "buddhism",
         "name": "佛教",
-        "entityCount": 215,
+        "entityCount": 210,
         "hasSubDirs": true
       }
     ]
@@ -1015,20 +941,21 @@
     "name": "科学",
     "icon": "🔬",
     "color": "#27AE60",
-    "subcategoryCount": 29,
-    "entityCount": 2583,
+    "subcategoryCount": 28,
+    "rankingCount": 38,
+    "entityCount": 2789,
     "subcategories": [
       {
         "slug": "World-Unsolved-Mysteries-Top100",
         "name": "世界未解之谜 Top100",
-        "entityCount": 101,
+        "entityCount": 100,
         "hasSubDirs": false
       },
       {
         "slug": "aerospace",
         "name": "航空航天",
         "entityCount": 53,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "ai",
@@ -1039,69 +966,75 @@
       {
         "slug": "architectural-engineering",
         "name": "建筑工程",
-        "entityCount": 296,
+        "entityCount": 51,
         "hasSubDirs": true,
         "subcategories": [
           {
             "slug": "famous-ancient-city-wallsTop30",
             "name": "世界著名古城墙 Top30",
-            "entityCount": 31
+            "entityCount": 30,
+            "hasSubDirs": false
           },
           {
             "slug": "famous-bridgesTop50",
             "name": "世界著名桥梁 Top50",
-            "entityCount": 51
+            "entityCount": 50,
+            "hasSubDirs": false
           },
           {
             "slug": "famous-clock-towersTop30",
             "name": "世界著名钟楼 Top30",
-            "entityCount": 31
+            "entityCount": 30,
+            "hasSubDirs": false
           },
           {
             "slug": "famous-palacesTop30",
             "name": "世界著名宫殿 Top30",
-            "entityCount": 31
+            "entityCount": 30,
+            "hasSubDirs": false
           },
           {
             "slug": "most-fantastic-castlesTop50",
             "name": "世界最美城堡 Top50",
-            "entityCount": 50
+            "entityCount": 50,
+            "hasSubDirs": false
           },
           {
             "slug": "skyscrapers",
             "name": "摩天大楼",
-            "entityCount": 50
+            "entityCount": 49,
+            "hasSubDirs": false
           }
         ]
       },
       {
         "slug": "astronomy",
         "name": "天文学",
-        "entityCount": 45,
+        "entityCount": 43,
         "hasSubDirs": true
       },
       {
         "slug": "basic-medicine",
         "name": "基础医学",
         "entityCount": 1,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "basic-science",
         "name": "基础科学",
         "entityCount": 14,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "biology",
         "name": "生物学",
-        "entityCount": 213,
+        "entityCount": 210,
         "hasSubDirs": true,
         "subcategories": [
           {
             "slug": "endangered-animalsTop50",
             "name": "濒危动物 Top50",
-            "entityCount": 48,
+            "entityCount": 47,
             "hasSubDirs": false
           }
         ]
@@ -1109,61 +1042,55 @@
       {
         "slug": "chemistry",
         "name": "化学",
-        "entityCount": 101,
-        "hasSubDirs": true
+        "entityCount": 99,
+        "hasSubDirs": false
       },
       {
         "slug": "cutting-edge-tech",
         "name": "前沿科技",
         "entityCount": 2,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "famous-astronautsTop50",
         "name": "世界著名宇航员 Top50",
-        "entityCount": 50,
+        "entityCount": 49,
         "hasSubDirs": false
       },
       {
         "slug": "famous-waterfallsTop50",
         "name": "世界著名瀑布 Top50",
-        "entityCount": 51,
+        "entityCount": 50,
         "hasSubDirs": false
       },
       {
         "slug": "geography",
         "name": "地理",
-        "entityCount": 645,
+        "entityCount": 629,
         "hasSubDirs": true
       },
       {
         "slug": "geology",
         "name": "地质学",
         "entityCount": 100,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "life-sciences",
         "name": "生命科学",
         "entityCount": 2,
-        "hasSubDirs": true
-      },
-      {
-        "slug": "materials-energy",
-        "name": "材料与能源",
-        "entityCount": 0,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "mathematics",
         "name": "数学",
-        "entityCount": 176,
+        "entityCount": 174,
         "hasSubDirs": true
       },
       {
         "slug": "medicine",
         "name": "医学",
-        "entityCount": 53,
+        "entityCount": 52,
         "hasSubDirs": true,
         "subcategories": [
           {
@@ -1181,7 +1108,7 @@
           {
             "slug": "World-Top-Hospitals-Top50",
             "name": "世界顶级医院 Top50",
-            "entityCount": 51,
+            "entityCount": 50,
             "hasSubDirs": false
           }
         ]
@@ -1189,7 +1116,7 @@
       {
         "slug": "natural-wondersTop50",
         "name": "世界自然奇观 Top50",
-        "entityCount": 51,
+        "entityCount": 50,
         "hasSubDirs": false
       },
       {
@@ -1207,7 +1134,7 @@
       {
         "slug": "nobel-medicineTop50",
         "name": "诺贝尔医学奖 Top50",
-        "entityCount": 50,
+        "entityCount": 49,
         "hasSubDirs": false
       },
       {
@@ -1225,31 +1152,31 @@
       {
         "slug": "physics",
         "name": "物理学",
-        "entityCount": 152,
+        "entityCount": 151,
         "hasSubDirs": true
       },
       {
         "slug": "psychology",
         "name": "心理学",
-        "entityCount": 52,
-        "hasSubDirs": true
+        "entityCount": 51,
+        "hasSubDirs": false
       },
       {
         "slug": "space-exploration",
         "name": "太空探索",
         "entityCount": 3,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "top-scientistsTop100",
         "name": "世界顶级科学家 Top100",
-        "entityCount": 101,
+        "entityCount": 100,
         "hasSubDirs": false
       },
       {
         "slug": "top-spacecraftTop20",
         "name": "世界顶级航天器 Top20",
-        "entityCount": 21,
+        "entityCount": 20,
         "hasSubDirs": false
       }
     ]
@@ -1260,7 +1187,8 @@
     "icon": "⚽",
     "color": "#2980B9",
     "subcategoryCount": 10,
-    "entityCount": 414,
+    "rankingCount": 10,
+    "entityCount": 406,
     "subcategories": [
       {
         "slug": "World-Famous-Athletes-Top100",
@@ -1277,49 +1205,49 @@
       {
         "slug": "basketball",
         "name": "篮球",
-        "entityCount": 52,
+        "entityCount": 51,
         "hasSubDirs": true
       },
       {
         "slug": "chinese-chess",
         "name": "中国象棋",
-        "entityCount": 31,
-        "hasSubDirs": true
+        "entityCount": 30,
+        "hasSubDirs": false
       },
       {
         "slug": "famous-ski-runsTop30",
         "name": "世界著名滑雪道 Top30",
-        "entityCount": 31,
+        "entityCount": 30,
         "hasSubDirs": false
       },
       {
         "slug": "football-soccer",
         "name": "足球",
-        "entityCount": 36,
+        "entityCount": 35,
         "hasSubDirs": true
       },
       {
         "slug": "go-chess",
         "name": "围棋",
-        "entityCount": 31,
-        "hasSubDirs": true
+        "entityCount": 30,
+        "hasSubDirs": false
       },
       {
         "slug": "top-f1-circuitsTop20",
         "name": "世界顶级F1赛道 Top20",
-        "entityCount": 21,
+        "entityCount": 20,
         "hasSubDirs": false
       },
       {
         "slug": "top-golf-coursesTop30",
         "name": "世界顶级高尔夫球场 Top30",
-        "entityCount": 31,
+        "entityCount": 30,
         "hasSubDirs": false
       },
       {
         "slug": "top-stadiumsTop30",
         "name": "世界顶级体育场 Top30",
-        "entityCount": 31,
+        "entityCount": 30,
         "hasSubDirs": false
       }
     ]
@@ -1330,37 +1258,38 @@
     "icon": "💻",
     "color": "#3498DB",
     "subcategoryCount": 5,
-    "entityCount": 277,
+    "rankingCount": 5,
+    "entityCount": 273,
     "subcategories": [
       {
         "slug": "internet-resources",
         "name": "互联网资源",
         "entityCount": 94,
-        "hasSubDirs": true
+        "hasSubDirs": false
       },
       {
         "slug": "inventions",
         "name": "发明",
-        "entityCount": 100,
-        "hasSubDirs": true
+        "entityCount": 99,
+        "hasSubDirs": false
       },
       {
         "slug": "laboratories",
         "name": "实验室",
-        "entityCount": 21,
-        "hasSubDirs": true
+        "entityCount": 20,
+        "hasSubDirs": false
       },
       {
         "slug": "top-tech-companiesTop50",
         "name": "世界顶级科技公司 Top50",
-        "entityCount": 51,
+        "entityCount": 50,
         "hasSubDirs": false
       },
       {
         "slug": "video-editing-software",
         "name": "视频编辑软件",
-        "entityCount": 11,
-        "hasSubDirs": true
+        "entityCount": 10,
+        "hasSubDirs": false
       }
     ]
   }

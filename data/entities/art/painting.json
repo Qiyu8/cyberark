@@ -1,418 +1,390 @@
 [
   {
-    "name": "001_Mona-Lisa",
+    "name": "蒙娜丽莎 Mona Lisa",
     "file": "World-Famous-Paintings-Top100/Renaissance/001_Mona-Lisa.md"
   },
   {
-    "name": "002_Mosthou'swanchan",
+    "name": "最后的晚餐 The Last Supper",
     "file": "World-Famous-Paintings-Top100/Renaissance/002_Mosthou'swanchan.md"
   },
   {
-    "name": "002_xiangDaykui",
+    "name": "向日葵 Sunflowers",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/002_xiangDaykui.md"
   },
   {
-    "name": "003_Mosthou'swanchan",
-    "file": "World-Famous-Paintings-Top100/Renaissance/003_Mosthou'swanchan.md"
-  },
-  {
-    "name": "003_chuangCentury",
+    "name": "创世纪 The Creation of Adam",
     "file": "World-Famous-Paintings-Top100/Renaissance/003_chuangCentury.md"
   },
   {
-    "name": "004_chuangCentury",
-    "file": "World-Famous-Paintings-Top100/Renaissance/004_chuangCentury.md"
-  },
-  {
-    "name": "004_yadianCollege",
+    "name": "雅典学院 The School of Athens",
     "file": "World-Famous-Paintings-Top100/Renaissance/004_yadianCollege.md"
   },
   {
-    "name": "005_Venus'sdansheng",
+    "name": "维纳斯的诞生 The Birth of Venus",
     "file": "World-Famous-Paintings-Top100/Renaissance/005_Venus'sdansheng.md"
   },
   {
-    "name": "005_xingye",
+    "name": "星夜 The Starry Night",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/005_xingye.md"
   },
   {
-    "name": "006_nahao",
+    "name": "呐喊 The Scream",
     "file": "World-Famous-Paintings-Top100/Expressionism/006_nahao.md"
   },
   {
-    "name": "007_gernKa",
+    "name": "格尔尼卡 Guernica",
     "file": "World-Famous-Paintings-Top100/Cubism/007_gernKa.md"
   },
   {
-    "name": "008_dzhenzhuerhuan'sShaof",
+    "name": "戴珍珠耳环的少女 Girl with a Pearl Earring",
     "file": "World-Famous-Paintings-Top100/Baroque-Period/008_dzhenzhuerhuan'sShaof.md"
   },
   {
-    "name": "009_yexun",
+    "name": "夜巡 The Night Watch",
     "file": "World-Famous-Paintings-Top100/Baroque-Period/009_yexun.md"
   },
   {
-    "name": "010_yadianCollege",
-    "file": "World-Famous-Paintings-Top100/Renaissance/010_yadianCollege.md"
-  },
-  {
-    "name": "011_Venus'sdansheng",
-    "file": "World-Famous-Paintings-Top100/Renaissance/011_Venus'sdansheng.md"
-  },
-  {
-    "name": "012_xstingSaintmu",
+    "name": "西斯廷圣母 Sistine Madonna",
     "file": "World-Famous-Paintings-Top100/Renaissance/012_xstingSaintmu.md"
   },
   {
-    "name": "013_jiyi'sTimeless",
+    "name": "记忆的永恒 The Persistence of Memory",
     "file": "World-Famous-Paintings-Top100/Surrealism/013_jiyi'sTimeless.md"
   },
   {
-    "name": "014_ywnongShaof",
+    "name": "亚威农少女 Les Demoiselles d'Avignon",
     "file": "World-Famous-Paintings-Top100/Cubism/014_ywnongShaof.md"
   },
   {
-    "name": "015_mCountrygTeshi",
+    "name": "美国哥特式 American Gothic",
     "file": "World-Famous-Paintings-Top100/American-Realism/015_mCountrygTeshi.md"
   },
   {
-    "name": "016_snchuanchonglangLi",
+    "name": "神奈川冲浪里 The Great Wave off Kanagawa",
     "file": "World-Famous-Paintings-Top100/Japanese-Ukiyo-e/016_snchuanchonglangLi.md"
   },
   {
-    "name": "017_Nocturne：Lanyuj",
+    "name": "夜曲：蓝与金 Nocturne in Blue and Gold",
     "file": "World-Famous-Paintings-Top100/Impressionism/017_Nocturne：Lanyuj.md"
   },
   {
-    "name": "018_shuilian",
+    "name": "睡莲 Water Lilies",
     "file": "World-Famous-Paintings-Top100/Impressionism/018_shuilian.md"
   },
   {
-    "name": "019_jianjiao",
+    "name": "尖叫 The Scream",
     "file": "World-Famous-Paintings-Top100/Expressionism/019_jianjiao.md"
   },
   {
-    "name": "020_yangtai",
+    "name": "阳台 The Balcony",
     "file": "World-Famous-Paintings-Top100/Impressionism/020_yangtai.md"
   },
   {
-    "name": "021_ziyouyindaopmin",
+    "name": "自由引导人民 Liberty Leading the People",
     "file": "World-Famous-Paintings-Top100/Romanticism/021_ziyouyindaopmin.md"
   },
   {
-    "name": "022_shisuizhe",
+    "name": "拾穗者 The Gleaners",
     "file": "World-Famous-Paintings-Top100/Realism/022_shisuizhe.md"
   },
   {
-    "name": "023_wandao",
+    "name": "晚祷 The Angelus",
     "file": "World-Famous-Paintings-Top100/Realism/023_wandao.md"
   },
   {
-    "name": "024_chunt'shuashu",
+    "name": "春天的花束 Bouquet of Flowers in a Vase",
     "file": "World-Famous-Paintings-Top100/Impressionism/024_chunt'shuashu.md"
   },
   {
-    "name": "025_Danceke",
+    "name": "舞蹈课 The Dancing Class",
     "file": "World-Famous-Paintings-Top100/Impressionism/025_Danceke.md"
   },
   {
-    "name": "026_Aofliy",
+    "name": "奥菲莉亚 Ophelia",
     "file": "World-Famous-Paintings-Top100/Pre-Raphaelite/026_Aofliy.md"
   },
   {
-    "name": "027_Gancaoc",
+    "name": "干草车 The Hay Wain",
     "file": "World-Famous-Paintings-Top100/Romanticism/027_Gancaoc.md"
   },
   {
-    "name": "028_heLasxiongdizhishi",
+    "name": "荷拉斯兄弟之誓 The Oath of the Horatii",
     "file": "World-Famous-Paintings-Top100/Neoclassicism/028_heLasxiongdizhishi.md"
   },
   {
-    "name": "029_mLazhisi",
+    "name": "马拉之死 The Death of Marat",
     "file": "World-Famous-Paintings-Top100/Neoclassicism/029_mLazhisi.md"
   },
   {
-    "name": "030_napolunJiamian",
+    "name": "拿破仑加冕 The Coronation of Napoleon",
     "file": "World-Famous-Paintings-Top100/Neoclassicism/030_napolunJiamian.md"
   },
   {
-    "name": "031_wuSeamanyouzhe",
+    "name": "雾海漫游者 Wanderer above the Sea of Fog",
     "file": "World-Famous-Paintings-Top100/Romanticism/031_wuSeamanyouzhe.md"
   },
   {
-    "name": "032_jiyi'sTimeless",
+    "name": "记忆的永恒 Swans Reflecting Elephants",
     "file": "World-Famous-Paintings-Top100/Surrealism/032_jiyi'sTimeless.md"
   },
   {
-    "name": "033_Hourjian'slunkuo",
+    "name": "时间的轮廓 The Disintegration of the Persistence of Memory",
     "file": "World-Famous-Paintings-Top100/Surrealism/033_Hourjian'slunkuo.md"
   },
   {
-    "name": "034_chenshui'sjpsp",
+    "name": "沉睡的吉普赛人 The Sleeping Gypsy",
     "file": "World-Famous-Paintings-Top100/Primitivism/034_chenshui'sjpsp.md"
   },
   {
-    "name": "035_Hongmofangwuhui",
+    "name": "红磨坊舞会 Bal du moulin de la Galette",
     "file": "World-Famous-Paintings-Top100/Impressionism/035_Hongmofangwuhui.md"
   },
   {
-    "name": "036_jianbingmofang'swuhui",
+    "name": "煎饼磨坊的舞会 Moulin de la Galette",
     "file": "World-Famous-Paintings-Top100/Impressionism/036_jianbingmofang'swuhui.md"
   },
   {
-    "name": "037_fls·bReerjba",
+    "name": "福利斯·贝热尔酒吧 A Bar at the Folies-Bergère",
     "file": "World-Famous-Paintings-Top100/Impressionism/037_fls·bReerjba.md"
   },
   {
-    "name": "038_caodshang'swucan",
+    "name": "草地上的午餐 Luncheon on the Grass",
     "file": "World-Famous-Paintings-Top100/Impressionism/038_caodshang'swucan.md"
   },
   {
-    "name": "039_Aolpiy",
+    "name": "奥林匹亚 Olympia",
     "file": "World-Famous-Paintings-Top100/Impressionism/039_Aolpiy.md"
   },
   {
-    "name": "040_yinxiang·Sunrise",
+    "name": "印象·日出 Impression, Sunrise",
     "file": "World-Famous-Paintings-Top100/Impressionism/040_yinxiang·Sunrise.md"
   },
   {
-    "name": "041_shuilianchi",
+    "name": "睡莲池 The Water Lily Pond",
     "file": "World-Famous-Paintings-Top100/Impressionism/041_shuilianchi.md"
   },
   {
-    "name": "042_Baiyangshu",
+    "name": "白杨树 Poplars",
     "file": "World-Famous-Paintings-Top100/Impressionism/042_Baiyangshu.md"
   },
   {
-    "name": "043_Gancaodui",
+    "name": "干草堆 Haystacks",
     "file": "World-Famous-Paintings-Top100/Impressionism/043_Gancaodui.md"
   },
   {
-    "name": "044_langCathedral",
+    "name": "鲁昂大教堂 Rouen Cathedral Series",
     "file": "World-Famous-Paintings-Top100/Impressionism/044_langCathedral.md"
   },
   {
-    "name": "045_SaintLazhaerhuoStation",
+    "name": "圣拉扎尔火车站 The Saint-Lazare Station",
     "file": "World-Famous-Paintings-Top100/Impressionism/045_SaintLazhaerhuoStation.md"
   },
   {
-    "name": "046_ziPaintingStatue",
+    "name": "自画像 Self-Portrait",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/046_ziPaintingStatue.md"
   },
   {
-    "name": "047_xingye",
+    "name": "星夜 Starry Night Over the Rhône",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/047_xingye.md"
   },
   {
-    "name": "048_woshi",
+    "name": "卧室 The Bedroom",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/048_woshi.md"
   },
   {
-    "name": "049_mtianqya",
+    "name": "麦田群鸦 Wheatfield with Crows",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/049_mtianqya.md"
   },
   {
-    "name": "050_xinghua",
+    "name": "杏花 Almond Blossoms",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/050_xinghua.md"
   },
   {
-    "name": "051_yuZhong'sBridge",
+    "name": "雨中的桥 Bridge in the Rain",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/051_yuZhong'sBridge.md"
   },
   {
-    "name": "052_baishu",
+    "name": "柏树 Cypresses",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/052_baishu.md"
   },
   {
-    "name": "053_yejian'sCoffeeHalllutai",
+    "name": "夜间的咖啡馆露台 Café Terrace at Night",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/053_yejian'sCoffeeHalllutai.md"
   },
   {
-    "name": "054_Aer'swoshi",
+    "name": "阿尔的卧室 Bedroom in Arles",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/054_Aer'swoshi.md"
   },
   {
-    "name": "055_shengkai'sxinghua",
+    "name": "盛开的杏花 Blossoming Almond Tree",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/055_shengkai'sxinghua.md"
   },
   {
-    "name": "056_jdu'syouhuo",
+    "name": "基督的诱惑 The Temptation of Christ",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/056_jdu'syouhuo.md"
   },
   {
-    "name": "057_jingwuyupingguo",
+    "name": "静物与苹果 Still Life with Apples",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/057_jingwuyupingguo.md"
   },
   {
-    "name": "058_SaintwKedMountain",
+    "name": "圣维克多山 Mont Sainte-Victoire",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/058_SaintwKedMountain.md"
   },
   {
-    "name": "059_wanzhipaizhe",
+    "name": "玩纸牌者 The Card Players",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/059_wanzhipaizhe.md"
   },
   {
-    "name": "060_yuzhe",
+    "name": "浴者 The Bathers",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/060_yuzhe.md"
   },
   {
-    "name": "061_DawanIsland'sxingqitxiawu",
+    "name": "大碗岛的星期天下午 A Sunday on La Grande Jatte",
     "file": "World-Famous-Paintings-Top100/Pointillism/061_DawanIsland'sxingqitxiawu.md"
   },
   {
-    "name": "062_mc",
+    "name": "马戏团 The Circus",
     "file": "World-Famous-Paintings-Top100/Pointillism/062_mc.md"
   },
   {
-    "name": "063_yuzhe",
+    "name": "浴者 The Bathers",
     "file": "World-Famous-Paintings-Top100/Pointillism/063_yuzhe.md"
   },
   {
-    "name": "064_Eiffel-Tower",
+    "name": "埃菲尔铁塔 The Eiffel Tower",
     "file": "World-Famous-Paintings-Top100/Pointillism/064_Eiffel-Tower.md"
   },
   {
-    "name": "065_fpyuParrot",
+    "name": "女人与鹦鹉 Woman with a Parrot",
     "file": "World-Famous-Paintings-Top100/Realism/065_fpyuParrot.md"
   },
   {
-    "name": "066_sshang'sxiaoStatue",
+    "name": "塞尚的肖像 Portrait of Cézanne",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/066_sshang'sxiaoStatue.md"
   },
   {
-    "name": "067_dapaizhe",
+    "name": "打牌者 The Card Players",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/067_dapaizhe.md"
   },
   {
-    "name": "068_jingwuyuchuanglian",
+    "name": "静物与窗帘 Still Life with Drapery",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/068_jingwuyuchuanglian.md"
   },
   {
-    "name": "069_SaintwKedMountainyuHeiseCityFort",
+    "name": "圣维克多山与黑色城堡 Mont Sainte-Victoire and the Black Castle",
     "file": "World-Famous-Paintings-Top100/Post-Impressionism/069_SaintwKedMountainyuHeiseCityFort.md"
   },
   {
-    "name": "070_yuzhe",
-    "file": "World-Famous-Paintings-Top100/Post-Impressionism/070_yuzhe.md"
-  },
-  {
-    "name": "071_gernKa",
-    "file": "World-Famous-Paintings-Top100/Cubism/071_gernKa.md"
-  },
-  {
-    "name": "072_kuqi'sfp",
+    "name": "哭泣的女人 The Weeping Woman",
     "file": "World-Famous-Paintings-Top100/Cubism/072_kuqi'sfp.md"
   },
   {
-    "name": "073_Awnweng'sShaof",
+    "name": "阿维尼翁的少女 Les Demoiselles d'Avignon",
     "file": "World-Famous-Paintings-Top100/Cubism/073_Awnweng'sShaof.md"
   },
   {
-    "name": "074_laoGuitarshou",
+    "name": "老吉他手 The Old Guitarist",
     "file": "World-Famous-Paintings-Top100/Cubism/074_laoGuitarshou.md"
   },
   {
-    "name": "075_JingTopShaof",
+    "name": "镜前少女 Girl before a Mirror",
     "file": "World-Famous-Paintings-Top100/Cubism/075_JingTopShaof.md"
   },
   {
-    "name": "076_meng",
+    "name": "梦 The Dream",
     "file": "World-Famous-Paintings-Top100/Cubism/076_meng.md"
   },
   {
-    "name": "077_ziPaintingStatue",
+    "name": "自画像 Self-Portrait",
     "file": "World-Famous-Paintings-Top100/Cubism/077_ziPaintingStatue.md"
   },
   {
-    "name": "078_Aerjierfuf",
+    "name": "阿尔及尔妇女 Women of Algiers",
     "file": "World-Famous-Paintings-Top100/Cubism/078_Aerjierfuf.md"
   },
   {
-    "name": "079_Palacee",
+    "name": "宫娥 Las Meninas",
     "file": "World-Famous-Paintings-Top100/Cubism/079_Palacee.md"
   },
   {
-    "name": "080_hepingge",
+    "name": "和平鸽 Dove of Peace",
     "file": "World-Famous-Paintings-Top100/Cubism/080_hepingge.md"
   },
   {
-    "name": "081_jiyi'sTimeless",
-    "file": "World-Famous-Paintings-Top100/Surrealism/081_jiyi'sTimeless.md"
-  },
-  {
-    "name": "082_10zijiashang'sjdu",
+    "name": "十字架上的基督 Christ of Saint John of the Cross",
     "file": "World-Famous-Paintings-Top100/Surrealism/082_10zijiashang'sjdu.md"
   },
   {
-    "name": "083_Mosthou'swanchan",
+    "name": "最后的晚餐 The Sacrament of the Last Supper",
     "file": "World-Famous-Paintings-Top100/Surrealism/083_Mosthou'swanchan.md"
   },
   {
-    "name": "084_ elephants",
+    "name": "elephants The Elephants",
     "file": "World-Famous-Paintings-Top100/Surrealism/084_ elephants.md"
   },
   {
-    "name": "085_ranshao'sChangjinglu",
+    "name": "燃烧的长颈鹿 The Burning Giraffe",
     "file": "World-Famous-Paintings-Top100/Surrealism/085_ranshao'sChangjinglu.md"
   },
   {
-    "name": "086_Hourjian'sguizu",
+    "name": "时间的贵族 The Nobility of Time",
     "file": "World-Famous-Paintings-Top100/Surrealism/086_Hourjian'sguizu.md"
   },
   {
-    "name": "087_jiyi'sTimeless",
+    "name": "记忆的永恒 The Disintegration of the Persistence of Memory",
     "file": "World-Famous-Paintings-Top100/Surrealism/087_jiyi'sTimeless.md"
   },
   {
-    "name": "088_pxingmianbao",
+    "name": "人形面包 Bread",
     "file": "World-Famous-Paintings-Top100/Surrealism/088_pxingmianbao.md"
   },
   {
-    "name": "089_mianbuhuanyheshuiguopan",
+    "name": "面部幻影和水果盘 Apparition of Face and Fruit Dish on a Beach",
     "file": "World-Famous-Paintings-Top100/Surrealism/089_mianbuhuanyheshuiguopan.md"
   },
   {
-    "name": "090_KaLa'sxiaoStatue",
+    "name": "卡拉的肖像 Portrait of Gala",
     "file": "World-Famous-Paintings-Top100/Surrealism/090_KaLa'sxiaoStatue.md"
   },
   {
-    "name": "091_wuerbn'sVenus",
+    "name": "乌尔比诺的维纳斯 Venus of Urbino",
     "file": "World-Famous-Paintings-Top100/Renaissance/091_wuerbn'sVenus.md"
   },
   {
-    "name": "092_banzuo Marsyas 'sziPaintingStatue",
+    "name": "扮作 Marsyas 的自画像 Self-Portrait as Marsyas",
     "file": "World-Famous-Paintings-Top100/Baroque-Period/092_banzuo Marsyas 'sziPaintingStatue.md"
   },
   {
-    "name": "093_yimwus'swanchan",
+    "name": "以马忤斯的晚餐 The Supper at Emmaus",
     "file": "World-Famous-Paintings-Top100/Baroque-Period/093_yimwus'swanchan.md"
   },
   {
-    "name": "094_Saintmtaixunjiao",
+    "name": "圣马太殉教 The Martyrdom of Saint Matthew",
     "file": "World-Famous-Paintings-Top100/Baroque-Period/094_Saintmtaixunjiao.md"
   },
   {
-    "name": "095_zhaohuanSaintmtai",
+    "name": "召唤圣马太 The Calling of Saint Matthew",
     "file": "World-Famous-Paintings-Top100/Baroque-Period/095_zhaohuanSaintmtai.md"
   },
   {
-    "name": "096_Saintmuzhisi",
+    "name": "圣母之死 Death of the Virgin",
     "file": "World-Famous-Paintings-Top100/Baroque-Period/096_Saintmuzhisi.md"
   },
   {
-    "name": "097_shuiguopan",
+    "name": "水果盘 The Basket of Fruit",
     "file": "World-Famous-Paintings-Top100/Baroque-Period/097_shuiguopan.md"
   },
   {
-    "name": "098_Yearqingjs",
+    "name": "年轻酒神 The Young Bacchus",
     "file": "World-Famous-Paintings-Top100/Baroque-Period/098_Yearqingjs.md"
   },
   {
-    "name": "099_SaintPeterfouding",
+    "name": "圣彼得否定 The Denial of Saint Peter",
     "file": "World-Famous-Paintings-Top100/Baroque-Period/099_SaintPeterfouding.md"
   },
   {
-    "name": "100_ziPaintingStatue",
+    "name": "自画像 Self-Portrait",
     "file": "World-Famous-Paintings-Top100/Baroque-Period/100_ziPaintingStatue.md"
   }
 ]

@@ -1,406 +1,402 @@
 [
   {
-    "name": "001_yTelts",
+    "name": "亚特兰蒂斯（Atlantis）",
     "file": "001_yTelts.md"
   },
   {
-    "name": "002_NasKaxiantiao",
+    "name": "纳斯卡线条（Nazca Lines）",
     "file": "002_NasKaxiantiao.md"
   },
   {
-    "name": "003_PyramidsMystery-of",
+    "name": "金字塔建造之谜（Great Pyramid Construction）",
     "file": "003_PyramidsMystery-of.md"
   },
   {
-    "name": "004_Stonehenge",
+    "name": "巨石阵（Stonehenge）",
     "file": "004_Stonehenge.md"
   },
   {
-    "name": "005_funqishougao",
+    "name": "伏尼契手稿（Voynich Manuscript）",
     "file": "005_funqishougao.md"
   },
   {
-    "name": "006_AntijTeLajxie",
+    "name": "安提基特拉机械（Antikythera Mechanism）",
     "file": "006_AntijTeLajxie.md"
   },
   {
-    "name": "007_siSeagjuan",
+    "name": "死海古卷（Dead Sea Scrolls）",
     "file": "007_siSeagjuan.md"
   },
   {
-    "name": "008_gbKelisz",
+    "name": "哥贝克力石阵（Gobekli Tepe）",
     "file": "008_gbKelisz.md"
   },
   {
-    "name": "009_TeAotwk",
+    "name": "特奥蒂瓦坎（Teotihuacan）",
     "file": "009_TeAotwk.md"
   },
   {
-    "name": "010_Easter-IslandsStatue",
+    "name": "复活节岛石像（Easter Island Moai）",
     "file": "010_Easter-IslandsStatue.md"
   },
   {
-    "name": "011_Angkor-Wat",
+    "name": "吴哥窟（Angkor Wat）",
     "file": "011_Angkor-Wat.md"
   },
   {
-    "name": "012_Machu-Picchu",
+    "name": "马丘比丘（Machu Picchu）",
     "file": "012_Machu-Picchu.md"
   },
   {
-    "name": "013_deLiTiezhu",
+    "name": "德里铁柱（Iron Pillar of Delhi）",
     "file": "013_deLiTiezhu.md"
   },
   {
-    "name": "014_AoermKejxingtStatue",
+    "name": "奥尔梅克巨型头像（Olmec Colossal Heads）",
     "file": "014_AoermKejxingtStatue.md"
   },
   {
-    "name": "015_yunCountryIslandSeadidxing",
+    "name": "与那国岛海底地形（Yonaguni Monument）",
     "file": "015_yunCountryIslandSeadidxing.md"
   },
   {
-    "name": "016_saHaLazhiyan",
+    "name": "撒哈拉之眼（Richat Structure）",
     "file": "016_saHaLazhiyan.md"
   },
   {
-    "name": "017_qinBeginninghlingTerracotta-Army",
+    "name": "秦始皇陵兵马俑（Terracotta Army）",
     "file": "017_qinBeginninghlingTerracotta-Army.md"
   },
   {
-    "name": "018_blTowernStonehenge",
+    "name": "布列塔尼巨石阵（Carnac Stones）",
     "file": "018_blTowernStonehenge.md"
   },
   {
-    "name": "019_yinJiashengjiewzi",
+    "name": "印加绳结文字（Quipu）",
     "file": "019_yinJiashengjiewzi.md"
   },
   {
-    "name": "020_LuosTowersbei",
+    "name": "罗塞塔石碑（Rosetta Stone）",
     "file": "020_LuosTowersbei.md"
   },
   {
-    "name": "021_MH370hangbshizong",
+    "name": "MH370航班失踪（Malaysia Airlines Flight MH370）",
     "file": "021_MH370hangbshizong.md"
   },
   {
-    "name": "022_LuoAnKeColonizemind",
+    "name": "罗阿诺克殖民地（Roanoke Colony）",
     "file": "022_LuoAnKeColonizemind.md"
   },
   {
-    "name": "023_Ambrose Bierceshizong",
+    "name": "Ambrose Bierce失踪（Ambrose Bierce Disappearance）",
     "file": "023_Ambrose Bierceshizong.md"
   },
   {
-    "name": "024_Jimmy Hoffashizong",
+    "name": "Jimmy Hoffa失踪（Jimmy Hoffa Disappearance）",
     "file": "024_Jimmy Hoffashizong.md"
   },
   {
-    "name": "025_dAnnakfeizhisi",
+    "name": "戴安娜王妃之死（Princess Diana Death）",
     "file": "025_dAnnakfeizhisi.md"
   },
   {
-    "name": "026_AerKaTeLasyueyu",
+    "name": "阿尔卡特拉斯越狱（Alcatraz Escape）",
     "file": "026_AerKaTeLasyueyu.md"
   },
   {
-    "name": "027_HeihuziSeadaobaocang",
+    "name": "黑胡子海盗宝藏（Blackbeard's Treasure）",
     "file": "027_HeihuziSeadaobaocang.md"
   },
   {
-    "name": "028_xiangshuIslandbaocang",
+    "name": "橡树岛宝藏（Oak Island Money Pit）",
     "file": "028_xiangshuIslandbaocang.md"
   },
   {
-    "name": "029_gRomejuntuanshizong",
+    "name": "古罗马军团失踪（Lost Roman Legion）",
     "file": "029_gRomejuntuanshizong.md"
   },
   {
-    "name": "030_chengjsihanlingmu",
+    "name": "成吉思汗陵墓（Genghis Khan's Tomb）",
     "file": "030_chengjsihanlingmu.md"
   },
   {
-    "name": "031_Anwuzhi",
+    "name": "暗物质（Dark Matter）",
     "file": "031_Anwuzhi.md"
   },
   {
-    "name": "032_AnEnergy",
+    "name": "暗能量（Dark Energy）",
     "file": "032_AnEnergy.md"
   },
   {
-    "name": "033_fmbeilun",
+    "name": "费米悖论（Fermi Paradox）",
     "file": "033_fmbeilun.md"
   },
   {
-    "name": "034_yiKnowledge'sbzhi",
+    "name": "意识的本质（Hard Problem of Consciousness）",
     "file": "034_yiKnowledge'sbzhi.md"
   },
   {
-    "name": "035_liangziyinliTheory",
+    "name": "量子引力理论（Quantum Gravity）",
     "file": "035_liangziyinliTheory.md"
   },
   {
-    "name": "036_Heidongxinxibeilun",
+    "name": "黑洞信息悖论（Black Hole Information Paradox）",
     "file": "036_Heidongxinxibeilun.md"
   },
   {
-    "name": "037_Gaowchaodaojli",
+    "name": "高温超导机理（High-Temperature Superconductivity）",
     "file": "037_Gaowchaodaojli.md"
   },
   {
-    "name": "038_shengmingqiyuan",
+    "name": "生命起源（Abiogenesis）",
     "file": "038_shengmingqiyuan.md"
   },
   {
-    "name": "039_cidanjizi",
+    "name": "磁单极子（Magnetic Monopole）",
     "file": "039_cidanjizi.md"
   },
   {
-    "name": "040_yinlib'sbzhi",
+    "name": "引力波的本质（Gravitational Waves）",
     "file": "040_yinlib'sbzhi.md"
   },
   {
-    "name": "041_Zhongweizizhiliangqiyuan",
+    "name": "中微子质量起源（Neutrino Mass Origin）",
     "file": "041_Zhongweizizhiliangqiyuan.md"
   },
   {
-    "name": "042_Kuaisushedbao",
+    "name": "快速射电暴（Fast Radio Bursts）",
     "file": "042_Kuaisushedbao.md"
   },
   {
-    "name": "043_qiuzhuangshand",
+    "name": "球状闪电（Ball Lightning）",
     "file": "043_qiuzhuangshand.md"
   },
   {
-    "name": "044_Lengjubian",
+    "name": "冷聚变（Cold Fusion）",
     "file": "044_Lengjubian.md"
   },
   {
-    "name": "045_tongGusDabaozha",
+    "name": "通古斯大爆炸（Tunguska Event）",
     "file": "045_tongGusDabaozha.md"
   },
   {
-    "name": "046_Wow!xinNo",
+    "name": "Wow!信号（Wow! Signal）",
     "file": "046_Wow!xinNo.md"
   },
   {
-    "name": "047_dqiunhexuanzhuanzhimi",
+    "name": "地球内核旋转之谜（Earth's Inner Core Rotation）",
     "file": "047_dqiunhexuanzhuanzhimi.md"
   },
   {
-    "name": "048_huoxingjiaAlkanezhimi",
+    "name": "火星甲烷之谜（Mars Methane Mystery）",
     "file": "048_huoxingjiaAlkanezhimi.md"
   },
   {
-    "name": "049_tuwei2bingxiaOcean",
+    "name": "土卫二冰下海洋（Enceladus Ocean）",
     "file": "049_tuwei2bingxiaOcean.md"
   },
   {
-    "name": "050_oLuobbingxiaOcean",
+    "name": "欧罗巴冰下海洋（Europa Ocean）",
     "file": "050_oLuobbingxiaOcean.md"
   },
   {
-    "name": "051_baimuDa3jiao",
+    "name": "百慕大三角（Bermuda Triangle）",
     "file": "051_baimuDa3jiao.md"
   },
   {
-    "name": "052_Norwayhsdlguangqiu",
+    "name": "挪威赫斯达伦光球（Hessdalen Lights）",
     "file": "052_Norwayhsdlguangqiu.md"
   },
   {
-    "name": "053_njixueWaterfall",
+    "name": "南极血瀑布（Blood Falls）",
     "file": "053_njixueWaterfall.md"
   },
   {
-    "name": "054_MoroccoshuMountainyang",
+    "name": "摩洛哥树山羊（Moroccan Tree-Climbing Goats）",
     "file": "054_MoroccoshuMountainyang.md"
   },
   {
-    "name": "055_KaTowertongbshand",
+    "name": "卡塔通博闪电（Catatumbo Lightning）",
     "file": "055_KaTowertongbshand.md"
   },
   {
-    "name": "056_CanadabandianLake",
+    "name": "加拿大斑点湖（Spotted Lake）",
     "file": "056_CanadabandianLake.md"
   },
   {
-    "name": "057_bingquan",
+    "name": "冰圈（Ice Circles）",
     "file": "057_bingquan.md"
   },
   {
-    "name": "058_Mariana-TrenchShenchushengming",
+    "name": "马里亚纳海沟深处生命（Mariana Trench Life）",
     "file": "058_Mariana-TrenchShenchushengming.md"
   },
   {
-    "name": "059_Saintaermzhihuo",
+    "name": "圣艾尔摩之火（St. Elmo's Fire）",
     "file": "059_Saintaermzhihuo.md"
   },
   {
-    "name": "060_gsdliJiasqiu",
+    "name": "哥斯达黎加石球（Stone Spheres of Costa Rica）",
     "file": "060_gsdliJiasqiu.md"
   },
   {
-    "name": "061_mLajjs",
+    "name": "摩拉基巨石（Moeraki Boulders）",
     "file": "061_mLajjs.md"
   },
   {
-    "name": "062_eLuosyakTekengdong",
+    "name": "俄罗斯雅库特坑洞（Yakutia Crater Mystery）",
     "file": "062_eLuosyakTekengdong.md"
   },
   {
-    "name": "063_weinruiLaybutingxi'sRaybao",
+    "name": "委内瑞拉永不停息的雷暴（Relampago del Catatumbo）",
     "file": "063_weinruiLaybutingxi'sRaybao.md"
   },
   {
-    "name": "064_bsKepqiyuanzhimi",
+    "name": "巴斯克人起源之谜（Basque Origins Mystery）",
     "file": "064_bsKepqiyuanzhimi.md"
   },
   {
-    "name": "065_DaybyinyangHutRuins",
+    "name": "日本阴阳寮遗址（Onmyoryo Site Mystery）",
     "file": "065_DaybyinyangHutRuins.md"
   },
   {
-    "name": "066_LuoswerIncident",
+    "name": "罗斯威尔事件（Roswell Incident）",
     "file": "066_LuoswerIncident.md"
   },
   {
-    "name": "067_fenghuangCityguangdian",
+    "name": "凤凰城光点（Phoenix Lights）",
     "file": "067_fenghuangCityguangdian.md"
   },
   {
-    "name": "068_5jiaoBuildingUFOshipin",
+    "name": "五角大楼UFO视频（Pentagon UFO Videos）",
     "file": "068_5jiaoBuildingUFOshipin.md"
   },
   {
-    "name": "069_Daybhangkong1628NoIncident",
+    "name": "日本航空1628号事件（JAL1628 Incident）",
     "file": "069_Daybhangkong1628NoIncident.md"
   },
   {
-    "name": "070_BelgiumUFOlangchao",
+    "name": "比利时UFO浪潮（Belgian UFO Wave）",
     "file": "070_BelgiumUFOlangchao.md"
   },
   {
-    "name": "071_deKesszhouStephenwerUFO",
+    "name": "德克萨斯州斯蒂芬维尔UFO（Stephenville UFO）",
     "file": "071_deKesszhouStephenwerUFO.md"
   },
   {
-    "name": "072_yCountryCountryfangbuUFOdangan",
+    "name": "英国国防部UFO档案（UK Ministry of Defence UFO Files）",
     "file": "072_yCountryCountryfangbuUFOdangan.md"
   },
   {
-    "name": "073_waixingpshiticwen",
+    "name": "外星人尸体传闻（Alien Autopsy Footage）",
     "file": "073_waixingpshiticwen.md"
   },
   {
-    "name": "074_Monthqiushunbianxxiang",
+    "name": "月球瞬变现象（Lunar Transient Phenomena）",
     "file": "074_Monthqiushunbianxxiang.md"
   },
   {
-    "name": "075_huoxingplian",
+    "name": "火星人脸（Face on Mars）",
     "file": "075_huoxingplian.md"
   },
   {
-    "name": "076_UFOyuhewuqcwen",
+    "name": "UFO与核武器传闻（UFOs and Nuclear Weapons）",
     "file": "076_UFOyuhewuqcwen.md"
   },
   {
-    "name": "077_werdwywaixingpIncident",
+    "name": "瓦尔迪维亚外星人事件（Valdivia Alien Incident）",
     "file": "077_werdwywaixingpIncident.md"
   },
   {
-    "name": "078_RayerMovement",
+    "name": "雷尔运动（Raelian Movement）",
     "file": "078_RayerMovement.md"
   },
   {
-    "name": "079_UFOYuAnimalRemains",
+    "name": "UFO与动物残骸（Cattle Mutilations）",
     "file": "079_UFOYuAnimalRemains.md"
   },
   {
-    "name": "080_BrazilKeLaRaysIslandUFO",
+    "name": "巴西科拉雷斯岛UFO（Colares UFO Flap）",
     "file": "080_BrazilKeLaRaysIslandUFO.md"
   },
   {
-    "name": "081_guihunshifoucunzai",
+    "name": "鬼魂是否存在（Ghost Existence）",
     "file": "081_guihunshifoucunzai.md"
   },
   {
-    "name": "082_Hourjianlvxingshifoukeneng",
+    "name": "时间旅行是否可能（Time Travel Possibility）",
     "file": "082_Hourjianlvxingshifoukeneng.md"
   },
   {
-    "name": "083_AnweiAgentxiaoying",
+    "name": "安慰剂效应（Placebo Effect）",
     "file": "083_AnweiAgentxiaoying.md"
   },
   {
-    "name": "084_No6ganshifoucunzai",
+    "name": "第六感是否存在（Sixth Sense）",
     "file": "084_No6ganshifoucunzai.md"
   },
   {
-    "name": "085_MandeLaxiaoying",
+    "name": "曼德拉效应（Mandela Effect）",
     "file": "085_MandeLaxiaoying.md"
   },
   {
-    "name": "086_doulingWrapshib",
+    "name": "都灵裹尸布（Shroud of Turin）",
     "file": "086_doulingWrapshib.md"
   },
   {
-    "name": "087_Energy healing",
+    "name": "能量 healing（Energy Healing）",
     "file": "087_Energy healing.md"
   },
   {
-    "name": "088_PyramidsEnergy",
+    "name": "金字塔能量（Pyramid Energy）",
     "file": "088_PyramidsEnergy.md"
   },
   {
-    "name": "089_xianzxxiang",
+    "name": "先知现象（Prophecy Phenomena）",
     "file": "089_xianzxxiang.md"
   },
   {
-    "name": "090_bbdguihunzhaopian",
+    "name": "巴贝多鬼魂照片（Babado Ghost Photos）",
     "file": "090_bbdguihunzhaopian.md"
   },
   {
-    "name": "091_SaintHallqistuanbaocang",
+    "name": "圣殿骑士团宝藏（Knights Templar Treasure）",
     "file": "091_SaintHallqistuanbaocang.md"
   },
   {
-    "name": "092_Mountainxiabaocang",
+    "name": "山下宝藏（Yamashita's Gold）",
     "file": "092_Mountainxiabaocang.md"
   },
   {
-    "name": "093_xbyaHuangjchuandui",
+    "name": "西班牙黄金船队（Spanish Treasure Fleet）",
     "file": "093_xbyaHuangjchuandui.md"
   },
   {
-    "name": "094_shiluo'sDaheNo",
+    "name": "失落的大和号（Lost Yamato）",
     "file": "094_shiluo'sDaheNo.md"
   },
   {
-    "name": "095_buldiannKeNoShipwreck",
+    "name": "不列颠尼克号沉船（HMHS Britannic）",
     "file": "095_buldiannKeNoShipwreck.md"
   },
   {
-    "name": "096_SS Central AmericaShipwreck",
+    "name": "SS Central America沉船（SS Central America）",
     "file": "096_SS Central AmericaShipwreck.md"
   },
   {
-    "name": "097_LouxTowernyNoShipwreck",
+    "name": "卢西塔尼亚号沉船（RMS Lusitania）",
     "file": "097_LouxTowernyNoShipwreck.md"
   },
   {
-    "name": "098_Mary·xlsTeNo",
+    "name": "玛丽·西莱斯特号（Mary Celeste）",
     "file": "098_Mary·xlsTeNo.md"
   },
   {
-    "name": "099_AoKenqIslandyoulingchuan",
+    "name": "奥克尼群岛幽灵船（Oak Island Mystery (重复，换为纳米飞船遗址)）",
     "file": "099_AoKenqIslandyoulingchuan.md"
   },
   {
-    "name": "100_dewChateauguihun",
+    "name": "德文古堡鬼魂（Devon Tower Ghost）",
     "file": "100_dewChateauguihun.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

@@ -1,6 +1,5 @@
 # 巴黎国家歌剧院（Opéra National de Paris）
 
-![巴黎国家歌剧院](../images/005_巴黎国家歌剧院.jpg)
 
 ## 简介
 

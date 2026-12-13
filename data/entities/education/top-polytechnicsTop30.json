@@ -1,122 +1,122 @@
 [
   {
-    "name": "001_MIT",
+    "name": "麻省理工学院",
     "file": "001_MIT.md"
   },
   {
-    "name": "002_Stanford",
+    "name": "斯坦福大学",
     "file": "002_Stanford.md"
   },
   {
-    "name": "003_UC-Berkeley",
+    "name": "加州大学伯克利分校",
     "file": "003_UC-Berkeley.md"
   },
   {
-    "name": "004_Caltech",
+    "name": "加州理工学院",
     "file": "004_Caltech.md"
   },
   {
-    "name": "005_Cambridge",
+    "name": "剑桥大学",
     "file": "005_Cambridge.md"
   },
   {
-    "name": "006_Oxford",
+    "name": "牛津大学",
     "file": "006_Oxford.md"
   },
   {
-    "name": "007_Harvard",
+    "name": "哈佛大学",
     "file": "007_Harvard.md"
   },
   {
-    "name": "008_ETH-Zurich",
+    "name": "苏黎世联邦理工学院",
     "file": "008_ETH-Zurich.md"
   },
   {
-    "name": "009_Imperial-College",
+    "name": "帝国理工学院",
     "file": "009_Imperial-College.md"
   },
   {
-    "name": "010_NUS",
+    "name": "新加坡国立大学",
     "file": "010_NUS.md"
   },
   {
-    "name": "011_Tsinghua-University",
+    "name": "清华大学",
     "file": "011_Tsinghua-University.md"
   },
   {
-    "name": "012_Peking-University",
+    "name": "北京大学",
     "file": "012_Peking-University.md"
   },
   {
-    "name": "013_UTokyo",
+    "name": "东京大学",
     "file": "013_UTokyo.md"
   },
   {
-    "name": "014_zuozhiyligongCollege",
+    "name": "佐治亚理工学院",
     "file": "014_zuozhiyligongCollege.md"
   },
   {
-    "name": "015_YilnYiUniversityxiangbinCampus",
+    "name": "伊利诺伊大学香槟分校",
     "file": "015_YilnYiUniversityxiangbinCampus.md"
   },
   {
-    "name": "016_Princeton",
+    "name": "普林斯顿大学",
     "file": "016_Princeton.md"
   },
   {
-    "name": "017_MichiganUniversity",
+    "name": "密歇根大学",
     "file": "017_MichiganUniversity.md"
   },
   {
-    "name": "018_KanjmlUniversity",
+    "name": "卡内基梅隆大学",
     "file": "018_KanjmlUniversity.md"
   },
   {
-    "name": "019_munHeigongyUniversity",
+    "name": "慕尼黑工业大学",
     "file": "019_munHeigongyUniversity.md"
   },
   {
-    "name": "020_daierovTeligongUniversity",
+    "name": "代尔夫特理工大学",
     "file": "020_daierovTeligongUniversity.md"
   },
   {
-    "name": "021_LausannelianbangligongCollege",
+    "name": "洛桑联邦理工学院",
     "file": "021_LausannelianbangligongCollege.md"
   },
   {
-    "name": "022_TokyogongyUniversity",
+    "name": "东京工业大学",
     "file": "022_TokyogongyUniversity.md"
   },
   {
-    "name": "023_Shanghai-Jiao-Tong-University",
+    "name": "上海交通大学",
     "file": "023_Shanghai-Jiao-Tong-University.md"
   },
   {
-    "name": "024_Zhejiang-University",
+    "name": "浙江大学",
     "file": "024_Zhejiang-University.md"
   },
   {
-    "name": "025_USTC",
+    "name": "中国科学技术大学",
     "file": "025_USTC.md"
   },
   {
-    "name": "026_Fudan-University",
+    "name": "复旦大学",
     "file": "026_Fudan-University.md"
   },
   {
-    "name": "027_Hong-KongTechUniversity",
+    "name": "香港科技大学",
     "file": "027_Hong-KongTechUniversity.md"
   },
   {
-    "name": "028_Tongji-University",
+    "name": "同济大学",
     "file": "028_Tongji-University.md"
   },
   {
-    "name": "029_Harbin-Institute",
+    "name": "哈尔滨工业大学",
     "file": "029_Harbin-Institute.md"
   },
   {
-    "name": "030_Nanjing-University",
+    "name": "南京大学",
     "file": "030_Nanjing-University.md"
   }
 ]

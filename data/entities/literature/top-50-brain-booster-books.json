@@ -1,202 +1,174 @@
 [
   {
-    "name": "01_sikaoKuaiyuMan",
+    "name": "《思考，快与慢》- 丹尼尔·卡尼曼",
     "file": "01_sikaoKuaiyuMan.md"
   },
   {
-    "name": "02_yxiangli",
+    "name": "《影响力》- 罗伯特·西奥迪尼",
     "file": "02_yxiangli.md"
   },
   {
-    "name": "03_yuanze",
+    "name": "《原则》- 瑞·达利欧",
     "file": "03_yuanze.md"
   },
   {
-    "name": "04_Shendugongzuo",
+    "name": "《深度工作》- 卡尔·纽波特",
     "file": "04_Shendugongzuo.md"
   },
   {
-    "name": "05_xhuitiwen",
+    "name": "《学会提问》- 尼尔·布朗 & 斯图尔特·基利",
     "file": "05_xhuitiwen.md"
   },
   {
-    "name": "06_fancuiruo",
+    "name": "《反脆弱》- 纳西姆·塔勒布",
     "file": "06_fancuiruo.md"
   },
   {
-    "name": "07_qiongchalibaodian",
+    "name": "《穷查理宝典》- 查理·芒格",
     "file": "07_qiongchalibaodian.md"
   },
   {
-    "name": "08_sikao'sTechnology",
+    "name": "《思考的技术》- 大前研一",
     "file": "08_sikao'sTechnology.md"
   },
   {
-    "name": "09_Humanjianshi",
+    "name": "《人类简史》- 尤瓦尔·赫拉利",
     "file": "09_Humanjianshi.md"
   },
   {
-    "name": "10_keyilianxi",
+    "name": "《刻意练习》- 安德斯·艾利克森 & 罗伯特·普尔",
     "file": "10_keyilianxi.md"
   },
   {
-    "name": "11_xinliu",
+    "name": "《心流》- 米哈里·契克森米哈伊",
     "file": "11_xinliu.md"
   },
   {
-    "name": "12_Heite",
+    "name": "《黑天鹅》- 纳西姆·塔勒布",
     "file": "12_Heite.md"
   },
   {
-    "name": "13_Secondxing",
+    "name": "《第二性》- 西蒙娜·德·波伏娃",
     "file": "13_Secondxing.md"
   },
   {
-    "name": "14_ziPrivate'sjy",
+    "name": "《自私的基因》- 理查德·道金斯",
     "file": "14_ziPrivate'sjy.md"
   },
   {
-    "name": "15_Hourjianjianshi",
+    "name": "《时间简史》- 史蒂芬·霍金",
     "file": "15_Hourjianjianshi.md"
   },
   {
-    "name": "16_Innovationzhe'sPredicamentjing",
+    "name": "《创新者的窘境》- 克莱顿·克里斯坦森",
     "file": "16_Innovationzhe'sPredicamentjing.md"
   },
   {
-    "name": "17_PyramidsTheory",
+    "name": "《金字塔原理》- 芭芭拉·明托",
     "file": "17_PyramidsTheory.md"
   },
   {
-    "name": "19_qingPlaza",
+    "name": "《情商》- 丹尼尔·戈尔曼",
     "file": "19_qingPlaza.md"
   },
   {
-    "name": "20_conglingdao1",
+    "name": "《从零到一》- 彼得·蒂尔 & 布莱克·马斯特斯",
     "file": "20_conglingdao1.md"
   },
   {
-    "name": "21_baHourjiandzuopengyou",
+    "name": "《把时间当作朋友》- 李笑来",
     "file": "21_baHourjiandzuopengyou.md"
   },
   {
-    "name": "22_Shaoyoupzou'sl",
+    "name": "《少有人走的路》- 斯科特·派克",
     "file": "22_Shaoyoupzou'sl.md"
   },
   {
-    "name": "23_renzjuexing",
+    "name": "《认知觉醒》- 周岭",
     "file": "23_renzjuexing.md"
   },
   {
-    "name": "24_zaosheng",
+    "name": "《噪声》- 丹尼尔·卡尼曼 等",
     "file": "24_zaosheng.md"
   },
   {
-    "name": "25_zhongshenchengChang",
+    "name": "《终身成长》- 卡罗尔·德韦克",
     "file": "25_zhongshenchengChang.md"
   },
   {
-    "name": "26_Departmenttongzhim",
+    "name": "《系统之美》- 德内拉·梅多斯",
     "file": "26_Departmenttongzhim.md"
   },
   {
-    "name": "27_qiangpaoBingBacteriaYuGangTie",
+    "name": "《枪炮、病菌与钢铁》- 贾雷德·戴蒙德",
     "file": "27_qiangpaoBingBacteriaYuGangTie.md"
   },
   {
-    "name": "28_xhuisikao",
+    "name": "《学会思考》- 布鲁克·诺埃尔·摩尔",
     "file": "28_xhuisikao.md"
   },
   {
-    "name": "29_caifuziyouzhil",
+    "name": "《财富自由之路》- 李笑来",
     "file": "29_caifuziyouzhil.md"
   },
   {
-    "name": "30_qiongchalibaodian",
+    "name": "《穷查理宝典》- 查理·芒格",
     "file": "30_qiongchalibaodian.md"
   },
   {
-    "name": "31_chaoyueganjue",
+    "name": "《超越感觉》- 文森特·鲁吉罗",
     "file": "31_chaoyueganjue.md"
   },
   {
-    "name": "32_ruheyuedu1bs",
+    "name": "《如何阅读一本书》- 莫提默·艾德勒",
     "file": "32_ruheyuedu1bs.md"
   },
   {
-    "name": "33_bGolun",
+    "name": "《博弈论》- 约翰·冯·诺依曼 & 奥斯卡·摩根斯特恩",
     "file": "33_bGolun.md"
   },
   {
-    "name": "34_wodiEconomics",
+    "name": "《卧底经济学》- 蒂姆·哈福德",
     "file": "34_wodiEconomics.md"
   },
   {
-    "name": "35_moguiEconomics",
+    "name": "《魔鬼经济学》- 史蒂芬·列维特",
     "file": "35_moguiEconomics.md"
   },
   {
-    "name": "36_niunaikeleEconomics",
+    "name": "《牛奶可乐经济学》- 罗伯特·弗兰克",
     "file": "36_niunaikeleEconomics.md"
   },
   {
-    "name": "37_qingxingsikao'sArt",
+    "name": "《清醒思考的艺术》- 罗尔夫·多贝里",
     "file": "37_qingxingsikao'sArt.md"
   },
   {
-    "name": "38_sikaoKuaiyuMan",
-    "file": "38_sikaoKuaiyuMan.md"
-  },
-  {
-    "name": "39_qudongli",
+    "name": "《驱动力》- 丹尼尔·平克",
     "file": "39_qudongli.md"
   },
   {
-    "name": "40_Gaoxiaonengps's7gexiguan",
+    "name": "《高效能人士的七个习惯》- 史蒂芬·柯维",
     "file": "40_Gaoxiaonengps's7gexiguan.md"
   },
   {
-    "name": "41_keyilianxi",
+    "name": "《刻意练习》- 安德斯·艾利克森",
     "file": "41_keyilianxi.md"
   },
   {
-    "name": "42_fancuiruo",
-    "file": "42_fancuiruo.md"
-  },
-  {
-    "name": "43_feibaoligtong",
+    "name": "《非暴力沟通》- 马歇尔·卢森堡",
     "file": "43_feibaoligtong.md"
   },
   {
-    "name": "44_Mostzhongyao'sshizhiyou1jian",
+    "name": "《最重要的事只有一件》- 加里·凯勒",
     "file": "44_Mostzhongyao'sshizhiyou1jian.md"
   },
   {
-    "name": "45_Shendugongzuo",
-    "file": "45_Shendugongzuo.md"
-  },
-  {
-    "name": "46_yuanze",
-    "file": "46_yuanze.md"
-  },
-  {
-    "name": "47_renzHongl",
+    "name": "《认知红利》- 谢春霖",
     "file": "47_renzHongl.md"
   },
   {
-    "name": "48_yuanze",
-    "file": "48_yuanze.md"
-  },
-  {
-    "name": "49_zaosheng",
+    "name": "《噪声》- 丹尼尔·卡尼曼",
     "file": "49_zaosheng.md"
-  },
-  {
-    "name": "50_xinliu",
-    "file": "50_xinliu.md"
-  },
-  {
-    "name": "top-50-brain-booster-books_index",
-    "file": "top-50-brain-booster-books_index.md"
   }
 ]

@@ -1,6 +1,5 @@
 # 莫斯科大剧院（Bolshoi Theatre）
 
-![莫斯科大剧院](../images/006_莫斯科大剧院.jpg)
 
 ## 简介
 

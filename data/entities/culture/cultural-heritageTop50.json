@@ -1,206 +1,202 @@
 [
   {
-    "name": "001_Great-Wall",
+    "name": "长城",
     "file": "001_Great-Wall.md"
   },
   {
-    "name": "002_Forbidden-City",
+    "name": "故宫",
     "file": "002_Forbidden-City.md"
   },
   {
-    "name": "003_Taj-Mahal",
+    "name": "泰姬陵",
     "file": "003_Taj-Mahal.md"
   },
   {
-    "name": "004_Angkor-Wat",
+    "name": "吴哥窟",
     "file": "004_Angkor-Wat.md"
   },
   {
-    "name": "005_Machu-Picchu",
+    "name": "马丘比丘",
     "file": "005_Machu-Picchu.md"
   },
   {
-    "name": "006_yadianweiCity",
+    "name": "雅典卫城",
     "file": "006_yadianweiCity.md"
   },
   {
-    "name": "007_Cologne-Cathedral",
+    "name": "科隆大教堂",
     "file": "007_Cologne-Cathedral.md"
   },
   {
-    "name": "008_Colosseum",
+    "name": "罗马斗兽场",
     "file": "008_Colosseum.md"
   },
   {
-    "name": "009_qqinYicha",
+    "name": "奇琴伊察",
     "file": "009_qqinYicha.md"
   },
   {
-    "name": "010_LouKesosTemple",
+    "name": "卢克索神庙",
     "file": "010_LouKesosTemple.md"
   },
   {
-    "name": "011_bsbls",
+    "name": "波斯波利斯",
     "file": "011_bsbls.md"
   },
   {
-    "name": "012_Easter-Island",
+    "name": "复活节岛",
     "file": "012_Easter-Island.md"
   },
   {
-    "name": "013_bLagHistoryCenter",
+    "name": "布拉格历史中心",
     "file": "013_bLagHistoryCenter.md"
   },
   {
-    "name": "014_SaintjHall",
+    "name": "圣家堂",
     "file": "014_SaintjHall.md"
   },
   {
-    "name": "015_Versailles",
+    "name": "凡尔赛宫",
     "file": "015_Versailles.md"
   },
   {
-    "name": "016_FlorenceHistoryCenter",
+    "name": "佛罗伦萨历史中心",
     "file": "016_FlorenceHistoryCenter.md"
   },
   {
-    "name": "017_VenicejiqixieLake",
+    "name": "威尼斯及其泻湖",
     "file": "017_VenicejiqixieLake.md"
   },
   {
-    "name": "018_Alhambra",
+    "name": "阿尔罕布拉宫",
     "file": "018_Alhambra.md"
   },
   {
-    "name": "019_KeLaKeovHistoryCenter",
+    "name": "克拉科夫历史中心",
     "file": "019_KeLaKeovHistoryCenter.md"
   },
   {
-    "name": "020_DunhuangMogao-Caves",
+    "name": "敦煌莫高窟",
     "file": "020_DunhuangMogao-Caves.md"
   },
   {
-    "name": "021_Hagia-Sophia",
+    "name": "圣索菲亚大教堂",
     "file": "021_Hagia-Sophia.md"
   },
   {
-    "name": "022_Stonehenge",
+    "name": "巨石阵",
     "file": "022_Stonehenge.md"
   },
   {
-    "name": "023_pangbgCity",
+    "name": "庞贝古城",
     "file": "023_pangbgCity.md"
   },
   {
-    "name": "024_ychenCathedral",
+    "name": "亚琛大教堂",
     "file": "024_ychenCathedral.md"
   },
   {
-    "name": "025_samerhan",
+    "name": "撒马尔罕",
     "file": "025_samerhan.md"
   },
   {
-    "name": "026_LalbLayansChurch",
+    "name": "拉利贝拉岩石教堂",
     "file": "026_LalbLayansChurch.md"
   },
   {
-    "name": "027_Petra",
+    "name": "佩特拉",
     "file": "027_Petra.md"
   },
   {
-    "name": "028_TeAotwk",
+    "name": "特奥蒂瓦坎",
     "file": "028_TeAotwk.md"
   },
   {
-    "name": "029_Borobudur",
+    "name": "婆罗浮屠",
     "file": "029_Borobudur.md"
   },
   {
-    "name": "030_flTemple",
+    "name": "法隆寺",
     "file": "030_flTemple.md"
   },
   {
-    "name": "031_Himeji-Castle",
+    "name": "姬路城",
     "file": "031_Himeji-Castle.md"
   },
   {
-    "name": "032_chaoxiankchaozongTemple",
+    "name": "朝鲜王朝宗庙",
     "file": "032_chaoxiankchaozongTemple.md"
   },
   {
-    "name": "033_Jiademandougud",
+    "name": "加德满都谷地",
     "file": "033_Jiademandougud.md"
   },
   {
-    "name": "034_huiAngTown",
+    "name": "会安古镇",
     "file": "034_huiAngTown.md"
   },
   {
-    "name": "035_YistberHistoryqu",
+    "name": "伊斯坦布尔历史区",
     "file": "035_YistberHistoryqu.md"
   },
   {
-    "name": "036_mXinkaogRuins",
+    "name": "迈锡尼考古遗址",
     "file": "036_mXinkaogRuins.md"
   },
   {
-    "name": "037_Atantuosku",
+    "name": "阿旃陀石窟",
     "file": "037_Atantuosku.md"
   },
   {
-    "name": "038_NasKaxiantiao",
+    "name": "纳斯卡线条",
     "file": "038_NasKaxiantiao.md"
   },
   {
-    "name": "039_DajinbbwRuins",
+    "name": "大津巴布韦遗址",
     "file": "039_DajinbbwRuins.md"
   },
   {
-    "name": "040_wugRuinsq",
+    "name": "吴哥遗址群",
     "file": "040_wugRuinsq.md"
   },
   {
-    "name": "041_laoCityylsaLeng",
+    "name": "老城耶路撒冷",
     "file": "041_laoCityylsaLeng.md"
   },
   {
-    "name": "042_AolpiyRuins",
+    "name": "奥林匹亚遗址",
     "file": "042_AolpiyRuins.md"
   },
   {
-    "name": "043_HadeliangGreat-Wall",
+    "name": "哈德良长城",
     "file": "043_HadeliangGreat-Wall.md"
   },
   {
-    "name": "044_SanqDaTower",
+    "name": "桑奇大塔",
     "file": "044_SanqDaTower.md"
   },
   {
-    "name": "045_junstdFortSaintsofy",
+    "name": "君士坦丁堡圣索菲亚",
     "file": "045_junstdFortSaintsofy.md"
   },
   {
-    "name": "046_KarlKasongCityFort",
+    "name": "卡尔卡松城堡",
     "file": "046_KarlKasongCityFort.md"
   },
   {
-    "name": "047_SantergRomeCityCity",
+    "name": "桑图尔古罗马城市",
     "file": "047_SantergRomeCityCity.md"
   },
   {
-    "name": "048_Potala-Palace",
+    "name": "布达拉宫",
     "file": "048_Potala-Palace.md"
   },
   {
-    "name": "049_kongbsTeLachaoSaintzhil",
+    "name": "孔波斯特拉朝圣之路",
     "file": "049_kongbsTeLachaoSaintzhil.md"
   },
   {
-    "name": "050_aerwshCity",
+    "name": "埃尔瓦什城",
     "file": "050_aerwshCity.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

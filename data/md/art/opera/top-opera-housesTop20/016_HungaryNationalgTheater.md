@@ -1,6 +1,5 @@
 # 匈牙利国家歌剧院（Hungarian State Opera House）
 
-![匈牙利国家歌剧院](../images/016_匈牙利国家歌剧院.jpg)
 
 ## 简介
 

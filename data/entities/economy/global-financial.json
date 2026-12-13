@@ -1,10 +1,10 @@
 [
   {
-    "name": "ChinaguzhiFuturesshangCity",
+    "name": "中国股指期货上市",
     "file": "entities/T2/ChinaguzhiFuturesshangCity.md"
   },
   {
-    "name": "mg",
+    "name": "摩根",
     "file": "entities/T1/mg.md"
   }
 ]

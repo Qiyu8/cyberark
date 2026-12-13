@@ -1,14 +1,14 @@
 [
   {
-    "name": "simguang",
+    "name": "司马光",
     "file": "entities/T1/simguang.md"
   },
   {
-    "name": "xuxiake",
+    "name": "徐霞客",
     "file": "entities/T1/xuxiake.md"
   },
   {
-    "name": "yinNoAnpDay",
+    "name": "印第安人日",
     "file": "entities/T3/yinNoAnpDay.md"
   }
 ]

@@ -1,15 +1,11 @@
 ﻿# 玛丽亚·凯莉
 
-![玛丽亚·凯莉 1999](images/MC_1999.jpg)
 *1999年，CC BY-SA 2.0 - MariahCareyNetwork / Wikimedia Commons*
 
-![玛丽亚·凯莉 2008](images/MC_2008.jpg)
 *2008年翠贝卡电影节，CC BY-SA 3.0 - David Shankbone / Wikimedia Commons*
 
-![玛丽亚·凯莉 2016](images/MC_2016.jpg)
 *2016年，Wikimedia Commons*
 
-![玛丽亚·凯莉 2023](images/MC_2023.jpg)
 *2023年国会图书馆圣诞活动，Wikimedia Commons*
 
 ## 官方音乐平台

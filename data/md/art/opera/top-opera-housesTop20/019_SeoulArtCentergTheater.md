@@ -1,6 +1,5 @@
 # 首尔艺术中心歌剧院（Seoul Arts Centre Opera House）
 
-![首尔艺术中心歌剧院](../images/019_首尔艺术中心歌剧院.jpg)
 
 ## 简介
 

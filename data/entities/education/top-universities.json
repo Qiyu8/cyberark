@@ -1,1162 +1,1158 @@
 [
   {
-    "name": "00-index",
-    "file": "world-top-universitiesTOP100/00-index.md"
-  },
-  {
-    "name": "001-MIT",
+    "name": "🎓 麻省理工学院 (MIT)",
     "file": "world-top-universitiesTOP100/001-MIT.md"
   },
   {
-    "name": "002-Imperial-College",
+    "name": "🎓 帝国理工学院",
     "file": "world-top-universitiesTOP100/002-Imperial-College.md"
   },
   {
-    "name": "003-Oxford",
+    "name": "🎓 牛津大学",
     "file": "world-top-universitiesTOP100/003-Oxford.md"
   },
   {
-    "name": "004-Harvard",
+    "name": "🎓 哈佛大学",
     "file": "world-top-universitiesTOP100/004-Harvard.md"
   },
   {
-    "name": "005-Cambridge",
+    "name": "🎓 剑桥大学",
     "file": "world-top-universitiesTOP100/005-Cambridge.md"
   },
   {
-    "name": "006-Stanford",
+    "name": "🎓 斯坦福大学",
     "file": "world-top-universitiesTOP100/006-Stanford.md"
   },
   {
-    "name": "007-ETH-Zurich",
+    "name": "🎓 苏黎世联邦理工学院 (ETH Zurich)",
     "file": "world-top-universitiesTOP100/007-ETH-Zurich.md"
   },
   {
-    "name": "008-NUS",
+    "name": "🎓 新加坡国立大学 (NUS)",
     "file": "world-top-universitiesTOP100/008-NUS.md"
   },
   {
-    "name": "009-Caltech",
+    "name": "🎓 加州理工学院 (Caltech)",
     "file": "world-top-universitiesTOP100/009-Caltech.md"
   },
   {
-    "name": "010-UCL",
+    "name": "🎓 伦敦大学学院 (UCL)",
     "file": "world-top-universitiesTOP100/010-UCL.md"
   },
   {
-    "name": "011-UChicago",
+    "name": "🎓 芝加哥大学",
     "file": "world-top-universitiesTOP100/011-UChicago.md"
   },
   {
-    "name": "012-Princeton",
+    "name": "🎓 普林斯顿大学",
     "file": "world-top-universitiesTOP100/012-Princeton.md"
   },
   {
-    "name": "013-Penn",
+    "name": "🎓 宾夕法尼亚大学 (Penn/Upenn)",
     "file": "world-top-universitiesTOP100/013-Penn.md"
   },
   {
-    "name": "014-Yale",
+    "name": "🎓 耶鲁大学",
     "file": "world-top-universitiesTOP100/014-Yale.md"
   },
   {
-    "name": "015-JHU",
+    "name": "🎓 约翰霍普金斯大学",
     "file": "world-top-universitiesTOP100/015-JHU.md"
   },
   {
-    "name": "016-Peking-University",
+    "name": "🎓 北京大学",
     "file": "world-top-universitiesTOP100/016-Peking-University.md"
   },
   {
-    "name": "017-Tsinghua-University",
+    "name": "🎓 清华大学",
     "file": "world-top-universitiesTOP100/017-Tsinghua-University.md"
   },
   {
-    "name": "018-Columbia",
+    "name": "🎓 哥伦比亚大学",
     "file": "world-top-universitiesTOP100/018-Columbia.md"
   },
   {
-    "name": "019-Edinburgh",
+    "name": "🎓 爱丁堡大学",
     "file": "world-top-universitiesTOP100/019-Edinburgh.md"
   },
   {
-    "name": "020-UTokyo",
+    "name": "🎓 东京大学",
     "file": "world-top-universitiesTOP100/020-UTokyo.md"
   },
   {
-    "name": "021-UofT",
+    "name": "🎓 多伦多大学",
     "file": "world-top-universitiesTOP100/021-UofT.md"
   },
   {
-    "name": "022-TUM",
+    "name": "🎓 慕尼黑工业大学 (TUM)",
     "file": "world-top-universitiesTOP100/022-TUM.md"
   },
   {
-    "name": "023-Melbourne",
+    "name": "🎓 墨尔本大学",
     "file": "world-top-universitiesTOP100/023-Melbourne.md"
   },
   {
-    "name": "024-HKU",
+    "name": "🎓 香港大学 (HKU)",
     "file": "world-top-universitiesTOP100/024-HKU.md"
   },
   {
-    "name": "025-UC-Berkeley",
+    "name": "🎓 加州大学伯克利分校 (UC Berkeley)",
     "file": "world-top-universitiesTOP100/025-UC-Berkeley.md"
   },
   {
-    "name": "026-Cornell",
+    "name": "🎓 康奈尔大学",
     "file": "world-top-universitiesTOP100/026-Cornell.md"
   },
   {
-    "name": "027-Shanghai-Jiao-Tong-University",
+    "name": "🎓 上海交通大学",
     "file": "world-top-universitiesTOP100/027-Shanghai-Jiao-Tong-University.md"
   },
   {
-    "name": "028-xinUniversity",
+    "name": "🎓 悉尼大学",
     "file": "world-top-universitiesTOP100/028-xinUniversity.md"
   },
   {
-    "name": "029-nyangligongUniversity",
+    "name": "🎓 南洋理工大学 (NTU)",
     "file": "world-top-universitiesTOP100/029-nyangligongUniversity.md"
   },
   {
-    "name": "030-ParisGaodengArchitectFanCollege",
+    "name": "🎓 巴黎高等师范学院 (ENS Paris)",
     "file": "world-top-universitiesTOP100/030-ParisGaodengArchitectFanCollege.md"
   },
   {
-    "name": "031-ManchesTeUniversity",
+    "name": "🎓 曼彻斯特大学",
     "file": "world-top-universitiesTOP100/031-ManchesTeUniversity.md"
   },
   {
-    "name": "032-Zhejiang-University",
+    "name": "🎓 浙江大学",
     "file": "world-top-universitiesTOP100/032-Zhejiang-University.md"
   },
   {
-    "name": "033-mNasUniversity",
+    "name": "🎓 蒙纳士大学",
     "file": "world-top-universitiesTOP100/033-mNasUniversity.md"
   },
   {
-    "name": "034-SeoulNationalUniversity",
+    "name": "🎓 首尔国立大学 (SNU)",
     "file": "world-top-universitiesTOP100/034-SeoulNationalUniversity.md"
   },
   {
-    "name": "035-AmsTedanUniversity",
+    "name": "🎓 阿姆斯特丹大学 (UvA)",
     "file": "world-top-universitiesTOP100/035-AmsTedanUniversity.md"
   },
   {
-    "name": "036-Fudan-University",
+    "name": "🎓 复旦大学",
     "file": "world-top-universitiesTOP100/036-Fudan-University.md"
   },
   {
-    "name": "037-msKeNationalUniversity",
+    "name": "🎓 莫斯科国立大学 (MGU)",
     "file": "world-top-universitiesTOP100/037-msKeNationalUniversity.md"
   },
   {
-    "name": "038-XinnwersUniversity",
+    "name": "🎓 新南威尔士大学 (UNSW)",
     "file": "world-top-universitiesTOP100/038-XinnwersUniversity.md"
   },
   {
-    "name": "039-LondonCountrykCollege",
+    "name": "🎓 伦敦国王学院 (KCL)",
     "file": "world-top-universitiesTOP100/039-LondonCountrykCollege.md"
   },
   {
-    "name": "040-DuKeUniversity",
+    "name": "🎓 杜克大学",
     "file": "world-top-universitiesTOP100/040-DuKeUniversity.md"
   },
   {
-    "name": "041-MichiganUniversityAnnaFortCampus",
+    "name": "🎓 密歇根大学安娜堡分校",
     "file": "world-top-universitiesTOP100/041-MichiganUniversityAnnaFortCampus.md"
   },
   {
-    "name": "042-KanjmlUniversity",
+    "name": "🎓 卡内基梅隆大学 (CMU)",
     "file": "world-top-universitiesTOP100/042-KanjmlUniversity.md"
   },
   {
-    "name": "043-bListUniversity",
+    "name": "🎓 布里斯托大学",
     "file": "world-top-universitiesTOP100/043-bListUniversity.md"
   },
   {
-    "name": "044-CaliforniaUniversitylshanyanCampus",
+    "name": "🎓 加州大学洛杉矶分校 (UCLA)",
     "file": "world-top-universitiesTOP100/044-CaliforniaUniversitylshanyanCampus.md"
   },
   {
-    "name": "045-NWU",
+    "name": "🎓 西北大学 (Northwestern)",
     "file": "world-top-universitiesTOP100/045-NWU.md"
   },
   {
-    "name": "046-hwUniversity",
+    "name": "🎓 华威大学",
     "file": "world-top-universitiesTOP100/046-hwUniversity.md"
   },
   {
-    "name": "047-jdouUniversity",
+    "name": "🎓 京都大学",
     "file": "world-top-universitiesTOP100/047-jdouUniversity.md"
   },
   {
-    "name": "048-deKessUniversityAostingCampus",
+    "name": "🎓 德克萨斯大学奥斯汀分校 (UT Austin)",
     "file": "world-top-universitiesTOP100/048-deKessUniversityAostingCampus.md"
   },
   {
-    "name": "049-kunslUniversity",
+    "name": "🎓 昆士兰大学 (UQ)",
     "file": "world-top-universitiesTOP100/049-kunslUniversity.md"
   },
   {
-    "name": "050-LausannelianbangligongCollege",
+    "name": "🎓 洛桑联邦理工学院 (EPFL)",
     "file": "world-top-universitiesTOP100/050-LausannelianbangligongCollege.md"
   },
   {
-    "name": "051-lwenUniversity",
+    "name": "🎓 鲁汶大学 (KU Leuven)",
     "file": "world-top-universitiesTOP100/051-lwenUniversity.md"
   },
   {
-    "name": "052-Hong-KongTechUniversity",
+    "name": "🎓 香港科技大学 (HKUST)",
     "file": "world-top-universitiesTOP100/052-Hong-KongTechUniversity.md"
   },
   {
-    "name": "053-herxjUniversity",
+    "name": "🎓 赫尔辛基大学",
     "file": "world-top-universitiesTOP100/053-herxjUniversity.md"
   },
   {
-    "name": "054-daierovTeligongUniversity",
+    "name": "🎓 代尔夫特理工大学 (TU Delft)",
     "file": "world-top-universitiesTOP100/054-daierovTeligongUniversity.md"
   },
   {
-    "name": "055-mjerUniversity",
+    "name": "🎓 麦吉尔大学",
     "file": "world-top-universitiesTOP100/055-mjerUniversity.md"
   },
   {
-    "name": "056-BerlinhongFortUniversity",
+    "name": "🎓 柏林洪堡大学",
     "file": "world-top-universitiesTOP100/056-BerlinhongFortUniversity.md"
   },
   {
-    "name": "057-buldianColumbia",
+    "name": "🎓 不列颠哥伦比亚大学 (UBC)",
     "file": "world-top-universitiesTOP100/057-buldianColumbia.md"
   },
   {
-    "name": "058-USTC",
+    "name": "🎓 中国科学技术大学 (USTC)",
     "file": "world-top-universitiesTOP100/058-USTC.md"
   },
   {
-    "name": "059-bxifnyzhouliUniversity",
+    "name": "🎓 宾夕法尼亚州立大学 (Penn State)",
     "file": "world-top-universitiesTOP100/059-bxifnyzhouliUniversity.md"
   },
   {
-    "name": "060-KaLuolsKamedicineInstitute",
+    "name": "🎓 卡罗林斯卡医学院",
     "file": "world-top-universitiesTOP100/060-KaLuolsKamedicineInstitute.md"
   },
   {
-    "name": "061-yansUniversity",
+    "name": "🎓 汉阳大学 / 延世大学 (Yonsei)",
     "file": "world-top-universitiesTOP100/061-yansUniversity.md"
   },
   {
-    "name": "062-ldUniversity",
+    "name": "🎓 莱顿大学",
     "file": "world-top-universitiesTOP100/062-ldUniversity.md"
   },
   {
-    "name": "063-ParisligongCollege",
+    "name": "🎓 巴黎理工学院 (École Polytechnique)",
     "file": "world-top-universitiesTOP100/063-ParisligongCollege.md"
   },
   {
-    "name": "064-Nanjing-University",
+    "name": "🎓 南京大学",
     "file": "world-top-universitiesTOP100/064-Nanjing-University.md"
   },
   {
-    "name": "065-gTeUniversity",
+    "name": "🎓 根特大学",
     "file": "world-top-universitiesTOP100/065-gTeUniversity.md"
   },
   {
-    "name": "066-gbHagUniversity",
+    "name": "🎓 哥本哈根大学",
     "file": "world-top-universitiesTOP100/066-gbHagUniversity.md"
   },
   {
-    "name": "067-AosluUniversity",
+    "name": "🎓 奥斯陆大学",
     "file": "world-top-universitiesTOP100/067-AosluUniversity.md"
   },
   {
-    "name": "068-wyeNaUniversity",
+    "name": "🎓 维也纳大学",
     "file": "world-top-universitiesTOP100/068-wyeNaUniversity.md"
   },
   {
-    "name": "069-SeadeFortUniversity",
+    "name": "🎓 约翰内斯·古腾堡大学美因茨分校 / 海德堡大学",
     "file": "world-top-universitiesTOP100/069-SeadeFortUniversity.md"
   },
   {
-    "name": "070-AoKelUniversity",
+    "name": "🎓 奥克兰大学 (UoA)",
     "file": "world-top-universitiesTOP100/070-AoKelUniversity.md"
   },
   {
-    "name": "071-Hong-KongZhongwUniversity",
+    "name": "🎓 香港中文大学 (CUHK)",
     "file": "world-top-universitiesTOP100/071-Hong-KongZhongwUniversity.md"
   },
   {
-    "name": "072-SaintPaulUniversity",
+    "name": "🎓 圣保罗大学 (USP)",
     "file": "world-top-universitiesTOP100/072-SaintPaulUniversity.md"
   },
   {
-    "name": "073-bKaLuolaiNaUniversityChurchMountainCampus",
+    "name": "🎓 北卡罗来纳大学教堂山分校 (UNC)",
     "file": "world-top-universitiesTOP100/073-bKaLuolaiNaUniversityChurchMountainCampus.md"
   },
   {
-    "name": "074-HaerbinindustryUniversity",
+    "name": "🎓 哈尔滨工业大学",
     "file": "world-top-universitiesTOP100/074-HaerbinindustryUniversity.md"
   },
   {
-    "name": "075-wupsLaUniversity",
+    "name": "🎓 乌普萨拉大学",
     "file": "world-top-universitiesTOP100/075-wupsLaUniversity.md"
   },
   {
-    "name": "076-bsLuonUniversity",
+    "name": "🎓 西班牙巴塞罗那大学",
     "file": "world-top-universitiesTOP100/076-bsLuonUniversity.md"
   },
   {
-    "name": "077-gLasgUniversity",
+    "name": "🎓 格拉斯哥大学",
     "file": "world-top-universitiesTOP100/077-gLasgUniversity.md"
   },
   {
-    "name": "078-DulUniversity",
+    "name": "🎓 杜伦大学",
     "file": "world-top-universitiesTOP100/078-DulUniversity.md"
   },
   {
-    "name": "079-YilnYiUniversityebNaxiangbinCampus",
+    "name": "🎓 伊利诺伊大学厄巴纳-香槟分校 (UIUC)",
     "file": "world-top-universitiesTOP100/079-YilnYiUniversityebNaxiangbinCampus.md"
   },
   {
-    "name": "080-DabanUniversity",
+    "name": "🎓 大阪大学",
     "file": "world-top-universitiesTOP100/080-DabanUniversity.md"
   },
   {
-    "name": "081-blserziyouUniversity",
+    "name": "🎓 鲁汶天主教大学 / 鲁汶大学法语分校 (UCLouvain)",
     "file": "world-top-universitiesTOP100/081-blserziyouUniversity.md"
   },
   {
-    "name": "082-bsdUniversity",
+    "name": "🎓 波士顿大学 (BU)",
     "file": "world-top-universitiesTOP100/082-bsdUniversity.md"
   },
   {
-    "name": "083-MingnSudUniversityshuangCityCampus",
+    "name": "🎓 明尼苏达大学双城分校 (UMN)",
     "file": "world-top-universitiesTOP100/083-MingnSudUniversityshuangCityCampus.md"
   },
   {
-    "name": "084-chaermsligongUniversity",
+    "name": "🎓 查尔姆斯理工大学",
     "file": "world-top-universitiesTOP100/084-chaermsligongUniversity.md"
   },
   {
-    "name": "085-puxianggongKeUniversity",
+    "name": "🎓 科技大学浦项工科大学 (POSTECH)",
     "file": "world-top-universitiesTOP100/085-puxianggongKeUniversity.md"
   },
   {
-    "name": "086-SCUT",
+    "name": "🎓 华南理工大学",
     "file": "world-top-universitiesTOP100/086-SCUT.md"
   },
   {
-    "name": "087-hshengdUniversitySaintLewisCampus",
+    "name": "🎓 华盛顿大学圣路易斯分校 (WashU)",
     "file": "world-top-universitiesTOP100/087-hshengdUniversitySaintLewisCampus.md"
   },
   {
-    "name": "088-Wuhan-University",
+    "name": "🎓 武汉大学",
     "file": "world-top-universitiesTOP100/088-Wuhan-University.md"
   },
   {
-    "name": "089-hshengdUniversityxyatCampus",
+    "name": "🎓 华盛顿大学西雅图分校 (UW)",
     "file": "world-top-universitiesTOP100/089-hshengdUniversityxyatCampus.md"
   },
   {
-    "name": "090-KadovUniversity",
+    "name": "🎓 南洋技术大学 / 卡迪夫大学",
     "file": "world-top-universitiesTOP100/090-KadovUniversity.md"
   },
   {
-    "name": "091-Tongji-University",
+    "name": "🎓 同济大学",
     "file": "world-top-universitiesTOP100/091-Tongji-University.md"
   },
   {
-    "name": "092-mKemsTeUniversity",
+    "name": "🎓 麦克马斯特大学",
     "file": "world-top-universitiesTOP100/092-mKemsTeUniversity.md"
   },
   {
-    "name": "093-SaintPeterFortNationalUniversity",
+    "name": "🎓 圣彼得堡国立大学",
     "file": "world-top-universitiesTOP100/093-SaintPeterFortNationalUniversity.md"
   },
   {
-    "name": "094-sLiovligongUniversity",
+    "name": "🎓 伊朗沙里夫理工大学",
     "file": "world-top-universitiesTOP100/094-sLiovligongUniversity.md"
   },
   {
-    "name": "095-NorwayTechUniversity",
+    "name": "🎓 挪威科技大学 (NTNU)",
     "file": "world-top-universitiesTOP100/095-NorwayTechUniversity.md"
   },
   {
-    "name": "096-mkaoruiUniversity",
+    "name": "🎓 麦考瑞大学 (Macquarie)",
     "file": "world-top-universitiesTOP100/096-mkaoruiUniversity.md"
   },
   {
-    "name": "097-douBerlinSaint31University",
+    "name": "🎓 都柏林圣三一大学 (Trinity College Dublin)",
     "file": "world-top-universitiesTOP100/097-douBerlinSaint31University.md"
   },
   {
-    "name": "098-SaintAndrewsUniversity",
+    "name": "🎓 圣安德鲁斯大学",
     "file": "world-top-universitiesTOP100/098-SaintAndrewsUniversity.md"
   },
   {
-    "name": "099-yiselligongCollege",
+    "name": "🎓 以色列理工学院 (Technion)",
     "file": "world-top-universitiesTOP100/099-yiselligongCollege.md"
   },
   {
-    "name": "100-yinduligongCollegemengmaiCampus",
+    "name": "🎓 印度理工学院孟买分校 (IIT Bombay)",
     "file": "world-top-universitiesTOP100/100-yinduligongCollegemengmaiCampus.md"
   },
   {
-    "name": "AmsTedanUniversity",
+    "name": "阿姆斯特丹大学",
     "file": "entities/T1/AmsTedanUniversity.md"
   },
   {
-    "name": "AohusUniversity",
+    "name": "奥胡斯大学",
     "file": "entities/T1/AohusUniversity.md"
   },
   {
-    "name": "AosluUniversity",
+    "name": "奥斯陆大学",
     "file": "entities/T1/AosluUniversity.md"
   },
   {
-    "name": "AustraliaNationalUniversity",
+    "name": "澳大利亚国立大学",
     "file": "entities/T1/AustraliaNationalUniversity.md"
   },
   {
-    "name": "BIT",
+    "name": "北京理工大学",
     "file": "entities/T1/BIT.md"
   },
   {
-    "name": "BJTU",
+    "name": "北京交通大学",
     "file": "entities/T1/BJTU.md"
   },
   {
-    "name": "Beijing-Normal-University",
+    "name": "北京师范大学",
     "file": "entities/T1/Beijing-Normal-University.md"
   },
   {
-    "name": "BeijingSportsUniversity",
+    "name": "北京体育大学",
     "file": "entities/T1/BeijingSportsUniversity.md"
   },
   {
-    "name": "BeijingZhongyyaoUniversity",
+    "name": "北京中医药大学",
     "file": "entities/T1/BeijingZhongyyaoUniversity.md"
   },
   {
-    "name": "BeijinghangkongaerospaceUniversity",
+    "name": "北京航空航天大学",
     "file": "entities/T1/BeijinghangkongaerospaceUniversity.md"
   },
   {
-    "name": "BeijinghuagongUniversity",
+    "name": "北京化工大学",
     "file": "entities/T1/BeijinghuagongUniversity.md"
   },
   {
-    "name": "BeijingindustryUniversity",
+    "name": "北京工业大学",
     "file": "entities/T1/BeijingindustryUniversity.md"
   },
   {
-    "name": "BeijinglyUniversity",
+    "name": "北京林业大学",
     "file": "entities/T1/BeijinglyUniversity.md"
   },
   {
-    "name": "BeijingwaiCountryyuUniversity",
+    "name": "北京外国语大学",
     "file": "entities/T1/BeijingwaiCountryyuUniversity.md"
   },
   {
-    "name": "BeijingxiehemedicineInstitute",
+    "name": "北京协和医学院",
     "file": "entities/T1/BeijingxiehemedicineInstitute.md"
   },
   {
-    "name": "BeijingyoudUniversity",
+    "name": "北京邮电大学",
     "file": "entities/T1/BeijingyoudUniversity.md"
   },
   {
-    "name": "BerlinhongFortUniversity",
+    "name": "柏林洪堡大学",
     "file": "entities/T1/BerlinhongFortUniversity.md"
   },
   {
-    "name": "BerlinziyouUniversity",
+    "name": "柏林自由大学",
     "file": "entities/T1/BerlinziyouUniversity.md"
   },
   {
-    "name": "CAU",
+    "name": "中国农业大学",
     "file": "entities/T1/CAU.md"
   },
   {
-    "name": "CQU",
+    "name": "重庆大学",
     "file": "entities/T1/CQU.md"
   },
   {
-    "name": "CSU",
+    "name": "中南大学",
     "file": "entities/T1/CSU.md"
   },
   {
-    "name": "CUG",
+    "name": "中国地质大学",
     "file": "entities/T1/CUG.md"
   },
   {
-    "name": "CUMT",
+    "name": "中国矿业大学",
     "file": "entities/T1/CUMT.md"
   },
   {
-    "name": "CaliforniaUniversitySaintdygCampus",
+    "name": "加州大学圣地亚哥分校",
     "file": "entities/T1/CaliforniaUniversitySaintdygCampus.md"
   },
   {
-    "name": "CaliforniaUniversitylshanyanCampus",
+    "name": "加州大学洛杉矶分校",
     "file": "entities/T1/CaliforniaUniversitylshanyanCampus.md"
   },
   {
-    "name": "Caltech",
+    "name": "加州理工学院",
     "file": "entities/T1/Caltech.md"
   },
   {
-    "name": "Cambridge",
+    "name": "剑桥大学",
     "file": "entities/T1/Cambridge.md"
   },
   {
-    "name": "ChangAnUniversity",
+    "name": "长安大学",
     "file": "entities/T1/ChangAnUniversity.md"
   },
   {
-    "name": "ChinasyouUniversity",
+    "name": "中国石油大学",
     "file": "entities/T1/ChinasyouUniversity.md"
   },
   {
-    "name": "ChinazhengfUniversity",
+    "name": "中国政法大学",
     "file": "entities/T1/ChinazhengfUniversity.md"
   },
   {
-    "name": "Columbia",
+    "name": "哥伦比亚大学",
     "file": "entities/T1/Columbia.md"
   },
   {
-    "name": "Cornell",
+    "name": "康奈尔大学",
     "file": "entities/T1/Cornell.md"
   },
   {
-    "name": "DHU",
+    "name": "东华大学",
     "file": "entities/T1/DHU.md"
   },
   {
-    "name": "DLUT",
+    "name": "大连理工大学",
     "file": "entities/T1/DLUT.md"
   },
   {
-    "name": "DabanUniversity",
+    "name": "大阪大学",
     "file": "entities/T1/DabanUniversity.md"
   },
   {
-    "name": "DuKeUniversity",
+    "name": "杜克大学",
     "file": "entities/T1/DuKeUniversity.md"
   },
   {
-    "name": "DulUniversity",
+    "name": "杜伦大学",
     "file": "entities/T1/DulUniversity.md"
   },
   {
-    "name": "ECNU",
+    "name": "华东师范大学",
     "file": "entities/T1/ECNU.md"
   },
   {
-    "name": "ECUST",
+    "name": "华东理工大学",
     "file": "entities/T1/ECUST.md"
   },
   {
-    "name": "ETH-Zurich",
+    "name": "苏黎世联邦理工学院",
     "file": "entities/T1/ETH-Zurich.md"
   },
   {
-    "name": "Edinburgh",
+    "name": "爱丁堡大学",
     "file": "entities/T1/Edinburgh.md"
   },
   {
-    "name": "FZU",
+    "name": "福州大学",
     "file": "entities/T1/FZU.md"
   },
   {
-    "name": "Fudan-University",
+    "name": "复旦大学",
     "file": "entities/T1/Fudan-University.md"
   },
   {
-    "name": "GXU",
+    "name": "广西大学",
     "file": "entities/T1/GXU.md"
   },
   {
-    "name": "GZU",
+    "name": "贵州大学",
     "file": "entities/T1/GZU.md"
   },
   {
-    "name": "GaoliUniversity",
+    "name": "高丽大学",
     "file": "entities/T1/GaoliUniversity.md"
   },
   {
-    "name": "HEU",
+    "name": "哈尔滨工程大学",
     "file": "entities/T1/HEU.md"
   },
   {
-    "name": "HKU",
+    "name": "香港大学",
     "file": "entities/T1/HKU.md"
   },
   {
-    "name": "HNU",
+    "name": "海南大学",
     "file": "entities/T1/HNU.md"
   },
   {
-    "name": "HUST",
+    "name": "华中科技大学",
     "file": "entities/T1/HUST.md"
   },
   {
-    "name": "HaerbinindustryUniversity",
+    "name": "哈尔滨工业大学",
     "file": "entities/T1/HaerbinindustryUniversity.md"
   },
   {
-    "name": "Harvard",
+    "name": "哈佛大学",
     "file": "entities/T1/Harvard.md"
   },
   {
-    "name": "Hong-KongTechUniversity",
+    "name": "香港科技大学",
     "file": "entities/T1/Hong-KongTechUniversity.md"
   },
   {
-    "name": "Hong-KongZhongwUniversity",
+    "name": "香港中文大学",
     "file": "entities/T1/Hong-KongZhongwUniversity.md"
   },
   {
-    "name": "IMU",
+    "name": "内蒙古大学",
     "file": "entities/T1/IMU.md"
   },
   {
-    "name": "Imperial-College",
+    "name": "帝国理工学院",
     "file": "entities/T1/Imperial-College.md"
   },
   {
-    "name": "JLU",
+    "name": "吉林大学",
     "file": "entities/T1/JLU.md"
   },
   {
-    "name": "JNU",
+    "name": "暨南大学",
     "file": "entities/T1/JNU.md"
   },
   {
-    "name": "JU",
+    "name": "江南大学",
     "file": "entities/T1/JU.md"
   },
   {
-    "name": "Johns·hopjsUniversity",
+    "name": "约翰斯·霍普金斯大学",
     "file": "entities/T1/Johns·hopjsUniversity.md"
   },
   {
-    "name": "KanjmlUniversity",
+    "name": "卡内基梅隆大学",
     "file": "entities/T1/KanjmlUniversity.md"
   },
   {
-    "name": "LakenArchitectFanUniversity",
+    "name": "湖南师范大学",
     "file": "entities/T1/LakenArchitectFanUniversity.md"
   },
   {
-    "name": "LakenUniversity",
+    "name": "湖南大学",
     "file": "entities/T1/LakenUniversity.md"
   },
   {
-    "name": "Lanzhou-University",
+    "name": "兰州大学",
     "file": "entities/T1/Lanzhou-University.md"
   },
   {
-    "name": "LausannelianbangligongCollege",
+    "name": "洛桑联邦理工学院",
     "file": "entities/T1/LausannelianbangligongCollege.md"
   },
   {
-    "name": "LondonCountrykCollege",
+    "name": "伦敦国王学院",
     "file": "entities/T1/LondonCountrykCollege.md"
   },
   {
-    "name": "LondonzhengzhiEconomicsInstitute",
+    "name": "伦敦政治经济学院",
     "file": "entities/T1/LondonzhengzhiEconomicsInstitute.md"
   },
   {
-    "name": "MIT",
+    "name": "麻省理工学院",
     "file": "entities/T1/MIT.md"
   },
   {
-    "name": "ManchesTeUniversity",
+    "name": "曼彻斯特大学",
     "file": "entities/T1/ManchesTeUniversity.md"
   },
   {
-    "name": "Melbourne",
+    "name": "墨尔本大学",
     "file": "entities/T1/Melbourne.md"
   },
   {
-    "name": "MichiganUniversity",
+    "name": "密歇根大学",
     "file": "entities/T1/MichiganUniversity.md"
   },
   {
-    "name": "NCU",
+    "name": "南昌大学",
     "file": "entities/T1/NCU.md"
   },
   {
-    "name": "NENU",
+    "name": "东北师范大学",
     "file": "entities/T1/NENU.md"
   },
   {
-    "name": "NEU",
+    "name": "东北大学",
     "file": "entities/T1/NEU.md"
   },
   {
-    "name": "NUS",
+    "name": "新加坡国立大学",
     "file": "entities/T1/NUS.md"
   },
   {
-    "name": "NUST",
+    "name": "南京理工大学",
     "file": "entities/T1/NUST.md"
   },
   {
-    "name": "NWAFU",
+    "name": "西北农林科技大学",
     "file": "entities/T1/NWAFU.md"
   },
   {
-    "name": "NWU",
+    "name": "西北大学",
     "file": "entities/T1/NWU.md"
   },
   {
-    "name": "NXU",
+    "name": "宁夏大学",
     "file": "entities/T1/NXU.md"
   },
   {
-    "name": "Nanjing-University",
+    "name": "南京大学",
     "file": "entities/T1/Nanjing-University.md"
   },
   {
-    "name": "Nankai-University",
+    "name": "南开大学",
     "file": "entities/T1/Nankai-University.md"
   },
   {
-    "name": "New-YorkUniversity",
+    "name": "纽约大学",
     "file": "entities/T1/New-YorkUniversity.md"
   },
   {
-    "name": "OUC",
+    "name": "中国海洋大学",
     "file": "entities/T1/OUC.md"
   },
   {
-    "name": "Oxford",
+    "name": "牛津大学",
     "file": "entities/T1/Oxford.md"
   },
   {
-    "name": "ParissKeRayUniversity",
+    "name": "巴黎萨克雷大学",
     "file": "entities/T1/ParissKeRayUniversity.md"
   },
   {
-    "name": "PariswliResearchUniversity",
+    "name": "巴黎文理研究大学",
     "file": "entities/T1/PariswliResearchUniversity.md"
   },
   {
-    "name": "Peking-University",
+    "name": "北京大学",
     "file": "entities/T1/Peking-University.md"
   },
   {
-    "name": "Penn",
+    "name": "宾夕法尼亚大学",
     "file": "entities/T1/Penn.md"
   },
   {
-    "name": "Princeton",
+    "name": "普林斯顿大学",
     "file": "entities/T1/Princeton.md"
   },
   {
-    "name": "QHU",
+    "name": "青海大学",
     "file": "entities/T1/QHU.md"
   },
   {
-    "name": "RiverSeaUniversity",
+    "name": "河海大学",
     "file": "entities/T1/RiverSeaUniversity.md"
   },
   {
-    "name": "RiverbindustryUniversity",
+    "name": "河北工业大学",
     "file": "entities/T1/RiverbindustryUniversity.md"
   },
   {
-    "name": "SCUT",
+    "name": "华南理工大学",
     "file": "entities/T1/SCUT.md"
   },
   {
-    "name": "SDU",
+    "name": "山东大学",
     "file": "entities/T1/SDU.md"
   },
   {
-    "name": "SEU",
+    "name": "东南大学",
     "file": "entities/T1/SEU.md"
   },
   {
-    "name": "SHU",
+    "name": "上海大学",
     "file": "entities/T1/SHU.md"
   },
   {
-    "name": "SHZU",
+    "name": "石河子大学",
     "file": "entities/T1/SHZU.md"
   },
   {
-    "name": "SNU",
+    "name": "陕西师范大学",
     "file": "entities/T1/SNU.md"
   },
   {
-    "name": "SU",
+    "name": "苏州大学",
     "file": "entities/T1/SU.md"
   },
   {
-    "name": "SWJTU",
+    "name": "西南交通大学",
     "file": "entities/T1/SWJTU.md"
   },
   {
-    "name": "SaintAndrewsUniversity",
+    "name": "圣安德鲁斯大学",
     "file": "entities/T1/SaintAndrewsUniversity.md"
   },
   {
-    "name": "SeadeFortUniversity",
+    "name": "海德堡大学",
     "file": "entities/T1/SeadeFortUniversity.md"
   },
   {
-    "name": "SeoulNationalUniversity",
+    "name": "首尔国立大学",
     "file": "entities/T1/SeoulNationalUniversity.md"
   },
   {
-    "name": "Shanghai-Jiao-Tong-University",
+    "name": "上海交通大学",
     "file": "entities/T1/Shanghai-Jiao-Tong-University.md"
   },
   {
-    "name": "ShanghaiZhongyyaoUniversity",
+    "name": "上海中医药大学",
     "file": "entities/T1/ShanghaiZhongyyaoUniversity.md"
   },
   {
-    "name": "ShanghaicaijUniversity",
+    "name": "上海财经大学",
     "file": "entities/T1/ShanghaicaijUniversity.md"
   },
   {
-    "name": "Sichuan-University",
+    "name": "四川大学",
     "file": "entities/T1/Sichuan-University.md"
   },
   {
-    "name": "Stanford",
+    "name": "斯坦福大学",
     "file": "entities/T1/Stanford.md"
   },
   {
-    "name": "Sun-Yat-sen-University",
+    "name": "中山大学",
     "file": "entities/T1/Sun-Yat-sen-University.md"
   },
   {
-    "name": "TUM",
+    "name": "慕尼黑工业大学",
     "file": "entities/T1/TUM.md"
   },
   {
-    "name": "Tianjin-University",
+    "name": "天津大学",
     "file": "entities/T1/Tianjin-University.md"
   },
   {
-    "name": "TokyoindustryUniversity",
+    "name": "东京工业大学",
     "file": "entities/T1/TokyoindustryUniversity.md"
   },
   {
-    "name": "Tongji-University",
+    "name": "同济大学",
     "file": "entities/T1/Tongji-University.md"
   },
   {
-    "name": "Tsinghua-University",
+    "name": "清华大学",
     "file": "entities/T1/Tsinghua-University.md"
   },
   {
-    "name": "UC-Berkeley",
+    "name": "加州大学伯克利分校",
     "file": "entities/T1/UC-Berkeley.md"
   },
   {
-    "name": "UCL",
+    "name": "伦敦大学学院",
     "file": "entities/T1/UCL.md"
   },
   {
-    "name": "UChicago",
+    "name": "芝加哥大学",
     "file": "entities/T1/UChicago.md"
   },
   {
-    "name": "UESTC",
+    "name": "电子科技大学",
     "file": "entities/T1/UESTC.md"
   },
   {
-    "name": "USTB",
+    "name": "北京科技大学",
     "file": "entities/T1/USTB.md"
   },
   {
-    "name": "USTC",
+    "name": "中国科学技术大学",
     "file": "entities/T1/USTC.md"
   },
   {
-    "name": "UTokyo",
+    "name": "东京大学",
     "file": "entities/T1/UTokyo.md"
   },
   {
-    "name": "UofT",
+    "name": "多伦多大学",
     "file": "entities/T1/UofT.md"
   },
   {
-    "name": "WUT",
+    "name": "武汉理工大学",
     "file": "entities/T1/WUT.md"
   },
   {
-    "name": "Wuhan-University",
+    "name": "武汉大学",
     "file": "entities/T1/Wuhan-University.md"
   },
   {
-    "name": "XJU",
+    "name": "新疆大学",
     "file": "entities/T1/XJU.md"
   },
   {
-    "name": "Xi-an-Jiao-Tong-University",
+    "name": "西安交通大学",
     "file": "entities/T1/Xi-an-Jiao-Tong-University.md"
   },
   {
-    "name": "Xiamen-University",
+    "name": "厦门大学",
     "file": "entities/T1/Xiamen-University.md"
   },
   {
-    "name": "Xidian-University",
+    "name": "西安电子科技大学",
     "file": "entities/T1/Xidian-University.md"
   },
   {
-    "name": "XinnwersUniversity",
+    "name": "新南威尔士大学",
     "file": "entities/T1/XinnwersUniversity.md"
   },
   {
-    "name": "YNU",
+    "name": "云南大学",
     "file": "entities/T1/YNU.md"
   },
   {
-    "name": "Yale",
+    "name": "耶鲁大学",
     "file": "entities/T1/Yale.md"
   },
   {
-    "name": "YilnYiUniversityebNa-xiangbinCampus",
+    "name": "伊利诺伊大学厄巴纳-香槟分校",
     "file": "entities/T1/YilnYiUniversityebNa-xiangbinCampus.md"
   },
   {
-    "name": "ZZU",
+    "name": "郑州大学",
     "file": "entities/T1/ZZU.md"
   },
   {
-    "name": "Zhejiang-University",
+    "name": "浙江大学",
     "file": "entities/T1/Zhejiang-University.md"
   },
   {
-    "name": "ZhongncaijzhengfUniversity",
+    "name": "中南财经政法大学",
     "file": "entities/T1/ZhongncaijzhengfUniversity.md"
   },
   {
-    "name": "ZhongyangminzuUniversity",
+    "name": "中央民族大学",
     "file": "entities/T1/ZhongyangminzuUniversity.md"
   },
   {
-    "name": "ZurichUniversity",
+    "name": "苏黎世大学",
     "file": "entities/T1/ZurichUniversity.md"
   },
   {
-    "name": "bKaLuolaiNaUniversityChurchMountainCampus",
+    "name": "北卡罗来纳大学教堂山分校",
     "file": "entities/T1/bKaLuolaiNaUniversityChurchMountainCampus.md"
   },
   {
-    "name": "bListUniversity",
+    "name": "布里斯托大学",
     "file": "entities/T1/bListUniversity.md"
   },
   {
-    "name": "bMinghanUniversity",
+    "name": "伯明翰大学",
     "file": "entities/T1/bMinghanUniversity.md"
   },
   {
-    "name": "bSeadUniversity",
+    "name": "北海道大学",
     "file": "entities/T1/bSeadUniversity.md"
   },
   {
-    "name": "blUniversity",
+    "name": "布朗大学",
     "file": "entities/T1/blUniversity.md"
   },
   {
-    "name": "buldianColumbia",
+    "name": "不列颠哥伦比亚大学",
     "file": "entities/T1/buldianColumbia.md"
   },
   {
-    "name": "bxifnyzhouliUniversity",
+    "name": "宾夕法尼亚州立大学",
     "file": "entities/T1/bxifnyzhouliUniversity.md"
   },
   {
-    "name": "byinsalsUniversity",
+    "name": "布宜诺斯艾利斯大学",
     "file": "entities/T1/byinsalsUniversity.md"
   },
   {
-    "name": "chengjunHallUniversity",
+    "name": "成均馆大学",
     "file": "entities/T1/chengjunHallUniversity.md"
   },
   {
-    "name": "daierovTeligongUniversity",
+    "name": "代尔夫特理工大学",
     "file": "entities/T1/daierovTeligongUniversity.md"
   },
   {
-    "name": "deKessUniversityAostingCampus",
+    "name": "德克萨斯大学奥斯汀分校",
     "file": "entities/T1/deKessUniversityAostingCampus.md"
   },
   {
-    "name": "duiwaiEconomyTradeUniversity",
+    "name": "对外经济贸易大学",
     "file": "entities/T1/duiwaiEconomyTradeUniversity.md"
   },
   {
-    "name": "ehligongUniversity",
+    "name": "东华理工大学",
     "file": "entities/T1/ehligongUniversity.md"
   },
   {
-    "name": "gLasgUniversity",
+    "name": "格拉斯哥大学",
     "file": "entities/T1/gLasgUniversity.md"
   },
   {
-    "name": "gLuongUniversity",
+    "name": "格罗宁根大学",
     "file": "entities/T1/gLuongUniversity.md"
   },
   {
-    "name": "gbHagUniversity",
+    "name": "哥本哈根大学",
     "file": "entities/T1/gbHagUniversity.md"
   },
   {
-    "name": "hZhongnongyUniversity",
+    "name": "华中农业大学",
     "file": "entities/T1/hZhongnongyUniversity.md"
   },
   {
-    "name": "hanCountryScienceTechnologyInstitute",
+    "name": "韩国科学技术院",
     "file": "entities/T1/hanCountryScienceTechnologyInstitute.md"
   },
   {
-    "name": "hbdliUniversity",
+    "name": "华北电力大学",
     "file": "entities/T1/hbdliUniversity.md"
   },
   {
-    "name": "hefeiindustryUniversity",
+    "name": "合肥工业大学",
     "file": "entities/T1/hefeiindustryUniversity.md"
   },
   {
-    "name": "hnArchitectFanUniversity",
+    "name": "华南师范大学",
     "file": "entities/T1/hnArchitectFanUniversity.md"
   },
   {
-    "name": "hwUniversity",
+    "name": "华威大学",
     "file": "entities/T1/hwUniversity.md"
   },
   {
-    "name": "jdouUniversity",
+    "name": "京都大学",
     "file": "entities/T1/jdouUniversity.md"
   },
   {
-    "name": "kunslUniversity",
+    "name": "昆士兰大学",
     "file": "entities/T1/kunslUniversity.md"
   },
   {
-    "name": "ldUniversity",
+    "name": "莱顿大学",
     "file": "entities/T1/ldUniversity.md"
   },
   {
-    "name": "liaonUniversity",
+    "name": "辽宁大学",
     "file": "entities/T1/liaonUniversity.md"
   },
   {
-    "name": "luTedanYiLasmsUniversity",
+    "name": "鹿特丹伊拉斯姆斯大学",
     "file": "entities/T1/luTedanYiLasmsUniversity.md"
   },
   {
-    "name": "lwenUniversity",
+    "name": "鲁汶大学",
     "file": "entities/T1/lwenUniversity.md"
   },
   {
-    "name": "mNashUniversity",
+    "name": "莫纳什大学",
     "file": "entities/T1/mNashUniversity.md"
   },
   {
-    "name": "mjerUniversity",
+    "name": "麦吉尔大学",
     "file": "entities/T1/mjerUniversity.md"
   },
   {
-    "name": "munHeiUniversity",
+    "name": "慕尼黑大学",
     "file": "entities/T1/munHeiUniversity.md"
   },
   {
-    "name": "nAnpdUniversity",
+    "name": "南安普顿大学",
     "file": "entities/T1/nAnpdUniversity.md"
   },
   {
-    "name": "njArchitectFanUniversity",
+    "name": "南京师范大学",
     "file": "entities/T1/njArchitectFanUniversity.md"
   },
   {
-    "name": "njhangkongaerospaceUniversity",
+    "name": "南京航空航天大学",
     "file": "entities/T1/njhangkongaerospaceUniversity.md"
   },
   {
-    "name": "njnongyUniversity",
+    "name": "南京农业大学",
     "file": "entities/T1/njnongyUniversity.md"
   },
   {
-    "name": "njxinxiEngineeringUniversity",
+    "name": "南京信息工程大学",
     "file": "entities/T1/njxinxiEngineeringUniversity.md"
   },
   {
-    "name": "nyangligongUniversity",
+    "name": "南洋理工大学",
     "file": "entities/T1/nyangligongUniversity.md"
   },
   {
-    "name": "pduUniversity",
+    "name": "普渡大学",
     "file": "entities/T1/pduUniversity.md"
   },
   {
-    "name": "puxiangTechUniversity",
+    "name": "浦项科技大学",
     "file": "entities/T1/puxiangTechUniversity.md"
   },
   {
-    "name": "taiTheorygongUniversity",
+    "name": "太原理工大学",
     "file": "entities/T1/taiTheorygongUniversity.md"
   },
   {
-    "name": "taiwanUniversity",
+    "name": "台湾大学",
     "file": "entities/T1/taiwanUniversity.md"
   },
   {
-    "name": "wskxingUniversitymdXunCampus",
+    "name": "威斯康星大学麦迪逊分校",
     "file": "entities/T1/wskxingUniversitymdXunCampus.md"
   },
   {
-    "name": "wudeLezhiUniversity",
+    "name": "乌得勒支大学",
     "file": "entities/T1/wudeLezhiUniversity.md"
   },
   {
-    "name": "wupsLaUniversity",
+    "name": "乌普萨拉大学",
     "file": "entities/T1/wupsLaUniversity.md"
   },
   {
-    "name": "xbindustryUniversity",
+    "name": "西北工业大学",
     "file": "entities/T1/xbindustryUniversity.md"
   },
   {
-    "name": "xcangUniversity",
+    "name": "西藏大学",
     "file": "entities/T1/xcangUniversity.md"
   },
   {
-    "name": "xinUniversity",
+    "name": "悉尼大学",
     "file": "entities/T1/xinUniversity.md"
   },
   {
-    "name": "xnUniversity",
+    "name": "西南大学",
     "file": "entities/T1/xnUniversity.md"
   },
   {
-    "name": "xncaijUniversity",
+    "name": "西南财经大学",
     "file": "entities/T1/xncaijUniversity.md"
   },
   {
-    "name": "yanbianUniversity",
+    "name": "延边大学",
     "file": "entities/T1/yanbianUniversity.md"
   },
   {
-    "name": "yansUniversity",
+    "name": "延世大学",
     "file": "entities/T1/yansUniversity.md"
   },
   {
-    "name": "zuozhiyligongCollege",
+    "name": "佐治亚理工学院",
     "file": "entities/T1/zuozhiyligongCollege.md"
   }
 ]

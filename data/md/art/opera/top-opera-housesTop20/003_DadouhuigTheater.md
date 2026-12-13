@@ -1,6 +1,5 @@
 # 大都会歌剧院（Metropolitan Opera House）
 
-![大都会歌剧院](../images/003_大都会歌剧院.jpg)
 
 ## 简介
 

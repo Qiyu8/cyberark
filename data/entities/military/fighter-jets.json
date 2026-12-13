@@ -1,210 +1,206 @@
 [
   {
-    "name": "01-F-22-Raptor",
+    "name": "F-22猛禽（F-22 Raptor）",
     "file": "01-F-22-Raptor.md"
   },
   {
-    "name": "02-F-35-Lightning-II",
+    "name": "F-35闪电II（F-35 Lightning II）",
     "file": "02-F-35-Lightning-II.md"
   },
   {
-    "name": "03-Su-57",
+    "name": "苏-57（Sukhoi Su-57）",
     "file": "03-Su-57.md"
   },
   {
-    "name": "04-jian-20",
+    "name": "歼-20（Chengdu J-20）",
     "file": "04-jian-20.md"
   },
   {
-    "name": "05-F-15ying",
+    "name": "F-15鹰（F-15 Eagle）",
     "file": "05-F-15ying.md"
   },
   {
-    "name": "06-Su-35",
+    "name": "苏-35（Sukhoi Su-35）",
     "file": "06-Su-35.md"
   },
   {
-    "name": "07-taifengzhandouj",
+    "name": "台风战斗机（Eurofighter Typhoon）",
     "file": "07-taifengzhandouj.md"
   },
   {
-    "name": "08-zfengzhandouj",
+    "name": "阵风战斗机（Dassault Rafale）",
     "file": "08-zfengzhandouj.md"
   },
   {
-    "name": "09-Su-27cewei",
+    "name": "苏-27侧卫（Sukhoi Su-27）",
     "file": "09-Su-27cewei.md"
   },
   {
-    "name": "10-mg-29zhidian",
+    "name": "米格-29支点（Mikoyan MiG-29）",
     "file": "10-mg-29zhidian.md"
   },
   {
-    "name": "11-F-16zhansun",
+    "name": "F-16战隼（F-16 Fighting Falcon）",
     "file": "11-F-16zhansun.md"
   },
   {
-    "name": "12-F-A-18DaHuangfeng",
+    "name": "F/A-18大黄蜂（F/A-18 Hornet）",
     "file": "12-F-A-18DaHuangfeng.md"
   },
   {
-    "name": "13-F-A-18chaojiDaHuangfeng",
+    "name": "F/A-18超级大黄蜂（Boeing F/A-18E/F Super Hornet）",
     "file": "13-F-A-18chaojiDaHuangfeng.md"
   },
   {
-    "name": "14-jian-16",
+    "name": "歼-16（Shenyang J-16）",
     "file": "14-jian-16.md"
   },
   {
-    "name": "15-jian-10C",
+    "name": "歼-10C（Chengdu J-10C）",
     "file": "15-jian-10C.md"
   },
   {
-    "name": "16-kuangfengzhandouj",
+    "name": "狂风战斗机（Panavia Tornado）",
     "file": "16-kuangfengzhandouj.md"
   },
   {
-    "name": "17-sbyingshi",
+    "name": "萨博鹰狮（Saab JAS 39 Gripen）",
     "file": "17-sbyingshi.md"
   },
   {
-    "name": "18-Su-30MKI",
+    "name": "苏-30MKI（Sukhoi Su-30MKI）",
     "file": "18-Su-30MKI.md"
   },
   {
-    "name": "19-mg-31liehuquan",
+    "name": "米格-31猎狐犬（Mikoyan MiG-31）",
     "file": "19-mg-31liehuquan.md"
   },
   {
-    "name": "20-F-14xiongmao",
+    "name": "F-14雄猫（Grumman F-14 Tomcat）",
     "file": "20-F-14xiongmao.md"
   },
   {
-    "name": "21-huany2000",
+    "name": "幻影2000（Dassault Mirage 2000）",
     "file": "21-huany2000.md"
   },
   {
-    "name": "22-F-4guiguaiII",
+    "name": "F-4鬼怪II（McDonnell Douglas F-4 Phantom II）",
     "file": "22-F-4guiguaiII.md"
   },
   {
-    "name": "23-F-105Rayg",
+    "name": "F-105雷公（Republic F-105 Thunderchief）",
     "file": "23-F-105Rayg.md"
   },
   {
-    "name": "24-F-86pdao",
+    "name": "F-86佩刀（North American F-86 Sabre）",
     "file": "24-F-86pdao.md"
   },
   {
-    "name": "25-mg-21yuNest",
+    "name": "米格-21鱼窝（Mikoyan-Gurevich MiG-21）",
     "file": "25-mg-21yuNest.md"
   },
   {
-    "name": "26-Su-25wazu",
+    "name": "苏-25蛙足（Sukhoi Su-25）",
     "file": "26-Su-25wazu.md"
   },
   {
-    "name": "27-A-10RaydII",
+    "name": "A-10雷电II（Fairchild Republic A-10 Thunderbolt II）",
     "file": "27-A-10RaydII.md"
   },
   {
-    "name": "28-Su-34yazuishou",
+    "name": "苏-34鸭嘴兽（Sukhoi Su-34）",
     "file": "28-Su-34yazuishou.md"
   },
   {
-    "name": "29-huanyIII",
+    "name": "幻影III（Dassault Mirage III）",
     "file": "29-huanyIII.md"
   },
   {
-    "name": "30-F-111tutun",
+    "name": "F-111土豚（General Dynamics F-111 Aardvark）",
     "file": "30-F-111tutun.md"
   },
   {
-    "name": "31-B-2youling",
+    "name": "B-2幽灵（Northrop Grumman B-2 Spirit）",
     "file": "31-B-2youling.md"
   },
   {
-    "name": "32-jian-11B",
+    "name": "歼-11B（Shenyang J-11B）",
     "file": "32-jian-11B.md"
   },
   {
-    "name": "33-yingshiE-F",
+    "name": "鹰狮E/F（Saab Gripen E/F）",
     "file": "33-yingshiE-F.md"
   },
   {
-    "name": "34-KF-21lieying",
+    "name": "KF-21猎鹰（KAI KF-21 Boramae）",
     "file": "34-KF-21lieying.md"
   },
   {
-    "name": "35-TEJASguanghui",
+    "name": "TEJAS光辉（HAL Tejas）",
     "file": "35-TEJASguanghui.md"
   },
   {
-    "name": "36-taifengFGR4",
+    "name": "台风FGR4（Typhoon FGR4）",
     "file": "36-taifengFGR4.md"
   },
   {
-    "name": "37-F-15EXyingII",
+    "name": "F-15EX鹰II（Boeing F-15EX Eagle II）",
     "file": "37-F-15EXyingII.md"
   },
   {
-    "name": "38-FC-1-JF-17xiaolong",
+    "name": "FC-1/JF-17枭龙（CAC/PAC JF-17 Thunder）",
     "file": "38-FC-1-JF-17xiaolong.md"
   },
   {
-    "name": "39-mg-35zhidianF",
+    "name": "米格-35支点F（Mikoyan MiG-35）",
     "file": "39-mg-35zhidianF.md"
   },
   {
-    "name": "40-Su-57S",
+    "name": "苏-57S（Sukhoi Su-57S）",
     "file": "40-Su-57S.md"
   },
   {
-    "name": "41-F-15Cying",
+    "name": "F-15C鹰（Boeing F-15C Eagle）",
     "file": "41-F-15Cying.md"
   },
   {
-    "name": "42-jian-15",
+    "name": "歼-15（Shenyang J-15）",
     "file": "42-jian-15.md"
   },
   {
-    "name": "43-huanyF1",
+    "name": "幻影F1（Dassault Mirage F1）",
     "file": "43-huanyF1.md"
   },
   {
-    "name": "44-F-100chaojipdao",
+    "name": "F-100超级佩刀（North American F-100 Super Sabre）",
     "file": "44-F-100chaojipdao.md"
   },
   {
-    "name": "45-mg-25huBat",
+    "name": "米格-25狐蝠（Mikoyan-Gurevich MiG-25）",
     "file": "45-mg-25huBat.md"
   },
   {
-    "name": "46-SR-71Heiniao",
+    "name": "SR-71黑鸟（Lockheed SR-71 Blackbird）",
     "file": "46-SR-71Heiniao.md"
   },
   {
-    "name": "47-F-117yeying",
+    "name": "F-117夜鹰（Lockheed F-117 Nighthawk）",
     "file": "47-F-117yeying.md"
   },
   {
-    "name": "48-B-21tuxizhe",
+    "name": "B-21突袭者（Northrop Grumman B-21 Raider）",
     "file": "48-B-21tuxizhe.md"
   },
   {
-    "name": "49-X-47B",
+    "name": "X-47B（Northrop Grumman X-47B）",
     "file": "49-X-47B.md"
   },
   {
-    "name": "50-Su-47jdiao",
+    "name": "苏-47金雕（Sukhoi Su-47 Berkut）",
     "file": "50-Su-47jdiao.md"
   },
   {
-    "name": "51-YF-23HeiWidowfuII",
+    "name": "YF-23黑寡妇II（Northrop YF-23 Black Widow II）",
     "file": "51-YF-23HeiWidowfuII.md"
-  },
-  {
-    "name": "index",
-    "file": "index.md"
   }
 ]

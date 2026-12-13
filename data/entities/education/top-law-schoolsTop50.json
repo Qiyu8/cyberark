@@ -1,202 +1,202 @@
 [
   {
-    "name": "001_HarvardLawInstitute",
+    "name": "哈佛大学法学院",
     "file": "001_HarvardLawInstitute.md"
   },
   {
-    "name": "002_YaleLawInstitute",
+    "name": "耶鲁大学法学院",
     "file": "002_YaleLawInstitute.md"
   },
   {
-    "name": "003_StanfordLawInstitute",
+    "name": "斯坦福大学法学院",
     "file": "003_StanfordLawInstitute.md"
   },
   {
-    "name": "004_OxfordLawInstitute",
+    "name": "牛津大学法学院",
     "file": "004_OxfordLawInstitute.md"
   },
   {
-    "name": "005_CambridgeLawInstitute",
+    "name": "剑桥大学法学院",
     "file": "005_CambridgeLawInstitute.md"
   },
   {
-    "name": "006_ColumbiaLawInstitute",
+    "name": "哥伦比亚大学法学院",
     "file": "006_ColumbiaLawInstitute.md"
   },
   {
-    "name": "007_New-YorkUniversityLawInstitute",
+    "name": "纽约大学法学院",
     "file": "007_New-YorkUniversityLawInstitute.md"
   },
   {
-    "name": "008_UChicagoLawInstitute",
+    "name": "芝加哥大学法学院",
     "file": "008_UChicagoLawInstitute.md"
   },
   {
-    "name": "009_PennLawInstitute",
+    "name": "宾夕法尼亚大学法学院",
     "file": "009_PennLawInstitute.md"
   },
   {
-    "name": "010_MichiganUniversityLawInstitute",
+    "name": "密歇根大学法学院",
     "file": "010_MichiganUniversityLawInstitute.md"
   },
   {
-    "name": "011_LondonzhengzhiEconomicsInstituteLawInstitute",
+    "name": "伦敦政治经济学院法学院",
     "file": "011_LondonzhengzhiEconomicsInstituteLawInstitute.md"
   },
   {
-    "name": "012_ParisFirstUniversityxianxiancisobang",
+    "name": "巴黎第一大学先贤祠索邦",
     "file": "012_ParisFirstUniversityxianxiancisobang.md"
   },
   {
-    "name": "013_UofTLawInstitute",
+    "name": "多伦多大学法学院",
     "file": "013_UofTLawInstitute.md"
   },
   {
-    "name": "014_AustraliaNationalUniversityLawInstitute",
+    "name": "澳大利亚国立大学法学院",
     "file": "014_AustraliaNationalUniversityLawInstitute.md"
   },
   {
-    "name": "015_NUSLawInstitute",
+    "name": "新加坡国立大学法学院",
     "file": "015_NUSLawInstitute.md"
   },
   {
-    "name": "016_HKULawInstitute",
+    "name": "香港大学法学院",
     "file": "016_HKULawInstitute.md"
   },
   {
-    "name": "017_Peking-UniversityLawInstitute",
+    "name": "北京大学法学院",
     "file": "017_Peking-UniversityLawInstitute.md"
   },
   {
-    "name": "018_Tsinghua-UniversityLawInstitute",
+    "name": "清华大学法学院",
     "file": "018_Tsinghua-UniversityLawInstitute.md"
   },
   {
-    "name": "019_UTokyoLawInstitute",
+    "name": "东京大学法学院",
     "file": "019_UTokyoLawInstitute.md"
   },
   {
-    "name": "020_munHeiUniversityLawInstitute",
+    "name": "慕尼黑大学法学院",
     "file": "020_munHeiUniversityLawInstitute.md"
   },
   {
-    "name": "021_SeadeFortUniversityLawInstitute",
+    "name": "海德堡大学法学院",
     "file": "021_SeadeFortUniversityLawInstitute.md"
   },
   {
-    "name": "022_AmsTedanUniversityLawInstitute",
+    "name": "阿姆斯特丹大学法学院",
     "file": "022_AmsTedanUniversityLawInstitute.md"
   },
   {
-    "name": "023_SaintPaulUniversityLawInstitute",
+    "name": "圣保罗大学法学院",
     "file": "023_SaintPaulUniversityLawInstitute.md"
   },
   {
-    "name": "024_mjerUniversityLawInstitute",
+    "name": "麦吉尔大学法学院",
     "file": "024_mjerUniversityLawInstitute.md"
   },
   {
-    "name": "025_ldUniversityLawInstitute",
+    "name": "莱顿大学法学院",
     "file": "025_ldUniversityLawInstitute.md"
   },
   {
-    "name": "026_fjnyUniversityLawInstitute",
+    "name": "弗吉尼亚大学法学院",
     "file": "026_fjnyUniversityLawInstitute.md"
   },
   {
-    "name": "027_DuKeUniversityLawInstitute",
+    "name": "杜克大学法学院",
     "file": "027_DuKeUniversityLawInstitute.md"
   },
   {
-    "name": "028_NWUplzKeLawInstitute",
+    "name": "西北大学普利兹克法学院",
     "file": "028_NWUplzKeLawInstitute.md"
   },
   {
-    "name": "029_GeorgedunUniversityLawCenter",
+    "name": "乔治敦大学法律中心",
     "file": "029_GeorgedunUniversityLawCenter.md"
   },
   {
-    "name": "030_mdeLikpdsUniversityLawInstitute",
+    "name": "马德里康普顿斯大学法学院",
     "file": "030_mdeLikpdsUniversityLawInstitute.md"
   },
   {
-    "name": "031_SeoulUniversityLawInstitute",
+    "name": "首尔大学法学院",
     "file": "031_SeoulUniversityLawInstitute.md"
   },
   {
-    "name": "032_taiwanUniversityLawCollege",
+    "name": "台湾大学法律学院",
     "file": "032_taiwanUniversityLawCollege.md"
   },
   {
-    "name": "033_mengmaiUniversityLawInstitute",
+    "name": "孟买大学法学院",
     "file": "033_mengmaiUniversityLawInstitute.md"
   },
   {
-    "name": "034_wTewTesldeUniversityLawInstitute",
+    "name": "威特沃特斯兰德大学法学院",
     "file": "034_wTewTesldeUniversityLawInstitute.md"
   },
   {
-    "name": "035_JHUSAIS",
+    "name": "约翰霍普金斯大学SAIS",
     "file": "035_JHUSAIS.md"
   },
   {
-    "name": "036_msKeNationalUniversityLawInstitute",
+    "name": "莫斯科国立大学法学院",
     "file": "036_msKeNationalUniversityLawInstitute.md"
   },
   {
-    "name": "037_AdeldeUniversityLawInstitute",
+    "name": "阿德莱德大学法学院",
     "file": "037_AdeldeUniversityLawInstitute.md"
   },
   {
-    "name": "038_gTeUniversityLawInstitute",
+    "name": "根特大学法学院",
     "file": "038_gTeUniversityLawInstitute.md"
   },
   {
-    "name": "039_gtinggUniversityLawInstitute",
+    "name": "哥廷根大学法学院",
     "file": "039_gtinggUniversityLawInstitute.md"
   },
   {
-    "name": "040_flFortUniversityLawInstitute",
+    "name": "弗莱堡大学法学院",
     "file": "040_flFortUniversityLawInstitute.md"
   },
   {
-    "name": "041_LiangThirdUniversityLawInstitute",
+    "name": "里昂第三大学法学院",
     "file": "041_LiangThirdUniversityLawInstitute.md"
   },
   {
-    "name": "042_xinUniversityLawInstitute",
+    "name": "悉尼大学法学院",
     "file": "042_xinUniversityLawInstitute.md"
   },
   {
-    "name": "043_wyeNaUniversityLawInstitute",
+    "name": "维也纳大学法学院",
     "file": "043_wyeNaUniversityLawInstitute.md"
   },
   {
-    "name": "044_herxjUniversityLawInstitute",
+    "name": "赫尔辛基大学法学院",
     "file": "044_herxjUniversityLawInstitute.md"
   },
   {
-    "name": "045_LisbUniversityLawInstitute",
+    "name": "里斯本大学法学院",
     "file": "045_LisbUniversityLawInstitute.md"
   },
   {
-    "name": "046_Renmin-UniversityLawInstitute",
+    "name": "中国人民大学法学院",
     "file": "046_Renmin-UniversityLawInstitute.md"
   },
   {
-    "name": "047_Wuhan-UniversityLawInstitute",
+    "name": "武汉大学法学院",
     "file": "047_Wuhan-UniversityLawInstitute.md"
   },
   {
-    "name": "048_xnzhengfUniversity",
+    "name": "西南政法大学",
     "file": "048_xnzhengfUniversity.md"
   },
   {
-    "name": "049_MelbourneLawInstitute",
+    "name": "墨尔本大学法学院",
     "file": "049_MelbourneLawInstitute.md"
   },
   {
-    "name": "050_bsdUniversityLawInstitute",
+    "name": "波士顿大学法学院",
     "file": "050_bsdUniversityLawInstitute.md"
   }
 ]

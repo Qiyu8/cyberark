@@ -1,0 +1,122 @@
+[
+  {
+    "name": "故宫（Forbidden City）",
+    "file": "01_forbidden-city.md"
+  },
+  {
+    "name": "凡尔赛宫（Palace of Versailles）",
+    "file": "02_palace-of-versailles.md"
+  },
+  {
+    "name": "白金汉宫（Buckingham Palace）",
+    "file": "03_buckingham-palace.md"
+  },
+  {
+    "name": "布达拉宫（Potala Palace）",
+    "file": "04_potala-palace.md"
+  },
+  {
+    "name": "美泉宫（Schonbrunn Palace）",
+    "file": "05_schonbrunn-palace.md"
+  },
+  {
+    "name": "艾尔米塔什宫/冬宫（Winter Palace）",
+    "file": "06_winter-palace.md"
+  },
+  {
+    "name": "阿尔罕布拉宫（Alhambra）",
+    "file": "07_alhambra.md"
+  },
+  {
+    "name": "托普卡帕宫（Topkapi Palace）",
+    "file": "08_topkapi-palace.md"
+  },
+  {
+    "name": "枫丹白露宫（Palace of Fontainebleau）",
+    "file": "09_palace-of-fontainebleau.md"
+  },
+  {
+    "name": "彼得宫（Peterhof Palace）",
+    "file": "10_peterhof-palace.md"
+  },
+  {
+    "name": "香波堡（Chateau de Chambord）",
+    "file": "11_chateau-de-chambord.md"
+  },
+  {
+    "name": "霍夫堡宫（Hofburg Palace）",
+    "file": "12_hofburg-palace.md"
+  },
+  {
+    "name": "马德里王宫（Royal Palace of Madrid）",
+    "file": "13_royal-palace-of-madrid.md"
+  },
+  {
+    "name": "曼谷大皇宫（Grand Palace）",
+    "file": "14_grand-palace.md"
+  },
+  {
+    "name": "佩纳宫（Pena Palace）",
+    "file": "15_pena-palace.md"
+  },
+  {
+    "name": "布莱尼姆宫（Blenheim Palace）",
+    "file": "16_blenheim-palace.md"
+  },
+  {
+    "name": "叶卡捷琳娜宫（Catherine Palace）",
+    "file": "17_catherine-palace.md"
+  },
+  {
+    "name": "威斯敏斯特宫（Palace of Westminster）",
+    "file": "18_palace-of-westminster.md"
+  },
+  {
+    "name": "迈索尔王宫（Mysore Palace）",
+    "file": "19_mysore-palace.md"
+  },
+  {
+    "name": "景福宫（Gyeongbokgung Palace）",
+    "file": "20_gyeongbokgung-palace.md"
+  },
+  {
+    "name": "东京皇居（Tokyo Imperial Palace）",
+    "file": "21_tokyo-imperial-palace.md"
+  },
+  {
+    "name": "总督宫（Doge's Palace）",
+    "file": "22_doges-palace.md"
+  },
+  {
+    "name": "卡塞塔皇宫（Royal Palace of Caserta）",
+    "file": "23_royal-palace-of-caserta.md"
+  },
+  {
+    "name": "颐和园（Summer Palace）",
+    "file": "24_summer-palace.md"
+  },
+  {
+    "name": "克卢什宫（Queluz National Palace）",
+    "file": "25_queluz-national-palace.md"
+  },
+  {
+    "name": "琥珀堡（Amber Fort）",
+    "file": "26_amber-fort.md"
+  },
+  {
+    "name": "古列斯坦宫（Golestan Palace）",
+    "file": "27_golestan-palace.md"
+  },
+  {
+    "name": "乌代浦尔城市宫殿（City Palace Udaipur）",
+    "file": "28_city-palace-udaipur.md"
+  },
+  {
+    "name": "皇家马厩宫（Royal Palace of Stockholm）",
+    "file": "29_royal-palace-of-stockholm.md"
+  },
+  {
+    "name": "慕尼黑王宫（Munich Residenz）",
+    "file": "30_munich-residenz.md"
+  }
+]

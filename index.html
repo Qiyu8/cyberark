@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="赛博方舟（Cyber Ark）是 AI 时代的高质量数字文明资产典藏平台，收录全球艺术、科学、文学、历史等 14 大类高价值实体。">
+    <meta property="og:title" content="赛博方舟 | Cyber Ark - 人类顶级文明数字载体">
+    <meta property="og:description" content="典藏全球高价值文明资产，探索人类文明巅峰成果。">
+    <meta property="og:type" content="website">
     <title>赛博方舟 | Cyber Ark - 人类顶级文明数字载体</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,20 +75,20 @@
             <p class="hero-subtitle">优质文明资产愈发稀缺</p>
             <p class="hero-desc">
                 赛博方舟承载人类千年璀璨文明，<br>
-                收纳全球 <span class="highlight">14 大类</span> 高价值实体，<br>
+                收纳全球 <span class="highlight" id="heroCategoryCount">14</span> 大类高价值实体，<br>
                 告别冗余低质内容，探索人类文明巅峰成果。
             </p>
             <div class="hero-stats">
                 <div class="stat-item">
-                    <span class="stat-number">14</span>
+                    <span class="stat-number" id="statCategories">14</span>
                     <span class="stat-label">大类目</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number">12,531+</span>
+                    <span class="stat-number" id="statEntities">12,191</span>
                     <span class="stat-label">典藏实体</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number">206</span>
+                    <span class="stat-number" id="statRankings">189</span>
                     <span class="stat-label">榜单</span>
                 </div>
             </div>
@@ -168,20 +172,10 @@
             <h3>核心理念</h3>
             <ul>
                 <li>🌌 承载人类千年璀璨文明</li>
-                <li>📚 收纳全球 21 大类高价值实体</li>
+                <li>📚 收纳全球 <span id="aboutCategoryCount">14</span> 大类高价值实体</li>
                 <li>✨ 告别冗余低质内容</li>
                 <li>🚀 探索人类文明巅峰成果</li>
             </ul>
-        </div>
-    </div>
-
-    <!-- 模态框：实体详情 -->
-    <div class="modal" id="entityModal">
-        <div class="modal-content modal-large">
-            <span class="modal-close" onclick="closeModal('entityModal')">&times;</span>
-            <div id="entityDetailContent">
-                <!-- 实体详情内容将通过 JavaScript 动态生成 -->
-            </div>
         </div>
     </div>
 

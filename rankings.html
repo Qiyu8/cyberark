@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="赛博方舟分类榜单：浏览全球艺术、科学、文学、历史等领域的顶级榜单。">
     <title>榜单列表 - 赛博方舟</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,7 +169,7 @@
             <span style="font-size: 2.5rem;">${category.icon}</span>
             ${category.name}
         `;
-        document.getElementById('categoryDesc').textContent = `共 ${category.subcategoryCount} 个榜单，${category.entityCount.toLocaleString()} 个实体`;
+        document.getElementById('categoryDesc').textContent = `共 ${category.rankingCount || category.subcategoryCount} 个榜单，${category.entityCount.toLocaleString()} 个实体`;
         
         // 渲染榜单卡片
         const grid = document.getElementById('rankingsGrid');
@@ -233,26 +234,14 @@
     document.head.appendChild(style);
     
     // 页面加载完成后渲染
-    document.addEventListener('DOMContentLoaded', function() {
-        // 等待 script.js 的 loadNavTree 完成后再渲染
-        const checkData = setInterval(function() {
-            if (navTree && navTree.length > 0) {
-                clearInterval(checkData);
-                renderRankingsPage();
-            }
-        }, 100);
-        // 超时保护：3秒后如果还没数据就自己加载
-        setTimeout(function() {
-            clearInterval(checkData);
-            if (!navTree || navTree.length === 0) {
-                fetch('data/nav-tree.json')
-                    .then(r => r.json())
-                    .then(data => { navTree = data; renderRankingsPage(); })
-                    .catch(err => {
-                        document.getElementById('rankingsGrid').innerHTML = '<p style="color:#ff6b6b;text-align:center;">加载数据失败</p>';
-                    });
-            }
-        }, 3000);
+    document.addEventListener('DOMContentLoaded', async function() {
+        // 等待 script.js 的导航树加载完成，避免轮询
+        await (window.navTreeReady || Promise.resolve());
+        if (!navTree || navTree.length === 0) {
+            document.getElementById('rankingsGrid').innerHTML = '<p style="color:#ff6b6b;text-align:center;">加载数据失败</p>';
+            return;
+        }
+        renderRankingsPage();
     });
     </script>
 </body>

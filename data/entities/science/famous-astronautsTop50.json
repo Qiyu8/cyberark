@@ -1,202 +1,198 @@
 [
   {
-    "name": "001_Neil Armstrong",
+    "name": "Neil Armstrong",
     "file": "001_Neil Armstrong.md"
   },
   {
-    "name": "002_Yuri Gagarin",
+    "name": "Yuri Gagarin",
     "file": "002_Yuri Gagarin.md"
   },
   {
-    "name": "003_Valentina Tereshkova",
+    "name": "Valentina Tereshkova",
     "file": "003_Valentina Tereshkova.md"
   },
   {
-    "name": "004_Buzz Aldrin",
+    "name": "Buzz Aldrin",
     "file": "004_Buzz Aldrin.md"
   },
   {
-    "name": "005_Chris Hadfield",
+    "name": "Chris Hadfield",
     "file": "005_Chris Hadfield.md"
   },
   {
-    "name": "006_Sally Ride",
+    "name": "Sally Ride",
     "file": "006_Sally Ride.md"
   },
   {
-    "name": "007_John Glenn",
+    "name": "John Glenn",
     "file": "007_John Glenn.md"
   },
   {
-    "name": "008_Alexei Leonov",
+    "name": "Alexei Leonov",
     "file": "008_Alexei Leonov.md"
   },
   {
-    "name": "009_Yang Liwei",
+    "name": "Yang Liwei",
     "file": "009_Yang Liwei.md"
   },
   {
-    "name": "010_Alan Shepard",
+    "name": "Alan Shepard",
     "file": "010_Alan Shepard.md"
   },
   {
-    "name": "011_Michael Collins",
+    "name": "Michael Collins",
     "file": "011_Michael Collins.md"
   },
   {
-    "name": "012_Peggy Whitson",
+    "name": "Peggy Whitson",
     "file": "012_Peggy Whitson.md"
   },
   {
-    "name": "013_Scott Kelly",
+    "name": "Scott Kelly",
     "file": "013_Scott Kelly.md"
   },
   {
-    "name": "014_Sergei Krikalev",
+    "name": "Sergei Krikalev",
     "file": "014_Sergei Krikalev.md"
   },
   {
-    "name": "015_Liu Yang",
+    "name": "Liu Yang",
     "file": "015_Liu Yang.md"
   },
   {
-    "name": "016_Anatoly Solovyev",
+    "name": "Anatoly Solovyev",
     "file": "016_Anatoly Solovyev.md"
   },
   {
-    "name": "017_Satoshi Furukawa",
+    "name": "Satoshi Furukawa",
     "file": "017_Satoshi Furukawa.md"
   },
   {
-    "name": "018_Gus Grissom",
+    "name": "Gus Grissom",
     "file": "018_Gus Grissom.md"
   },
   {
-    "name": "019_Frank Rubio",
+    "name": "Frank Rubio",
     "file": "019_Frank Rubio.md"
   },
   {
-    "name": "020_Thomas Pesquet",
+    "name": "Thomas Pesquet",
     "file": "020_Thomas Pesquet.md"
   },
   {
-    "name": "021_Wang Yaping",
+    "name": "Wang Yaping",
     "file": "021_Wang Yaping.md"
   },
   {
-    "name": "022_Sunita Williams",
+    "name": "Sunita Williams",
     "file": "022_Sunita Williams.md"
   },
   {
-    "name": "023_Leroy Chiao",
+    "name": "Leroy Chiao",
     "file": "023_Leroy Chiao.md"
   },
   {
-    "name": "024_Ye Guangfu",
+    "name": "Ye Guangfu",
     "file": "024_Ye Guangfu.md"
   },
   {
-    "name": "025_Michael Lopez-Alegria",
+    "name": "Michael Lopez-Alegria",
     "file": "025_Michael Lopez-Alegria.md"
   },
   {
-    "name": "026_Andreas Mogensen",
+    "name": "Andreas Mogensen",
     "file": "026_Andreas Mogensen.md"
   },
   {
-    "name": "027_Mikhail Kornienko",
+    "name": "Mikhail Kornienko",
     "file": "027_Mikhail Kornienko.md"
   },
   {
-    "name": "028_Randy Bresnik",
+    "name": "Randy Bresnik",
     "file": "028_Randy Bresnik.md"
   },
   {
-    "name": "029_Zhai Zhigang",
+    "name": "Zhai Zhigang",
     "file": "029_Zhai Zhigang.md"
   },
   {
-    "name": "030_Fei Junlong",
+    "name": "Fei Junlong",
     "file": "030_Fei Junlong.md"
   },
   {
-    "name": "031_Nie Haisheng",
+    "name": "Nie Haisheng",
     "file": "031_Nie Haisheng.md"
   },
   {
-    "name": "032_Mark Kelly",
+    "name": "Mark Kelly",
     "file": "032_Mark Kelly.md"
   },
   {
-    "name": "033_Fred Haise",
+    "name": "Fred Haise",
     "file": "033_Fred Haise.md"
   },
   {
-    "name": "034_James Lovell",
+    "name": "James Lovell",
     "file": "034_James Lovell.md"
   },
   {
-    "name": "035_Alan Bean",
+    "name": "Alan Bean",
     "file": "035_Alan Bean.md"
   },
   {
-    "name": "036_Soichi Noguchi",
+    "name": "Soichi Noguchi",
     "file": "036_Soichi Noguchi.md"
   },
   {
-    "name": "037_Victor Glover",
+    "name": "Victor Glover",
     "file": "037_Victor Glover.md"
   },
   {
-    "name": "038_Chris Cassidy",
+    "name": "Chris Cassidy",
     "file": "038_Chris Cassidy.md"
   },
   {
-    "name": "039_Robert Behnken",
+    "name": "Robert Behnken",
     "file": "039_Robert Behnken.md"
   },
   {
-    "name": "040_Doug Hurley",
+    "name": "Doug Hurley",
     "file": "040_Doug Hurley.md"
   },
   {
-    "name": "041_Michael Hopkins",
+    "name": "Michael Hopkins",
     "file": "041_Michael Hopkins.md"
   },
   {
-    "name": "042_Shannon Walker",
+    "name": "Shannon Walker",
     "file": "042_Shannon Walker.md"
   },
   {
-    "name": "043_Thomas Marshburn",
+    "name": "Thomas Marshburn",
     "file": "043_Thomas Marshburn.md"
   },
   {
-    "name": "044_Kayla Barron",
+    "name": "Kayla Barron",
     "file": "044_Kayla Barron.md"
   },
   {
-    "name": "045_Jeremy Hansen",
+    "name": "Jeremy Hansen",
     "file": "045_Jeremy Hansen.md"
   },
   {
-    "name": "046_Rebecca Grubb",
+    "name": "Rebecca Grubb",
     "file": "046_Rebecca Grubb.md"
   },
   {
-    "name": "047_Jasmin Moghbeli",
+    "name": "Jasmin Moghbeli",
     "file": "047_Jasmin Moghbeli.md"
   },
   {
-    "name": "048_Andrey Babkov",
+    "name": "Andrey Babkov",
     "file": "048_Andrey Babkov.md"
   },
   {
-    "name": "049_Oleg Kononenko",
+    "name": "Oleg Kononenko",
     "file": "049_Oleg Kononenko.md"
-  },
-  {
-    "name": "INDEX",
-    "file": "INDEX.md"
   }
 ]

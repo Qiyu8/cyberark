@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Mayo Clinic",
+    "file": "001_Mayo Clinic.md"
+  },
+  {
+    "name": "Cleveland Clinic",
+    "file": "002_Cleveland Clinic.md"
+  },
+  {
+    "name": "Johns Hopkins Hospital",
+    "file": "003_Johns Hopkins Hospital.md"
+  },
+  {
+    "name": "Massachusetts General Hospital",
+    "file": "004_Massachusetts General Hospital.md"
+  },
+  {
+    "name": "Toronto General Hospital",
+    "file": "005_Toronto General Hospital.md"
+  },
+  {
+    "name": "Charité Berlin",
+    "file": "006_Charité Berlin.md"
+  },
+  {
+    "name": "Singapore General Hospital",
+    "file": "007_Singapore General Hospital.md"
+  },
+  {
+    "name": "Karolinska University Hospital",
+    "file": "008_Karolinska University Hospital.md"
+  },
+  {
+    "name": "Toronto Sick Children's Hospital",
+    "file": "009_Toronto Sick Children's Hospital.md"
+  },
+  {
+    "name": "Cedars-Sinai Medical Center",
+    "file": "010_Cedars-Sinai Medical Center.md"
+  },
+  {
+    "name": "NYU Langone Health",
+    "file": "011_NYU Langone Health.md"
+  },
+  {
+    "name": "Stanford Health Care",
+    "file": "012_Stanford Health Care.md"
+  },
+  {
+    "name": "Houston Methodist Hospital",
+    "file": "013_Houston Methodist Hospital.md"
+  },
+  {
+    "name": "Brigham and Women's Hospital",
+    "file": "014_Brigham and Women's Hospital.md"
+  },
+  {
+    "name": "UCLA Health",
+    "file": "015_UCLA Health.md"
+  },
+  {
+    "name": "University of Tokyo Hospital",
+    "file": "016_University of Tokyo Hospital.md"
+  },
+  {
+    "name": "Peking Union Medical College Hospital",
+    "file": "017_Peking Union Medical College Hospital.md"
+  },
+  {
+    "name": "Ospedale San Raffaele",
+    "file": "018_Ospedale San Raffaele.md"
+  },
+  {
+    "name": "Hospital Israelita Albert Einstein",
+    "file": "019_Hospital Israelita Albert Einstein.md"
+  },
+  {
+    "name": "Taipei Veterans General Hospital",
+    "file": "020_Taipei Veterans General Hospital.md"
+  },
+  {
+    "name": "Seoul National University Hospital",
+    "file": "021_Seoul National University Hospital.md"
+  },
+  {
+    "name": "Sydney Children's Hospital",
+    "file": "022_Sydney Children's Hospital.md"
+  },
+  {
+    "name": "Royal Melbourne Hospital",
+    "file": "023_Royal Melbourne Hospital.md"
+  },
+  {
+    "name": "Aga Khan University Hospital",
+    "file": "024_Aga Khan University Hospital.md"
+  },
+  {
+    "name": "Bumrungrad International Hospital",
+    "file": "025_Bumrungrad International Hospital.md"
+  },
+  {
+    "name": "Ramsay Sante",
+    "file": "026_Ramsay Sante.md"
+  },
+  {
+    "name": "Sheba Medical Center",
+    "file": "027_Sheba Medical Center.md"
+  },
+  {
+    "name": "Amsterdam UMC",
+    "file": "028_Amsterdam UMC.md"
+  },
+  {
+    "name": "Vienna General Hospital",
+    "file": "029_Vienna General Hospital.md"
+  },
+  {
+    "name": "Zurich University Hospital",
+    "file": "030_Zurich University Hospital.md"
+  },
+  {
+    "name": "King Faisal Specialist Hospital",
+    "file": "031_King Faisal Specialist Hospital.md"
+  },
+  {
+    "name": "Prince Court Medical Centre",
+    "file": "032_Prince Court Medical Centre.md"
+  },
+  {
+    "name": "Fortis Memorial Research Institute",
+    "file": "033_Fortis Memorial Research Institute.md"
+  },
+  {
+    "name": "Apollo Hospitals",
+    "file": "034_Apollo Hospitals.md"
+  },
+  {
+    "name": "Hamad Medical Corporation",
+    "file": "035_Hamad Medical Corporation.md"
+  },
+  {
+    "name": "Hospital de Clinicas de Porto Alegre",
+    "file": "036_Hospital de Clinicas de Porto Alegre.md"
+  },
+  {
+    "name": "Fudan University Zhongshan Hospital",
+    "file": "037_Fudan University Zhongshan Hospital.md"
+  },
+  {
+    "name": "West China Hospital",
+    "file": "038_West China Hospital.md"
+  },
+  {
+    "name": "AIIMS New Delhi",
+    "file": "039_AIIMS New Delhi.md"
+  },
+  {
+    "name": "Hospital Clinic de Barcelona",
+    "file": "040_Hospital Clinic de Barcelona.md"
+  },
+  {
+    "name": "Hadassah Medical Center",
+    "file": "041_Hadassah Medical Center.md"
+  },
+  {
+    "name": "UCL Hospital",
+    "file": "042_UCL Hospital.md"
+  },
+  {
+    "name": "Royal Marsden Hospital",
+    "file": "043_Royal Marsden Hospital.md"
+  },
+  {
+    "name": "Haukeland University Hospital",
+    "file": "044_Haukeland University Hospital.md"
+  },
+  {
+    "name": "UZ Leuven",
+    "file": "045_UZ Leuven.md"
+  },
+  {
+    "name": "Helsinki University Hospital",
+    "file": "046_Helsinki University Hospital.md"
+  },
+  {
+    "name": "Academic Medical Center",
+    "file": "047_Academic Medical Center.md"
+  },
+  {
+    "name": "Aichi Medical University Hospital",
+    "file": "048_Aichi Medical University Hospital.md"
+  },
+  {
+    "name": "Osaka University Hospital",
+    "file": "049_Osaka University Hospital.md"
+  },
+  {
+    "name": "National University Hospital Singapore",
+    "file": "050_National University Hospital Singapore.md"
+  }
+]

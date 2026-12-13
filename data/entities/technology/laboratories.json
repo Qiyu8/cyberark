@@ -1,86 +1,82 @@
 [
   {
-    "name": "001_CERN",
+    "name": "欧洲核子研究中心",
     "file": "top-laboratoriesTop20/001_CERN.md"
   },
   {
-    "name": "002_Bell_Labs",
+    "name": "贝尔实验室",
     "file": "top-laboratoriesTop20/002_Bell_Labs.md"
   },
   {
-    "name": "003_MIT_Computer_Science_and_Artificial_Intelligence_Laboratory",
+    "name": "MIT人工智能实验室",
     "file": "top-laboratoriesTop20/003_MIT_Computer_Science_and_Artificial_Intelligence_Laboratory.md"
   },
   {
-    "name": "004_Max_Planck_Institute",
+    "name": "马克斯·普朗克研究所",
     "file": "top-laboratoriesTop20/004_Max_Planck_Institute.md"
   },
   {
-    "name": "005_Google_DeepMind",
+    "name": "谷歌深度思考",
     "file": "top-laboratoriesTop20/005_Google_DeepMind.md"
   },
   {
-    "name": "006_Los_Alamos_National_Laboratory",
+    "name": "洛斯阿拉莫斯国家实验室",
     "file": "top-laboratoriesTop20/006_Los_Alamos_National_Laboratory.md"
   },
   {
-    "name": "007_Stanford_Artificial_Intelligence_Laboratory",
+    "name": "斯坦福AI实验室",
     "file": "top-laboratoriesTop20/007_Stanford_Artificial_Intelligence_Laboratory.md"
   },
   {
-    "name": "008_Broad_Institute",
+    "name": "博德研究所",
     "file": "top-laboratoriesTop20/008_Broad_Institute.md"
   },
   {
-    "name": "009_Jet_Propulsion_Laboratory",
+    "name": "喷气推进实验室",
     "file": "top-laboratoriesTop20/009_Jet_Propulsion_Laboratory.md"
   },
   {
-    "name": "010_IBM_Research",
+    "name": "IBM研究院",
     "file": "top-laboratoriesTop20/010_IBM_Research.md"
   },
   {
-    "name": "011_Argonne_National_Laboratory",
+    "name": "阿贡国家实验室",
     "file": "top-laboratoriesTop20/011_Argonne_National_Laboratory.md"
   },
   {
-    "name": "012_Scripps_Research_Institute",
+    "name": "斯克里普斯研究所",
     "file": "top-laboratoriesTop20/012_Scripps_Research_Institute.md"
   },
   {
-    "name": "013_OpenAI",
+    "name": "开放人工智能",
     "file": "top-laboratoriesTop20/013_OpenAI.md"
   },
   {
-    "name": "014_Riken",
+    "name": "理化学研究所",
     "file": "top-laboratoriesTop20/014_Riken.md"
   },
   {
-    "name": "015_National_Institute_of_Standards_and_Technology",
+    "name": "美国国家标准与技术研究院",
     "file": "top-laboratoriesTop20/015_National_Institute_of_Standards_and_Technology.md"
   },
   {
-    "name": "016_Howard_Hughes_Medical_Institute",
+    "name": "霍华德·休斯医学研究所",
     "file": "top-laboratoriesTop20/016_Howard_Hughes_Medical_Institute.md"
   },
   {
-    "name": "017_European_Molecular_Biology_Laboratory",
+    "name": "欧洲分子生物学实验室",
     "file": "top-laboratoriesTop20/017_European_Molecular_Biology_Laboratory.md"
   },
   {
-    "name": "018_Tsinghua_University_Laboratory",
+    "name": "清华大学实验室集群",
     "file": "top-laboratoriesTop20/018_Tsinghua_University_Laboratory.md"
   },
   {
-    "name": "019_INRIA",
+    "name": "法国国家信息与自动化研究所",
     "file": "top-laboratoriesTop20/019_INRIA.md"
   },
   {
-    "name": "020_Lawrence_Berkeley_National_Laboratory",
+    "name": "劳伦斯伯克利国家实验室",
     "file": "top-laboratoriesTop20/020_Lawrence_Berkeley_National_Laboratory.md"
-  },
-  {
-    "name": "index",
-    "file": "top-laboratoriesTop20/index.md"
   }
 ]

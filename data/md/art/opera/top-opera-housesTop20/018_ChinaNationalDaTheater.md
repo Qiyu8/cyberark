@@ -1,6 +1,5 @@
 # 中国国家大剧院（National Centre for the Performing Arts）
 
-![中国国家大剧院](../images/018_中国国家大剧院.jpg)
 
 ## 简介
 

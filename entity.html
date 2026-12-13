@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="赛博方舟典藏实体详情。">
     <title>实体详情 - 赛博方舟</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="vendor/marked.min.js"></script>
     <style>
         /* Markdown 渲染样式 */
         .md-content { color: #e0e0f6; line-height: 1.9; font-size: 16px; }
@@ -256,12 +257,8 @@
     let currentEntityIndex = -1;
     
     document.addEventListener('DOMContentLoaded', async function() {
-        // 等待全局 navTree 就绪
-        let waited = 0;
-        while ((!navTree || navTree.length === 0) && waited < 5000) {
-            await new Promise(r => setTimeout(r, 100));
-            waited += 100;
-        }
+        // 等待 script.js 的导航树加载完成，避免轮询
+        await (window.navTreeReady || Promise.resolve());
         if (!navTree || navTree.length === 0) {
             try {
                 const r = await fetch('data/nav-tree.json');
@@ -368,9 +365,6 @@
             const entityName = h1 ? h1.textContent : entityFile.replace('.md', '');
             document.title = `${entityName} - 赛博方舟`;
             document.getElementById('breadcrumbEntity').textContent = entityName;
-            
-            // 加载图片画廊
-            await loadEntityResources(catSlug, subSlug, entityFile);
             
             // 加载图片画廊
             await loadEntityResources(catSlug, subSlug, entityFile);
@@ -876,40 +870,10 @@
                         caption: img.caption || ''
                     }));
                     renderGallery();
-                    return;
                 }
             }
         } catch(e) {
-            console.log('resources.json 不存在，尝试自动扫描...');
-        }
-        
-        // 如果没有 resources.json，尝试自动扫描常见图片文件
-        await scanResourcesFolder(resourcesPath);
-    }
-    
-    async function scanResourcesFolder(resourcesPath) {
-        // 尝试加载可能的图片文件（1.jpg, 2.png 等）
-        const extensions = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-        const maxImages = 20;
-        
-        for (let i = 1; i <= maxImages; i++) {
-            for (const ext of extensions) {
-                const filename = `${i}.${ext}`;
-                const imgPath = `${resourcesPath}/${filename}`;
-                try {
-                    const probe = await fetch(imgPath, { method: 'HEAD' });
-                    if (probe.ok) {
-                        galleryImages.push({
-                            src: imgPath,
-                            caption: `图片 ${i}`
-                        });
-                    }
-                } catch(e) { /* 忽略 */ }
-            }
-        }
-        
-        if (galleryImages.length > 0) {
-            renderGallery();
+            console.error('加载 resources.json 失败:', e);
         }
     }
     
