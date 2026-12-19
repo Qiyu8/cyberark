@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>文明群岛 · 赛博方舟</title>
+    <link rel="icon" href="data:," />
+    <meta name="description" content="在文明群岛自由漫游，走近古老建筑，解开历史谜题，收集你的文明印记。" />
+    <link rel="stylesheet" href="world/world.css" />
+    <link rel="stylesheet" href="world/gallery.css" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="文明群岛三维场景"></canvas>
+    <div id="loading">正在驶向文明群岛…</div>
+    <div class="shade"></div>
+    <header>
+      <a class="brand" href="index.html" title="返回赛博方舟">
+        <svg viewBox="0 0 64 64" width="57" height="57" aria-hidden="true">
+          <circle cx="32" cy="32" r="26" fill="#102f47" stroke="#ffe2a1" stroke-width="1.6" />
+          <circle
+            cx="32"
+            cy="32"
+            r="21"
+            fill="none"
+            stroke="#c99953"
+            stroke-dasharray="1 4.28"
+            stroke-width="3"
+          />
+          <path fill="#eeab48" d="M13 13 32 23 51 13 41 32 51 51 32 41 13 51 23 32Z" />
+          <path fill="#fff1bc" d="M32 0 39 25 63 32 39 39 32 64 25 39 1 32 25 25Z" />
+          <path fill="#db923c" d="M32 1V32L25 25ZM63 32H32L39 25ZM32 63V32L39 39ZM1 32H32L25 39Z" />
+          <circle cx="32" cy="32" r="5.2" fill="#1d5166" stroke="#fff9da" stroke-width="2" />
+        </svg>
+        <div>文明群岛<small>CYBER ARK</small></div>
+      </a>
+      <nav aria-label="游戏功能">
+        <button id="map" title="群岛地图 (M)" aria-label="群岛地图"></button>
+        <button id="book" title="文明图鉴 (J)" aria-label="文明图鉴"></button>
+        <button id="sound" title="开启声音" aria-label="开启声音"></button>
+        <button id="help" title="操作说明" aria-label="操作说明"></button>
+      </nav>
+    </header>
+    <button id="quest" class="glass"></button>
+    <div id="district" class="glass">
+      <button id="explore" title="进入典藏展区"></button>
+      <button id="searchWorld" title="搜索全部典藏 (F)" aria-label="搜索全部典藏"></button>
+    </div>
+    <div id="stands"></div>
+    <div id="labels"></div>
+    <div id="location"></div>
+    <button id="radar" aria-label="查看群岛地图"><canvas width="288" height="288"></canvas></button>
+    <div id="hint" class="glass">
+      <span><kbd>W A S D</kbd> 移动</span><span><i id="mouse"></i> 拖动视角</span
+      ><span><kbd>Shift</kbd> 奔跑</span><span><kbd>E</kbd> 互动</span>
+    </div>
+    <div id="stick"><b></b></div>
+    <button id="action" hidden></button>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <button id="close" aria-label="关闭"></button>
+      <section id="content"></section>
+    </dialog>
+    <dialog id="reader" aria-labelledby="readerTitle">
+      <div class="reader-bar">
+        <span id="readerTitle">方舟原文</span>
+        <button id="readerBack" autofocus>返回</button>
+      </div>
+      <article id="article" tabindex="0" aria-live="polite"></article>
+    </dialog>
+    <dialog id="viewer" aria-label="查看大图">
+      <button data-dismiss aria-label="关闭大图" autofocus>×</button>
+      <button data-step="-1" aria-label="上一张">‹</button>
+      <figure>
+        <img alt="" />
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <button data-step="1" aria-label="下一张">›</button>
+    </dialog>
+    <script defer src="pathUtils.js"></script>
+    <script defer src="vendor/marked.min.js"></script>
+    <script type="module" src="world/game.js"></script>
+  </body>
+</html>

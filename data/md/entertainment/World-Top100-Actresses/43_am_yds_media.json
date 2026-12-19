@@ -2,94 +2,56 @@
   "name": "艾米·亚当斯",
   "nameEn": "Amy Adams",
   "title": "演员",
-  "avatar": "https://via.placeholder.com/400x500?text=艾米·亚当斯",
-  "coverImage": "resources/cover.jpg",
   "theme": {
     "primaryColor": "#c9a84c",
     "secondaryColor": "#8b0000",
     "accentColor": "#ffd700"
   },
-  "basicInfo": {
-    "birthDate": "1974年8月20日",
-    "birthPlace": "意大利维琴察",
-    "nationality": "美国/意大利",
-    "occupation": "演员",
-    "works": "《美国骗局》《Enchanted》《大麻烦》《夜行动物》",
-    "awards": "奥斯卡最佳女主角提名五次、金球奖最佳女主角两次",
-    "年份": "作品",
-    "备注": "|------",
-    "2007": "Enchanted",
-    "金球奖提名": "| 2012",
-    "皮尔斯": "|",
-    "美国骗局": "悉尼·普罗瑟罗",
-    "| 2018": "副省长"
-  },
+  "avatar": "../../../../world/plates/amy-adams.jpg",
+  "avatarCredit": "Sara Komatsu / WikiPortraits",
+  "avatarSource": "https://commons.wikimedia.org/wiki/File:Amy_Adams_at_the_2024_Toronto_International_Film_Festival._03_(cropped).jpg",
+  "avatarLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
   "gallery": [
     {
-      "url": "resources/photo_1.jpg",
-      "caption": "代表作品1",
-      "role": "角色名"
+      "year": 2007,
+      "caption": "魔法奇缘",
+      "role": "吉赛尔",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/h_enchanted_19751_79217891.jpeg?region=0,0,2048,878&width=1536",
+      "source": "https://movies.disney.com/enchanted",
+      "credit": "Disney"
     },
     {
-      "url": "resources/photo_2.jpg",
-      "caption": "代表作品2",
-      "role": "角色名"
-    }
-  ],
-  "timeline": [
-    {
-      "year": "待填写",
-      "title": "早年经历",
-      "description": "待填写描述"
+      "year": 2013,
+      "caption": "美国骗局",
+      "role": "西德尼·普罗瑟",
+      "url": "https://www.sonypictures.com/sites/default/files/banner-images/2024-05/americanhustle_banner_2572x1100.jpg",
+      "source": "https://www.sonypictures.com/movies/americanhustle",
+      "credit": "Sony Pictures"
     },
     {
-      "year": "待填写",
-      "title": "成名作品",
-      "description": "待填写描述"
-    },
-    {
-      "year": "待填写",
-      "title": "巅峰时期",
-      "description": "待填写描述"
+      "year": 2016,
+      "caption": "夜行动物",
+      "role": "苏珊·莫罗",
+      "url": "https://images.contentstack.io/v3/assets/blt223a4a92692ca457/blt881d3175586c308a/68a37a9f8ff3ef4f3a17d451/426_96_focusfeatures_nocturnalanimals_tomford_amyadams_jakegyllenhaal_michaelshannon_trailerteaser.jpg?branch=production&width=1200",
+      "source": "https://www.focusfeatures.com/nocturnalanimals",
+      "credit": "Focus Features"
     }
   ],
   "filmography": [
     {
-      "year": 2020,
-      "title": "作品名称",
-      "titleEn": "Work Title",
-      "role": "角色",
-      "rating": 9.0,
-      "awards": [
-        "奖项1",
-        "奖项2"
-      ]
-    }
-  ],
-  "quotes": [
-    "待填写经典语录1",
-    "待填写经典语录2",
-    "待填写经典语录3"
-  ],
-  "achievements": [
+      "year": 2007,
+      "title": "魔法奇缘",
+      "link": "https://movies.disney.com/enchanted"
+    },
     {
-      "title": "成就标题",
-      "description": "成就描述",
-      "icon": "🏆"
-    }
-  ],
-  "videos": [
+      "year": 2013,
+      "title": "美国骗局",
+      "link": "https://www.sonypictures.com/movies/americanhustle"
+    },
     {
-      "title": "视频标题",
-      "thumbnail": "resources/video_thumb.jpg",
-      "url": "https://www.youtube.com/watch?v=example"
+      "year": 2016,
+      "title": "夜行动物",
+      "link": "https://www.focusfeatures.com/nocturnalanimals"
     }
-  ],
-  "socialMedia": {
-    "instagram": "@username",
-    "twitter": "@username",
-    "imdb": "nm0000000"
-  },
-  "_note": "这是自动生成的模板，请根据实际情况填写完整信息",
-  "description": "![艾米·亚当斯](https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Amy_Adams_December_2018.jpg/440px-Amy_Adams_December_2018.jpg)"
+  ]
 }

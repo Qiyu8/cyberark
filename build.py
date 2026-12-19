@@ -40,6 +40,7 @@ TAXONOMY = os.path.join(DATA, 'taxonomy.json')
 FEATURED = os.path.join(DATA, 'featured.json')
 NAV = os.path.join(DATA, 'nav-tree.json')
 SEARCH = os.path.join(DATA, 'search-index.json')
+WORLD = os.path.join(DATA, 'world-catalog.json')
 REPORT = os.path.join(BASE, 'build-report.json')
 SITEMAP = os.path.join(BASE, 'sitemap.xml')
 
@@ -63,6 +64,7 @@ class Build:
         self.stale = []
         self.removed = collections.defaultdict(list)
         self._cache = {}
+        self._facts = {}
         self.taxonomy = self._load(TAXONOMY)
         self.categories = self.taxonomy['categories']
 
@@ -166,10 +168,18 @@ class Build:
                         if key and not set(key) <= set('-: '):
                             pairs[key] = value
         except OSError:
-            return '', (), ''
+            return '', (), '', []
         identity = tuple(sorted((k, v) for k, v in pairs.items() if k in IDENTITY_KEYS))
         digest = hashlib.md5(''.join(parts).encode('utf-8')).hexdigest()
-        return h1, identity, digest
+        facts = []
+        for key, value in pairs.items():
+            label = key.strip('* ')
+            value = value.strip('* ')
+            if (re.fullmatch(r'国家(?:/地区)?|国籍|地点|地区|所在地|作者|艺术家|画家|导演|作曲家|作家|诗人|歌手|演唱者|创始人|创立时间|发行年份|发行时间|出版年份|年份|年代|朝代|出生年份|出生地|出生日期|成立时间|建造年代|类型|体裁|风格|所属国家|所属领域|主要领域|总部|开发商|品牌|英文名|英文名称', label)
+                    and re.fullmatch(r'[^<>\[\]*|]{1,35}', value)
+                    and value not in ('未知', '不详', '无', '暂无', 'N/A', '-', '—')):
+                facts.append((label, value))
+        return h1, identity, digest, facts
 
     def display_name(self, h1, filename, ranking_name):
         fallback = self.clean_name(filename)
@@ -223,7 +233,8 @@ class Build:
             if resolved is None:
                 continue
             md_path = self._md_path(cat, sub, resolved)
-            h1, identity, digest = self.read_page_info(md_path)
+            h1, identity, digest, facts = self.read_page_info(md_path)
+            self._facts[cat, sub, resolved] = facts
             if self._is_overview(resolved, h1):
                 self.removed['overview'].append(f'{key}/{resolved}')
                 continue
@@ -326,9 +337,20 @@ class Build:
     # ---------- search ----------
     def build_search(self, nav):
         groups = collections.OrderedDict()
+        catalog = []
         for cat in nav:
             def add(sub_slug, sub_name, entries):
+                # One row per ranking membership, including homonyms and repeat appearances.
+                rows = []
+                catalog.append([cat['slug'], cat['name'], sub_slug, sub_name, rows])
                 for entry in entries:
+                    path = f"{cat['slug']}/{sub_slug}/{entry['file']}"
+                    key = hashlib.sha256(path.encode('utf-8')).hexdigest()[:16]
+                    facts = self._facts[cat['slug'], sub_slug, entry['file']]
+                    # Prefer a fact not already printed in the title.
+                    options = [pair for pair in facts if pair[1] not in entry['name']]
+                    fact = min(options, key=lambda pair: pair[0].startswith('英文'), default=None)
+                    rows.append([entry['name'], entry['file'], key, fact])
                     groups.setdefault(entry['name'], []).append({
                         'name': entry['name'],
                         'en': self.clean_name(entry['file']),
@@ -344,6 +366,7 @@ class Build:
                     child_sub = f'{sub["slug"]}/{child["slug"]}'
                     add(child_sub, child['name'],
                         self.normalize_ranking(cat['slug'], child_sub, child['name']))
+        self._write(WORLD, self._dump(catalog))
         index = []
         for name, rows in groups.items():
             row = rows[0]
