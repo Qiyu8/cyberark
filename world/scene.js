@@ -1,5 +1,30 @@
+import { buildInterior } from './interior.js'
+import { buildIndoorItems } from './indoor-items.js'
+import { buildTown, townStyle } from './rank-towns.js'
+import { buildValley, valleyHeight, riverX } from './town-valleys.js'
+import { createResidents } from './residents.js'
+import { buildLandscape, groundHeight } from './landtown.js'
+import { createWater } from './reflection.js'
+import { courtPlane, campusHeight, coastline } from './terraces.js'
+import {
+  ridges,
+  grow,
+  plantMaterial,
+  stoneFinish,
+  cloudShader,
+  noiseMap,
+  wind,
+  grass,
+  leaves,
+  flowers as blooms,
+  frond,
+} from './surfaces.js'
+import { explorer } from './explorer.js?v=relief1'
+import { airspace, flightController } from './flight.js'
+import { climates, skyline } from './island-climates.js'
 import * as T from '../vendor/three.module.min.js'
-import { SIZE, SHORE, onCampus, pathTo } from './districts.js'
+import { overview } from './overview.js?v=2'
+import { SIZE, SHORE, inGallery, onCampus, pathTo } from './districts.js?v=halls1'
 
 const PI = Math.PI,
   TAU = 2 * PI
@@ -11,11 +36,12 @@ const stone = 0xffebc6,
   red = 0xb83425
 const V = (...v) => new T.Vector3(...v)
 const cube = new T.BoxGeometry(),
-  sphere = new T.DodecahedronGeometry(1),
-  round = new T.IcosahedronGeometry(1, 1)
+  sphere = new T.DodecahedronGeometry(1)
 const oct = new T.OctahedronGeometry(),
   cylinders = new Map()
 const matte = new T.MeshStandardMaterial({ roughness: 0.93, flatShading: true })
+stoneFinish(matte)
+const foliage = new T.SphereGeometry(1, 8, 5)
 const staticObjects = new Map()
 let root, seed, obstacles
 function random() {
@@ -62,7 +88,7 @@ function seal(g, x, y, z, r) {
   }
 }
 // Flatten the static diorama into one draw call per primitive.
-function batch(scene) {
+function batch(scene, proxy = false) {
   root.updateMatrixWorld(true)
   root.traverse((o) => {
     if (!o.isMesh) return
@@ -71,12 +97,14 @@ function batch(scene) {
   })
   const terrain = group(0, 0, 0, scene)
   for (const [geo, objects] of staticObjects) {
-    const mesh = new T.InstancedMesh(geo, matte, objects.length)
+    const mesh = new T.InstancedMesh(geo, plantMaterial(geo) || matte, objects.length)
     objects.forEach((o, i) => {
       mesh.setMatrixAt(i, o.matrixWorld)
+      if (proxy) o.parent.userData.instances.push([mesh, i, o.matrixWorld.elements[13]])
       mesh.setColorAt(i, new T.Color(o.userData.color))
     })
-    mesh.receiveShadow = mesh.castShadow = true
+    mesh.receiveShadow = true
+    mesh.castShadow = geo !== grass && geo !== blooms
     terrain.add(mesh)
   }
   staticObjects.clear()
@@ -87,6 +115,23 @@ function column(g, x, z, h, r = 0.36, broken = false) {
   box(g, stone, x, 0.13, z, 3 * r, 0.26, 3 * r)
   cyl(g, ivory, x, 0.32, z, 1.2 * r, 1.34 * r, 0.18)
   cyl(g, stone, x, h / 2 + 0.14, z, r * 0.84, r, h - 0.45, 16)
+  if (h > 2.5 && r > 0.25) {
+    for (let i = 0; i < 16; i++) {
+      const a = (TAU * i) / 16
+      cyl(
+        g,
+        0xe0cba5,
+        x + Math.sin(a) * r * 0.896,
+        h / 2 + 0.14,
+        z + Math.cos(a) * r * 0.896,
+        0.023,
+        0.034,
+        h - 0.61,
+        5,
+      )
+    }
+    for (const y of [0.45, h - 0.36]) cyl(g, stone, x, y, z, r * 1.09, r * 1.07, 0.066, 24)
+  }
   if (!broken) {
     cyl(g, ivory, x, h - 0.13, z, r * 1.32, r * 0.85, 0.28)
     box(g, ivory, x, h + 0.06, z, 2.87 * r, 0.2, 2.87 * r)
@@ -121,6 +166,8 @@ function temple(g) {
   for (let i = -10; i <= 10; i++) box(top, 0xede0bc, i * 0.52, 5.08, 4.19, 0.23, 0.48, 0.15)
   box(top, ivory, 0, 5.38, 0, 11.55, 0.17, 8.85)
   for (let s of [-1, 1]) {
+    for (let j = -14; j <= 14; j++)
+      box(top, j % 3 ? 0xbf5930 : 0xdd7947, s * 2.84, 6.31, j * 0.3, 5.99, 0.1, 0.066, 0, 0, -s * 0.25)
     box(top, 0xb56643, s * 2.84, 6.15, 0, 5.97, 0.29, 8.64, 0, 0, -s * 0.25)
     box(top, ivory, s * 2.84, 6.15, 4.39, 6.02, 0.27, 0.35, 0, 0, -s * 0.25)
     rock(top, stone, s * 5.44, 5.82, 4.35, 0.19, 0.36, 0.19)
@@ -157,10 +204,38 @@ function palace(g, tiers = 2, n = 4) {
         g,
       )
       face.rotation.y = a
+      if (n === 4) {
+        const span = w * Math.sin(PI / n)
+        box(face, 0x17555b, 0, 2.22, 0.18, span * 1.6, 0.28, 0.24)
+        for (let k = -10; k <= 10; k++) {
+          const u = k / 10
+          box(face, k % 2 ? gold : 0x449c97, span * 0.71 * u, 2.22, 0.33, 0.123, 0.123, 0.07, 0, 0, PI / 4)
+        }
+        for (let k = -16; k <= 16; k++) {
+          const u = k / 16
+          beam(
+            face,
+            0xffbe41,
+            V(u * span * 1.18, 2.57, span * 0.43),
+            V(u * span * 0.52, 3.43, -span * 0.24),
+            0.053,
+          )
+        }
+      }
       for (let k = -2; k <= 2; k++) {
         const x = k * w * 0.36 * Math.sin(PI / n)
         cyl(face, red, x, 1.2, 0.14, 0.13, 0.15, 2.4)
         box(face, gold, x, 2.2, 0.14, 0.38, 0.26, 0.36)
+        if (k < 2 && n === 4) {
+          const center = x + w * 0.18 * Math.sin(PI / n)
+          const width = w * 0.22 * Math.sin(PI / n)
+          for (let l = -2; l <= 2; l++) {
+            box(face, 0xb3522d, center + l * width * 0.21, 1.45, 0.104, 0.034, 1.14, 0.034)
+            box(face, 0xb3522d, center, 1.45 + l * 0.21, 0.106, width, 0.033, 0.033)
+          }
+          box(face, 0x9e2822, center, 0.45, 0.094, width, 0.8, 0.055)
+          box(face, gold, center, 0.85, 0.14, width, 0.045, 0.06)
+        }
         if (k < 2)
           box(face, 0x432c30, x + w * 0.18 * Math.sin(PI / n), 1, 0.025, 0.22 * w * Math.sin(PI / n), 2, 0.1)
       }
@@ -249,7 +324,7 @@ function monument(model) {
     box(root, i % 2 ? ivory : stone, 0, 0.09 + i * 0.165, 1.32 - i * 0.4, 6.4 - i * 0.19, 0.18, 0.44)
   box(root, stone, 0, 0.48, -6.55, 13, 1.04, 11.6)
   for (const s of [-1, 1]) {
-    flag(3.38 * s, 1, model === 'temple' ? blue : red)
+    flag(3.38 * s, 1, climates[model].accent)
     const side = group(6 * s, 0, 2.25)
     side.rotation.y = -s * 0.54
     cyl(side, tan, 0, 0.14, 0, 1.58, 1.68, 0.28)
@@ -314,18 +389,53 @@ function monument(model) {
 function tree(x, z, h, kind) {
   const g = group(x, 0, z)
   g.scale.setScalar(h)
+  const dense = z < 20 && Math.abs(x) < 14
+  const gardenTree = z >= SHORE
   cyl(g, 0x845238, 0, 0.31, 0, 0.038, 0.069, 0.68, 7)
   if (kind === 'palm') {
     for (let j = 0; j < 10; j++) {
       const b = group(0, 0.61, 0, g)
       b.rotation.y = j * 2.41
+      if (dense || gardenTree) {
+        const branch = group(0.283, 0.062, 0, b)
+        branch.rotation.z = -1.72 + (j % 3) * 0.3
+        shape(branch, frond, j % 2 ? 0x9bb846 : 0x6f9b42, 0, 0, 0, 0.33, 0.7, 1, 0, -1.57)
+        continue
+      }
       rock(b, pick([0x72ad32, 0x437b28]), 0.21, 0.075, 0, 0.24, 0.04, 0.105, 0, 0, 0.4)
       rock(b, 0x65a02d, 0.51, 0.039, 0, 0.18, 0.028, 0.084, 0, 0, -0.63)
     }
   } else if (kind === 'cypress') {
+    const sprays = dense ? 37 : gardenTree ? 13 : 0
+    for (let i = 0; i < sprays; i++) {
+      const t = i / sprays,
+        a = i * 2.4,
+        r = 0.123 * (1 - t * t)
+      shape(
+        g,
+        leaves,
+        i % 2 ? 0x427d4a : 0x285f43,
+        r * Math.cos(a),
+        0.25 + t * 0.84,
+        r * Math.sin(a),
+        r + 0.087,
+        0.32 - t * 0.16,
+        1,
+        0,
+        1.57 - a,
+      )
+    }
     rock(g, 0x195843, 0, 0.51, 0, 0.151, 0.49, 0.153)
     rock(g, 0x337448, 0, 0.76, 0, 0.114, 0.36, 0.11)
   } else {
+    const tones =
+      kind === 'pink'
+        ? [0xe86086, 0xff98aa, 0xffc6c0, 0xffede0]
+        : kind === 'olive'
+          ? [0x376951, 0x618944, 0x96b656, 0xc5d576]
+          : kind === 'autumn'
+            ? [0x9c4332, 0xdc6230, 0xff9a31, 0xffcb57]
+            : [0x22664c, 0x35874a, 0x76af47, 0xb5d94e]
     for (let j = 0; j < 9; j++) {
       const a = j * 2.41,
         r = random() * 0.38
@@ -333,24 +443,106 @@ function tree(x, z, h, kind) {
         v = Math.cos(a) * r,
         d = 0.97 - r * 0.67 - random() * 0.14
       beam(g, 0x805333, V(0, 0.34, 0), V(u, d, v), 0.055)
-      rock(
-        g,
-        pick(kind === 'pink' ? [0xf37087, 0xffadac, 0xee6080] : [0x72a633, 0xa5bd36, 0x4e952f, 0x569731]),
-        u,
-        d,
-        v,
-        0.25,
-        0.219,
-        0.259,
-        0,
-        a,
-      )
+      if (gardenTree) {
+        shape(g, sphere, tones[0], u, d - 0.06, v, 0.218, 0.178, 0.21)
+        for (let k = 0; k < 4; k++) {
+          const b = k * 2.4 + a
+          shape(
+            g,
+            leaves,
+            tones[1 + (k % 3)],
+            u + 0.198 * Math.sin(b),
+            d + k * 0.034,
+            v + 0.198 * Math.cos(b),
+            0.44,
+            0.35,
+            1,
+            -0.24 * k,
+            b,
+          )
+        }
+        continue
+      }
+      if (dense) {
+        shape(g, foliage, tones[0], u, d - 0.045, v, 0.173, 0.12, 0.17)
+        for (let k = 0; k < 15; k++) {
+          const b = k * 2.4 + a,
+            t = k / 14,
+            r = 0.205 * Math.sin(0.37 + t * 2.6)
+          shape(
+            g,
+            leaves,
+            tones[Math.floor(t * 3.9)],
+            u + r * Math.sin(b),
+            d - 0.163 + t * 0.32,
+            v + r * Math.cos(b),
+            0.34,
+            0.275,
+            1,
+            0.97 - t * 1.93,
+            b,
+            0.27 * Math.sin(k),
+          )
+        }
+        continue
+      }
+      shape(g, sphere, tones[j % 2], u, d - 0.055, v, 0.248, 0.18, 0.246, 0, a)
+      for (let k = 0; k < 2; k++) {
+        const b = k * 2.4 + a
+        shape(
+          g,
+          foliage,
+          tones[1 + (k % 3)],
+          u + 0.161 * Math.sin(b),
+          d + k * 0.021,
+          v + 0.16 * Math.cos(b),
+          0.141,
+          0.109,
+          0.13,
+          0,
+          b,
+        )
+      }
     }
   }
 }
-function landscape(model) {
+// Keep ornaments inside existing roadside collision footprints.
+function avenueLight(model, x, z) {
+  const g = group(x, 0, z)
+  const c = climates[model].accent
+  box(g, stone, 0, 0.18, 0, 0.74, 0.36, 0.74)
+  box(g, c, 0, 1.49, 0, 0.16, 2.36, 0.16)
+  if (model === 'palace') {
+    box(g, gold, 0, 2.75, 0, 1.21, 0.13, 0.16)
+    for (const s of [-1, 1]) {
+      rock(g, red, s * 0.43, 2.31, 0, 0.29, 0.41, 0.29)
+      box(g, gold, s * 0.43, 1.88, 0, 0.1, 0.31, 0.1)
+    }
+  } else if (model === 'tower') {
+    box(g, c, 0, 2.42, 0, 1.12, 0.12, 0.12)
+    for (const s of [-1, 0, 1]) {
+      const y = s === 0 ? 2.97 : 2.53
+      box(g, c, s * 0.46, y - 0.13, 0, 0.12, 0.37, 0.12)
+      rock(g, ivory, s * 0.46, y + 0.19, 0, 0.22, 0.29, 0.22)
+      box(g, c, s * 0.46, y + 0.47, 0, 0.31, 0.09, 0.31)
+    }
+  } else {
+    box(g, gold, 0, 2.75, 0, 1.23, 0.15, 0.21)
+    box(g, c, 0, 2.06, 0, 1.02, 1.28, 0.13)
+    shape(g, oct, gold, 0, 2.06, 0, 0.32, 0.44, 0.19)
+    rock(g, gold, 0, 2.99, 0, 0.19, 0.25, 0.19)
+  }
+}
+function localTree(model, i) {
+  if (model === 'pyramid') return 'palm'
+  if (model === 'temple') return i % 4 === 1 ? 'cypress' : 'olive'
+  if (model === 'palace') return i % 4 === 2 ? 'cypress' : 'pink'
+  if (model === 'arena') return i % 3 ? 'cypress' : 'autumn'
+  return i % 4 === 0 ? 'autumn' : 'bush'
+}
+function landscape(model, miniature = false) {
   const egypt = model === 'pyramid',
-    green = egypt ? 0xeab967 : 0x8cbc45
+    { lawn: green, paving, flowers, sail: sailColor } = climates[model]
   // Main plateau and the narrow approach share the same walkable footprint.
   for (let [z, r] of [
     [-4, 15],
@@ -386,18 +578,7 @@ function landscape(model) {
     for (let j = 0; j < n; j++) {
       const x = (j - (n - 1) / 2) * 1.03 + mid + (i % 2) * 0.27
       if (Math.abs(x) > 2 && random() < 0.17) continue
-      box(
-        root,
-        pick([0xf5d697, 0xf7dbab, 0xeccc90, 0xf2cf95, 0xffe5ae]),
-        x,
-        0.004 + random() * 0.013,
-        z,
-        1.013,
-        0.061,
-        0.85,
-        0,
-        random() * 0.042,
-      )
+      box(root, pick(paving), x, 0.004 + random() * 0.013, z, 1.013, 0.061, 0.85, 0, random() * 0.042)
     }
     if (z > 5)
       for (let j = 0; j < 5; j++) {
@@ -413,21 +594,23 @@ function landscape(model) {
         )
       }
   }
+  const firstDecoration = root.children.length
   for (let s of [-1, 1]) {
     for (let j = 0; j < 11; j++) {
       const x = s * (7 + random() * 4),
         z = -11 + j
-      const style = egypt ? 'palm' : model === 'palace' && j % 3 === 0 ? 'pink' : j % 4 ? 'cypress' : 'bush'
+      const style = localTree(model, j)
       tree(x, z, 3 + random() * 4, style)
     }
     obstacles.push([s * 9, 2, 0.5])
-    tree(s * 9, 2, 4.6, egypt ? 'palm' : model === 'palace' ? 'pink' : 'bush')
+    tree(s * 9, 2, 4.6, localTree(model, 0))
     tree(s * 7.8, -0.9, 5.9, egypt ? 'palm' : 'cypress')
     for (let j = 0; j < 3; j++) {
       let x = s * (4.1 + j * 0.98),
         z = 6.5 + j * 1.57
       if (egypt) tree(x, z, 3 + j, 'palm')
-      else if (j === 1) tree(x * 1.49, z - 0.95, 4, model === 'palace' ? 'pink' : 'bush')
+      else if (j === 1) tree(x * 1.49, z - 0.95, 4, localTree(model, model === 'arena' ? 1 : 0))
+      else if (j === 2 && model !== 'temple') avenueLight(model, x, z)
       else column(root, x, z, j === 0 ? (s < 0 ? 1.47 : 0.7) : 3.8, 0.34, true)
       if (j !== 1) obstacles.push([x, z, 0.67])
       else obstacles.push([x * 1.49, z - 0.95, 0.43])
@@ -449,56 +632,59 @@ function landscape(model) {
       )
     }
   }
-  for (let i = 0; i < 1550; i++) {
+  for (let i = 0; i < (miniature ? 420 : 5100); i++) {
     const x = random() * 24 - 12,
       z = random() * 21 - 3
     if (
-      Math.abs(x) < 2.68 + 0.46 * Math.sin((z - 1) * 0.57) * Math.sign(x) ||
+      Math.abs(x) < 2.45 + 0.46 * Math.sin((z - 1) * 0.57) * Math.sign(x) ||
       (z < 5 && z > 1.5) ||
       (Math.hypot(x, z + 4) > 14.8 && Math.hypot(x, z - 8) > 7.5 && Math.hypot(x, z - 14) > 6.3)
     )
       continue
     const r = random()
-    if (r < 0.13) {
-      const size = random() * 0.44 + 0.17
-      rock(
+    if (miniature || (egypt && r > 0.15)) continue
+    const height = (0.19 + random() * 0.37) * (0.86 + 0.27 * Math.sin(x * 3 + z)) * (egypt ? 0.69 : 1)
+    const heading = random() * PI
+    for (let i = 0; i < 2; i++) {
+      shape(
         root,
-        pick(egypt ? [tan, stone] : [0x528b2c, 0x477e38, 0x6ba232]),
+        grass,
+        egypt ? 0xfad579 : 0xffffff,
         x,
-        0.12,
+        height * 0.47,
         z,
-        size,
-        size * 0.8,
-        size * 0.94,
+        height * 1.65,
+        height,
+        1,
+        0,
+        heading + (i * PI) / 2,
       )
-      if (!egypt)
-        for (let j = 0; j < 5; j++) {
-          const a = j * 2.4
-          rock(
-            root,
-            pick([0xfff7d6, 0xfb5d42, 0xffb317, 0xff6893]),
-            x + Math.sin(a) * size * 0.62,
-            0.12 + size * 0.62,
-            z + Math.cos(a) * size * 0.62,
-            0.073,
-            0.077,
-            0.081,
-          )
-        }
-    } else if (!egypt) {
-      const c = pick([0x538d26, 0x75ab3c, 0xb7ce40, 0xffdf52])
-      for (let j = -1; j <= 1; j++)
-        cyl(root, c, x + j * 0.055, 0.096, z, 0, 0.053, 0.17 + random() * 0.25, 4, 0, 0, -j * 0.39)
+    }
+    if (r < 0.21) {
+      const color = pick(flowers)
+      for (let i = 0; i < 2; i++)
+        shape(
+          root,
+          blooms,
+          color,
+          x,
+          height * 0.68,
+          z,
+          height * 1.38,
+          height * 1.45,
+          1,
+          0,
+          heading + (i * PI) / 2,
+        )
     }
   }
-  // Distant limestone headlands, offshore skerries and lateen sails.
-  for (let i = 0; i < 36; i++) {
-    let a = i * 2.4,
-      d = 49 + random() * 56,
-      h = 2 + random() * 10
-    if (d * Math.cos(a) > 17) continue
-    rock(root, 0x719194, d * Math.sin(a), -3, d * Math.cos(a), 6 + random() * 13, h, 9, 0, a)
+  // Seat plants and roadside details on the same surface the player walks on.
+  if (miniature) return
+  for (let i = firstDecoration; i < root.children.length; i++) {
+    const pos = root.children[i].position
+    pos.y += groundHeight(model, pos.x, pos.z)
   }
+  skyline(model, { group, box, rock, cyl, beam, V })
   for (let i = 0; i < 17; i++) {
     const a = i * 2.4,
       x = 30 * Math.sin(a),
@@ -510,128 +696,64 @@ function landscape(model) {
       cyl(boat, 0x783c1e, 0, 0, 0, 1.15, 0.74, 0.44, 8).scale.z = 0.5
       cyl(boat, tan, 0, 1.48, 0, 0.036, 0.048, 3)
       for (let s of [-1, 1]) {
-        const sail = cyl(boat, s < 0 ? ivory : 0xffbd67, 0.52 * s, 1.28, 0, 0, 0.71, 2.17, 3, 0, 0, s * 0.28)
+        const sail = cyl(boat, s < 0 ? ivory : sailColor, 0.52 * s, 1.28, 0, 0, 0.71, 2.17, 3, 0, 0, s * 0.28)
         sail.scale.z = 0.085
       }
     } else {
-      rock(root, tan, x, -1.7, z, 3, 1.64, 2.9)
-      tree(x, z, 2.6, egypt ? 'palm' : 'cypress')
+      for (let j = 0; j < 5; j++) {
+        const radius = 0.5 + random() * 1.2
+        rock(
+          root,
+          j % 2 ? tan : 0x9c826a,
+          x + Math.sin(j) * 1.33,
+          -1.91,
+          z + Math.cos(j) * 1.52,
+          radius,
+          radius * 0.87,
+          radius * 0.91,
+          0,
+          j,
+        )
+      }
     }
   }
 }
-function explorer(scene) {
-  const player = group(0, 0, 0, scene),
-    body = group(0, 0, 0, player)
-  const limbs = []
-  for (let s of [-1, 1]) {
-    const leg = group(0.135 * s, 0.56, 0, player),
-      arm = group(0.325 * s, 0.998, 0, body)
-    limbs.push({ leg, arm, s })
-    cyl(leg, 0x263e55, 0, -0.19, 0, 0.123, 0.094, 0.37, 8)
-    box(leg, 0x553322, 0, -0.403, -0.045, 0.206, 0.245, 0.31)
-    box(leg, 0x2b2523, 0, -0.52, -0.045, 0.214, 0.055, 0.32)
-    cyl(leg, tan, 0, -0.322, 0, 0.119, 0.113, 0.06)
-    cyl(arm, ivory, 0, -0.14, 0, 0.109, 0.093, 0.37, 8)
-    rock(arm, 0xc57843, 0, -0.389, 0, 0.098, 0.123, 0.11)
-    arm.rotation.z = 0.17 * s
-  }
-  cyl(body, 0x215269, 0, 0.78, 0, 0.27, 0.326, 0.59, 9)
-  cyl(body, 0x633821, 0, 0.688, 0, 0.3, 0.32, 0.094)
-  rock(body, 0xe99d64, 0, 1.36, 0, 0.31, 0.34, 0.29)
-  rock(body, 0x422921, 0, 1.41, 0.068, 0.337, 0.338, 0.279)
-  for (let s of [-1, 1]) {
-    rock(body, 0x362822, s * 0.119, 1.37, -0.27, 0.036, 0.054, 0.028)
-    rock(body, 0x512a1c, s * 0.262, 1.37, -0.125, 0.067, 0.15, 0.07)
-  }
-  cyl(body, 0xca271b, 0, 1.085, 0, 0.292, 0.343, 0.17)
-  const scarf = box(body, 0xf63d23, -0.416, 0.927, 0.319, 0.205, 0.71, 0.052, -0.34, 0.29, -0.53)
-  box(body, 0x743815, 0, 0.829, 0.322, 0.476, 0.568, 0.26)
-  box(body, 0xb05f28, 0, 0.784, 0.36, 0.446, 0.397, 0.253)
-  box(body, 0xe89946, 0, 0.911, 0.483, 0.443, 0.163, 0.062)
-  box(body, gold, 0, 0.842, 0.52, 0.077, 0.088, 0.04)
-  cyl(body, 0xffdda0, 0, 1.115, 0.326, 0.088, 0.088, 0.59, 12, 0, 0, PI / 2)
-  for (let s of [-1, 1]) cyl(body, 0x6a3727, 0.181 * s, 1.115, 0.326, 0.094, 0.094, 0.048, 12, 0, 0, PI / 2)
-  cyl(body, 0xe2a356, 0, 1.578, 0, 0.522, 0.56, 0.063, 24)
-  cyl(body, 0xffca74, 0, 1.711, 0, 0.281, 0.384, 0.26, 16)
-  cyl(body, 0x763c22, 0, 1.647, 0, 0.369, 0.389, 0.071, 16)
-  rock(body, 0xef4224, -0.29, 1.823, 0.153, 0.067, 0.215, 0.071, 0, 0, 0.55)
-  player.traverse((o) => {
-    if (!o.isMesh) return
-    o.material = new T.MeshStandardMaterial({ flatShading: true, color: o.userData.color })
-    o.castShadow = true
-  })
-  const contact = new T.Mesh(
-    new T.CircleGeometry(0.42, 24),
-    new T.MeshBasicMaterial({ color: 0x492400, transparent: true, opacity: 0.19 }),
-  )
-  contact.rotation.x = -PI / 2
-  contact.position.y = 0.004
-  player.add(contact)
-  return {
-    player,
-    animate(t, step, moving) {
-      body.position.y = moving ? 0.052 * Math.abs(Math.sin(step)) : Math.sin(t * 2.6) * 0.014
-      scarf.rotation.x = -0.34 + Math.sin(t * 5) * 0.125 - (moving ? 0.32 : 0)
-      for (const { leg, arm, s } of limbs) {
-        leg.rotation.x = moving ? s * Math.sin(step) * 0.69 : 0
-        arm.rotation.x = -leg.rotation.x * 0.74
-      }
-    },
-  }
-}
-
-function environment(scene) {
+function environment(scene, renderer) {
+  const horizon = { value: new T.Color() },
+    zenith = { value: new T.Color() },
+    ocean = { value: new T.Color() }
   const sky = new T.Mesh(
-    new T.SphereGeometry(210, 40, 24),
+    new T.SphereGeometry(820, 40, 24),
     new T.ShaderMaterial({
+      uniforms: { horizon, zenith, grit: { value: noiseMap() }, time: wind },
       side: T.BackSide,
       depthWrite: false,
       vertexShader:
         'varying vec3 dir; void main(){dir=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: `varying vec3 dir; void main(){
+      fragmentShader:
+        cloudShader +
+        `uniform vec3 horizon,zenith; varying vec3 dir; void main(){
       float h=clamp(normalize(dir).y*2.35,0.,1.);
-      vec3 c=mix(vec3(.86,.965,.984),vec3(.135,.626,.922),pow(h,.58));
+      vec3 c=mix(horizon,zenith,pow(h,.58));
+      vec3 ray=normalize(dir);
+      c=skyClouds(c,ray);
+      float glow=max(dot(ray,normalize(vec3(-.52,.37,-1.))),0.);
+      c+=vec3(1.,.78,.46)*(.28*pow(glow,12.)+.52*pow(glow,104.)+.7*smoothstep(.9975,.998,glow));
       gl_FragColor=vec4(c,1.);
     }`,
     }),
   )
   scene.add(sky)
   const clock = { value: 0 }
-  const sea = new T.Mesh(
-    new T.PlaneGeometry(370, 370),
-    new T.ShaderMaterial({
-      uniforms: { time: clock },
-      vertexShader:
-        'varying vec3 p;void main(){p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',
-      fragmentShader: `varying vec3 p;uniform float time;
-      void main(){
-        vec2 q=p.xz;
-        float d=min(length(q+vec2(0.,4.))-15.,min(length(q-vec2(0.,8.))-7.7,length(q-vec2(0.,14.))-6.6));
-        float w=sin(q.y*4.+sin(q.x*2.+time)+time)+sin(q.y*9.+q.x+time);
-        vec3 c=mix(vec3(.17,.89,.81),vec3(.04,.51,.76),smoothstep(0.,19.,d));
-        c+=.045*w+.45*smoothstep(1.75,2.,w);
-        c=mix(c,vec3(.92,1.,1.),1.-smoothstep(.02,.16,abs(d-1.3+.14*w)));
-        gl_FragColor=vec4(mix(c,vec3(.76,.92,.98),smoothstep(27.,104.,distance(cameraPosition,p))),1.);
-      }`,
-    }),
+  const water = createWater(scene, renderer, horizon, ocean, clock)
+  const motes = new T.InstancedMesh(
+    new T.SphereGeometry(1, 6, 4),
+    new T.MeshBasicMaterial({ color: 0xffefac, transparent: true, opacity: 0.82 }),
+    110,
   )
-  sea.rotation.x = -PI / 2
-  sea.position.y = -1.78
-  scene.add(sea)
-  const clouds = group(0, 0, 0, scene),
-    white = new T.MeshBasicMaterial({ color: 0xfffefa })
-  seed = 714
-  for (let i = 0; i < 25; i++) {
-    const a = i * 2.4,
-      g = group(69 * Math.sin(a), 9 + random() * 14, 69 * Math.cos(a), clouds)
-    g.rotation.y = a
-    for (let j = -3; j <= 3; j++) {
-      const o = new T.Mesh(round, white)
-      o.position.set(j * 2, random(), random())
-      o.scale.set(3.4, (4 - Math.abs(j)) * (0.45 + random() * 0.85), 3)
-      g.add(o)
-    }
-  }
+  motes.frustumCulled = false
+  scene.add(motes)
+  const motion = new T.Object3D()
   const birds = []
   for (let i = 0; i < 9; i++) {
     const b = group(0, 0, 0, scene)
@@ -643,21 +765,63 @@ function environment(scene) {
     }
     birds.push(b)
   }
-  return (t, p) => {
-    sky.position.copy(p)
-    clouds.position.copy(p)
-    sea.position.set(p.x, -1.78, p.z)
-    clock.value = t
-    clouds.rotation.y = 0.002 * t
-    birds.forEach((b, i) => {
-      const a = t * 0.077 + i * 4.73
-      b.position.set(p.x + 24 * Math.sin(a), 7.9 + (i % 4) + Math.sin(t * 0.6 + i), p.z + 22 * Math.cos(a))
-      b.children.forEach((wing, j) => (wing.rotation.z = (j ? 1 : -1) * (0.22 + 0.28 * Math.sin(t * 4 + i))))
-    })
+  // These custom shaders write display-space RGB directly.
+  function setClimate(theme) {
+    horizon.value.setHex(theme.horizon, T.LinearSRGBColorSpace)
+    zenith.value.setHex(theme.sky, T.LinearSRGBColorSpace)
+    ocean.value.setHex(theme.sea, T.LinearSRGBColorSpace)
+    scene.fog.color.setHex(theme.horizon)
+    motes.material.color.setHex(theme.flowers[1])
+  }
+  return {
+    setClimate,
+    update(t, p, camera, region) {
+      sky.position.copy(camera.position)
+      clock.value = wind.value = t
+      for (let i = 0; i < motes.count; i++) {
+        const u = i * 2.41
+        motion.position.set(
+          p.x + Math.sin(u) * 12 + Math.sin(t * 0.81 + u) * 2,
+          (((i * 7.3 - t * 0.46) % 9) + 9) % 9,
+          p.z + Math.cos(u) * 11 + Math.cos(t * 0.72 + u) * 1.7,
+        )
+        motion.rotation.set(t + u, 2 * u, t * 1.3 + u)
+        motion.scale.set(0.024, 0.049, 0.009)
+        motion.updateMatrix()
+        motes.setMatrixAt(i, motion.matrix)
+      }
+      motes.instanceMatrix.needsUpdate = true
+      birds.forEach((b, i) => {
+        const a = t * 0.077 + i * 4.73
+        b.position.set(p.x + 24 * Math.sin(a), 7.9 + (i % 4) + Math.sin(t * 0.6 + i), p.z + 22 * Math.cos(a))
+        b.children.forEach(
+          (wing, j) => (wing.rotation.z = (j ? 1 : -1) * (0.22 + 0.28 * Math.sin(t * 4 + i))),
+        )
+      })
+      water.update(camera, p, region)
+    },
+  }
+}
+
+function miniature(scene, model) {
+  const saved = { root, obstacles, seed }
+  try {
+    root = new T.Group()
+    obstacles = []
+    seed = 47
+    landscape(model, true)
+    monument(model)
+    return batch(scene)
+  } finally {
+    root = saved.root
+    obstacles = saved.obstacles
+    seed = saved.seed
   }
 }
 
 export function createScene(canvas) {
+  grow()
+  let chart
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: true,
@@ -667,18 +831,19 @@ export function createScene(canvas) {
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFSoftShadowMap
   const scene = new T.Scene(),
-    camera = new T.PerspectiveCamera(52, 1, 0.08, 350)
+    camera = new T.PerspectiveCamera(52, 1, 0.08, 1400)
   scene.background = new T.Color(0xcbe7fa)
   scene.fog = new T.FogExp2(0xc5e8f8, 0.018)
-  const sun = new T.DirectionalLight(0xffebce, 2.27)
+  const sun = new T.DirectionalLight(0xffeacc, 2.51)
   sun.position.set(-18, 25, 12)
   sun.castShadow = true
   Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 0.4, far: 72 })
   sun.shadow.mapSize.set(2048, 2048)
   sun.shadow.normalBias = 0.027
   sun.shadow.bias = -0.00025
-  scene.add(sun, new T.HemisphereLight(0xfffaff, 0xecd7c8, 1.72))
-  const weather = environment(scene),
+  scene.add(sun, new T.HemisphereLight(0xe2f2ff, 0xc6a389, 1.39))
+  const flight = flightController(),
+    weather = environment(scene, renderer),
     { player, animate } = explorer(scene)
   const jewel = group(0, 0, 0, scene)
   const crystal = new T.Mesh(
@@ -701,7 +866,10 @@ export function createScene(canvas) {
   }
   const ray = new T.Raycaster(),
     ground = new T.Plane(V(0, 1, 0), 0)
-  let terrain,
+  let hills,
+    coast,
+    town,
+    terrain,
     step = 0,
     heading = 0,
     pitch = 0.084,
@@ -727,7 +895,29 @@ export function createScene(canvas) {
   window.addEventListener('resize', resize)
   let region, style, lastX, lastZ
   const loaded = new Map()
-  function release({ ground, gate }) {
+  const surveyCamera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 1200)
+  let overviewMode = false,
+    aerialPitch = 0,
+    distant
+  const beacon = new T.Mesh(
+    new T.RingGeometry(4, 6, 40),
+    new T.MeshBasicMaterial({ color: 0xffd134, depthTest: false, fog: false }),
+  )
+  beacon.rotation.x = -PI / 2
+  beacon.renderOrder = 500
+  scene.add(beacon)
+  const residents = [],
+    far = new Map()
+  function showProxy(c, visible) {
+    for (const [mesh, i, y] of far.get(c)) {
+      mesh.instanceMatrix.array[i * 16 + 13] = visible ? y : -45
+      mesh.instanceMatrix.needsUpdate = true
+    }
+  }
+  function release({ ground, gate, buildings, valley, locals }) {
+    buildings.dispose()
+    valley.dispose()
+    locals?.dispose()
     for (const obj of [ground, gate]) {
       obj.children.forEach((child) => {
         if (child.isInstancedMesh) child.dispose()
@@ -744,32 +934,107 @@ export function createScene(canvas) {
     if (!region || (Math.abs(lastX - p.x) < 7 && Math.abs(lastZ - p.z) < 7)) return
     lastX = p.x
     lastZ = p.z
-    const desired = new Set(region.near(p.x, p.z, 67))
+    const desired = new Set(region.near(p.x, p.z, 41))
     for (const [c, obj] of loaded)
       if (!desired.has(c)) {
         release(obj)
+        showProxy(c, true)
         loaded.delete(c)
       }
     for (const c of desired)
       if (!loaded.has(c)) {
-        garden(c, style)
-        const ground = batch(scene)
-        gateway(c, style)
+        showProxy(c, false)
+        const buildings = buildTown(c, style),
+          valley = buildValley(c, style)
+        const ground = new T.Group()
+        scene.add(ground)
+        ground.add(buildings.group, valley.group)
+        if (c.group) gateway(c, style)
         const gate = batch(scene)
         if (c.group) addSign(gate, c)
-        loaded.set(c, { ground, gate })
+        const slope = courtPlane(c)
+        for (const piece of [ground, gate]) {
+          piece.matrixAutoUpdate = false
+          piece.matrix.copy(slope)
+          piece.matrixWorldNeedsUpdate = true
+        }
+        loaded.set(c, { ground, gate, buildings, valley })
       }
-    terrain.visible = p.z < 132 && Math.abs(p.x) < 105
-    sun.target.position.set(p.x, 0, p.z)
-    sun.position.set(p.x - 18, 25, p.z + 12)
+    town.group.visible = terrain.visible = p.z < 132 && Math.abs(p.x) < 105
+    const elevation = campusHeight(region, p.x, p.z)
+    sun.target.position.set(p.x, elevation, p.z)
+    sun.position.set(p.x - 18, elevation + 25, p.z + 12)
   }
   scene.add(sun.target)
+  let room = null
+  function closeRoom() {
+    if (!room) return
+    scene.add(player, marker)
+    room.shell.dispose()
+    room.details.dispose()
+    room.pieces.children.forEach((m) => m.dispose())
+    room.light.shadow.dispose()
+    room = null
+    lastZ = NaN
+  }
+  function openRoom(c) {
+    if (room?.c === c) return
+    closeRoom()
+    const inside = new T.Scene()
+    inside.background = new T.Color(0x35231c)
+    const shell = buildInterior(c, style)
+    const details = buildIndoorItems(c, style)
+    for (const e of c.items) displayPiece(e)
+    const pieces = batch(inside)
+    const light = new T.DirectionalLight(0xffe2b2, 2)
+    light.target.position.set(c.x, 0, c.z)
+    light.position.set(c.x + 7, 28, c.z - 9)
+    light.castShadow = true
+    Object.assign(light.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 60 })
+    light.shadow.mapSize.set(1536, 1536)
+    light.shadow.normalBias = 0.025
+    light.shadow.bias = -0.00025
+    inside.add(
+      shell.group,
+      details.group,
+      player,
+      marker,
+      light,
+      light.target,
+      new T.HemisphereLight(0xfff4df, 0xe2c9ab, 1.85),
+    )
+    residents.length = 0
+    room = { c, inside, shell, details, pieces, light }
+  }
   function enter(model, district) {
+    closeRoom()
     for (const obj of loaded.values()) release(obj)
     loaded.clear()
+    far.clear()
+    residents.length = 0
     region = district
     style = model
+    town?.dispose()
+    town = buildLandscape(scene, model)
+    if (coast) {
+      coast.dispose()
+      coast = null
+    }
+    if (hills) {
+      scene.remove(hills)
+      hills.geometry.dispose()
+      hills.material.dispose()
+    }
+    hills = ridges(model)
+    scene.add(hills)
+    weather.setClimate(climates[model])
+    sun.color.setHex(climates[model].sun)
     lastX = lastZ = NaN
+    if (distant) {
+      distant.children.forEach((o) => o.dispose())
+      scene.remove(distant)
+      distant = null
+    }
     if (terrain) {
       terrain.children.forEach((o) => o.dispose())
       scene.remove(terrain)
@@ -781,6 +1046,90 @@ export function createScene(canvas) {
     monument(model)
     if (region) causeway(model)
     terrain = batch(scene)
+    if (region) {
+      // Coarse courts sit just below the streamed walking surface.
+      const theme = climates[model]
+      coast = coastline(region, theme)
+      scene.add(coast)
+      const allCourts = root
+      for (const c of region.grid.values()) {
+        root = group(0, 0, 0, allCourts)
+        root.matrixAutoUpdate = false
+        root.matrix.copy(courtPlane(c))
+        root.userData.instances = []
+        far.set(c, root.userData.instances)
+        const { x, z } = c
+        const ink = inks[c.group?.cat] || theme.accent
+        const patch = new T.Color(theme.lawn)
+          .lerp(new T.Color(ink), 0.23)
+          .offsetHSL(0.036 * Math.sin(x * 0.024 + z * 0.032), 0, random() * 0.075 - 0.05)
+        box(root, patch.getHex(), x, -1.08, z, SIZE, 1.88, SIZE)
+        for (const d of [-1, 1]) {
+          for (const u of [-1, 1]) {
+            const a = x + d * (8 + random() * 3),
+              b = z + u * (8 + random() * 3)
+            const grove = Math.sin(a * 0.061) + Math.cos(b * 0.079 + a * 0.043) + random() > 0.53
+            rock(
+              root,
+              grove
+                ? patch.clone().offsetHSL(0.03, 0, -0.085).getHex()
+                : patch.clone().lerp(new T.Color(theme.paving[1]), 0.48).getHex(),
+              a,
+              -0.12,
+              b,
+              4 + random() * 5,
+              0.034,
+              4 + random() * 4,
+            )
+            for (let k = 0; k < 5; k++) {
+              const angle = k * 1.23 + random()
+              rock(
+                root,
+                k === 0
+                  ? theme.flowers[0]
+                  : patch
+                      .clone()
+                      .offsetHSL(0.035, 0, -0.12 - random() * 0.09)
+                      .getHex(),
+                a + Math.sin(angle) * 5,
+                -0.083,
+                b + Math.cos(angle) * 5,
+                1 + random() * 3,
+                0.044,
+                1 + random() * 3,
+              )
+            }
+          }
+        }
+        const avenue = patch.clone().lerp(new T.Color(theme.paving[0]), 0.42).getHex()
+        box(root, x === 0 ? theme.paving[0] : avenue, x, -0.11, z, x === 0 ? 3.6 : 1.75, 0.05, 36)
+        box(root, avenue, x, -0.11, z, 36, 0.05, 1.75)
+        for (let j = -18; j < 18; j += 3) {
+          const a = riverX(c, z + j),
+            b = riverX(c, z + j + 3)
+          box(root, 0x3897ad, (a + b) / 2, -0.056, z + j + 1.5, 1.95, 0.042, 3.36, 0, Math.atan2(b - a, 3))
+        }
+        const style = townStyle(c, model)
+        if (style)
+          for (const u of [-1, 1])
+            for (const v of [-1, 1]) {
+              for (const d of [5.5, 10.5, 16.4]) {
+                const h = d === 5.5 ? 3.2 : 4.3 + random() * 1.5
+                const a = x + u * d,
+                  b = z + v * (d === 16.4 ? d : 10.5)
+                box(root, style.walls[0], a, h / 2 - 0.1, b, 2.65, h, 2.65)
+                box(root, style.roof, a, h, b, 3.25, 0.66, 3.25)
+              }
+            }
+      }
+      root = allCourts
+      distant = batch(scene, true)
+      distant.children.forEach((mesh) => (mesh.castShadow = false))
+    }
+    flight.reset()
+    overviewMode = false
+    aerialPitch = 0
+    lastZ = NaN
     player.position.set(0, 0.06, 13.35)
     player.rotation.y = 0
     heading = 0
@@ -791,7 +1140,12 @@ export function createScene(canvas) {
     route = []
     stream(player.position)
   }
+  function elevationAt(x, z) {
+    if (room) return 0
+    return z < 18 ? groundHeight(style, x, z) : campusHeight(region, x, z) + valleyHeight(x, z)
+  }
   function allowed(x, z) {
+    if (room) return inGallery(room.c, x, z)
     if (z >= 18 && onCampus(region, x, z)) return true
     return (
       (Math.hypot(x, z + 4) < 14.35 || Math.hypot(x, z - 8) < 7.12 || Math.hypot(x, z - 14) < 6.04) &&
@@ -817,17 +1171,20 @@ export function createScene(canvas) {
       const overlap = T.MathUtils.smoothstep(r + 0.67 - side, 0, 0.75)
       height = Math.max(height, overlap * Math.atan2(h, Math.max(0.4, along - r * 0.56)))
     }
+    if (room) {
+      for (const e of room.c.items) avoid(e.x, e.z, 0.67, 2.32)
+      return height
+    }
     if (p.z > 28 && region) {
       for (const c of region.near(p.x, p.z, 12)) {
         for (const s of [-1, 1]) {
-          for (const t of [-1, 1]) avoid(c.x + s * 16.4, c.z + t * 16.4, 1.25, 4.5)
+          for (const t of [-1, 1]) avoid(c.x + s * 16.4, c.z + t * 16.4, 1.68, 6.6)
           avoid(c.x + s * 2.2, c.z - 16, 0.55, 4)
           for (const t of [-1, 1]) {
-            avoid(c.x + s * 5.5, c.z + t * 10.5, 1.24, 4.8)
-            avoid(c.x + s * 10.5, c.z + t * 10.5, 0.25, 3)
+            avoid(c.x + s * 5.5, c.z + t * 10.5, 1.48, 5.2)
+            avoid(c.x + s * 10.5, c.z + t * 10.5, 1.54, 6.4)
           }
         }
-        for (const e of c.items) avoid(e.x, e.z, 0.59, 1.95)
       }
       return height
     }
@@ -842,8 +1199,31 @@ export function createScene(canvas) {
     const p = player.position
     let dx = move.x * Math.cos(heading) + move.y * Math.sin(heading),
       dz = move.y * Math.cos(heading) - move.x * Math.sin(heading)
+    if (overviewMode) {
+      dx = move.x
+      dz = move.y
+    }
+    flight.step(p, move, dt, allowed)
+    if (!move.fly && overviewMode) {
+      overviewMode = false
+      lastZ = NaN
+    }
+    if (!flight.height) {
+      overviewMode = false
+      aerialPitch = 0
+    }
+    const h = flight.height,
+      air = T.MathUtils.smoothstep(h, 0, 5),
+      view = T.MathUtils.smoothstep(h, 0, 35)
+    if (h || move.fly) {
+      travel = null
+      route = []
+      if (!move.fly || h < 8) dx = dz = 0
+    }
     if (dx || dz) travel = null
-    const speed = dt * (p.z > 18 ? (move.run || travel ? 12 : 6.2) : move.run ? 7.7 : 4.55)
+    const speed = h
+      ? dt * (overviewMode ? 45 : move.run ? 31 : 15)
+      : dt * (p.z > 18 ? (move.run || travel ? 12 : 6.2) : move.run ? 7.7 : 4.55)
     if (travel) {
       dx = travel.x - p.x
       dz = travel.z - p.z
@@ -861,7 +1241,12 @@ export function createScene(canvas) {
         z = p.z
       const nextX = x + (dx / len) * speed,
         nextZ = z + (dz / len) * speed
-      if (allowed(nextX, nextZ)) {
+      if (h) {
+        if (airspace(region, nextX, nextZ) && (h > 16 || nextZ > 0)) {
+          p.x = nextX
+          p.z = nextZ
+        }
+      } else if (allowed(nextX, nextZ)) {
         p.x = nextX
         p.z = nextZ
       } else {
@@ -875,20 +1260,85 @@ export function createScene(canvas) {
       player.rotation.y += Math.atan2(Math.sin(diff), Math.cos(diff)) * Math.min(1, dt * 16)
     }
     marker.visible = !!travel
-    if (travel) marker.position.set(travel.x, 0.09, travel.z)
-    p.y = 0.064 + Math.max(0, 1.5 - p.z) * 0.414 * (Math.abs(p.x) < 2.73 ? 1 : 0)
-    jewel.position.y = 1.12 + Math.sin(time * 2.6) * 0.13
+    if (travel) marker.position.set(travel.x, 0.09 + elevationAt(travel.x, travel.z), travel.z)
+    p.y =
+      0.064 +
+      h +
+      elevationAt(p.x, p.z) +
+      (1 - air) * Math.max(0, 1.5 - p.z) * 0.414 * (Math.abs(p.x) < 2.73 ? 1 : 0)
+    jewel.position.y = 1.12 + elevationAt(jewel.position.x, jewel.position.z) + Math.sin(time * 2.6) * 0.13
     jewel.rotation.y = time * 1.9
-    animate(time, step, moved > 0.0001)
-    stream(p)
-    weather(time, p)
-    scene.fog.density = p.z > 27 ? 0.029 : 0.018
-    const dist = (camera.aspect < 1 ? 8.2 : 7.15) * zoom
+    animate(time, step, moved > 0.0001, air, flight.bank)
+    if (room) {
+      const dist = 5.7 * zoom
+      const target = Math.max(0, Math.min(0.61, clearance(p, dist) - 0.38 - pitch))
+      lift += (target - lift) * (1 - Math.exp(-dt * 9))
+      const angle = Math.min(0.91, pitch + lift)
+      const reach = dist * Math.cos(angle)
+      camera.position.set(
+        p.x + Math.sin(heading) * reach,
+        Math.min(8.3, 1.4 + dist * Math.sin(angle + 0.12)),
+        p.z + Math.cos(heading) * reach,
+      )
+      camera.lookAt(p.x, 1.38, p.z)
+      camera.updateMatrixWorld()
+      room.shell.update(p, camera)
+      room.details.update(p, camera)
+      renderer.render(room.inside, camera)
+      return
+    }
+    if (!overviewMode) stream(p)
+    residents.length = 0
+    if (!overviewMode)
+      for (const [c, obj] of loaded) {
+        obj.buildings.update(p)
+        const active = c.group && h < 12 && Math.hypot(c.x - p.x, c.z - p.z) < 32
+        if (active) {
+          if (!obj.locals) {
+            obj.locals = createResidents(c, style)
+            obj.ground.add(obj.locals.group)
+          }
+          obj.locals.update(time, p, valleyHeight)
+          residents.push(...obj.locals.people)
+        }
+        if (obj.locals) obj.locals.group.visible = !!active
+      }
+    hills.visible = !overviewMode && p.z < 120
+    beacon.visible = overviewMode
+    if (overviewMode && region) {
+      const center = (region.end - 36) / 2
+      const half = Math.max((region.end + 96) * 0.56, ((region.width + 66) * 0.54) / camera.aspect)
+      const w = half * camera.aspect
+      Object.assign(surveyCamera, { left: -w, right: w, top: half, bottom: -half })
+      surveyCamera.position.set(0, 540, center + 96)
+      surveyCamera.lookAt(0, 0, center)
+      surveyCamera.updateProjectionMatrix()
+      scene.fog.density = 0.00016
+      town.group.visible = terrain.visible = true
+      beacon.position.set(p.x, p.y + 1, p.z)
+      weather.update(time, V(0, 0, center), surveyCamera, region)
+      for (const [c, { ground, gate }] of loaded) {
+        showProxy(c, true)
+        ground.visible = gate.visible = false
+      }
+      renderer.render(scene, surveyCamera)
+      for (const [c, { ground, gate }] of loaded) {
+        showProxy(c, false)
+        ground.visible = gate.visible = true
+      }
+      return
+    }
+    scene.fog.density = T.MathUtils.lerp(p.z > 27 ? 0.029 : 0.016, 0.008, view)
+    const dist = (camera.aspect < 1 ? 8.2 : 6.65) * zoom + air * (camera.aspect < 1 ? 9 : 6.4)
     const nearWall = Math.max(0, -Math.cos(heading)) * Math.max(0, 1 - p.z / 8)
-    const framing = camera.aspect < 1 ? 0.339 : 0.291
+    const framing = T.MathUtils.lerp(camera.aspect < 1 ? 0.339 : 0.291, 0.2, view)
     const target = Math.min(1.05, Math.max(pitch + nearWall * 0.94, clearance(p, dist) - framing))
     lift += (target - pitch - lift) * (1 - Math.exp(-dt * 10))
-    const angle = pitch + lift
+    const angle = T.MathUtils.lerp(
+      pitch + lift,
+      T.MathUtils.clamp(1.17 + pitch * 0.55 + aerialPitch, 0.06, 1.34),
+      view,
+    )
     const elev = angle + framing
     const offset = V(
       Math.sin(heading) * Math.cos(elev),
@@ -896,7 +1346,7 @@ export function createScene(canvas) {
       Math.cos(heading) * Math.cos(elev),
     ).multiplyScalar(dist * 1.16)
     // Raise the camera when the monument is behind the explorer.
-    if (offset.z < 0 && p.z + offset.z < 0.3)
+    if (!h && offset.z < 0 && p.z + offset.z < 0.3)
       offset.multiplyScalar(Math.min(1, Math.max(0.54, (p.z + 0.25) / -offset.z)))
     camera.position.copy(p).add(offset)
     // Cut away a gate if it crosses the line between the lens and the explorer.
@@ -904,30 +1354,57 @@ export function createScene(canvas) {
       const t = (c.z - 16 - p.z) / (offset.z || 0.0001)
       const crossing = t >= 0 && t <= 1.12 && Math.abs(c.x - p.x - t * offset.x) < 4.2
       const under = Math.abs(c.z - 16 - p.z) < 1.25 && Math.abs(c.x - p.x) < 4.2
-      gate.visible = !crossing && !under
+      gate.visible = h > 6 || (!crossing && !under)
     }
     camera.lookAt(p.x, p.y + offset.y - Math.hypot(offset.x, offset.z) * Math.tan(angle), p.z)
     camera.updateMatrixWorld()
+    weather.update(time, p, camera, region)
     renderer.render(scene, camera)
   }
   return {
+    residents,
+    overview(islands, current) {
+      chart ??= overview(renderer, islands, miniature)
+      return chart(current)
+    },
     treasure(point) {
       jewel.visible = !!point
       if (point) jewel.position.set(point.x, 1, point.z)
     },
     enter,
-    arrive(x, z, angle = PI) {
+    get room() {
+      return room?.c
+    },
+    arrive(x, z, angle = PI, hall = null) {
+      if (hall) openRoom(hall)
+      else closeRoom()
       if (!allowed(x, z)) return false
       travel = null
       route = []
-      player.position.set(x, 0.064, z)
+      flight.reset()
+      overviewMode = false
+      aerialPitch = 0
+      lastZ = NaN
+      player.position.set(x, 0.064 + elevationAt(x, z), z)
       player.rotation.y = angle
       heading = angle
       pitch = z > 20 ? 0.18 : 0.084
       zoom = 1
       lift = 0
-      stream(player.position)
+      if (!room) stream(player.position)
       return true
+    },
+    toggleSurvey() {
+      if (flight.height && region) {
+        overviewMode = !overviewMode
+        if (!overviewMode) lastZ = NaN
+      }
+    },
+    get surveying() {
+      return overviewMode
+    },
+    get altitude() {
+      return flight.height
     },
     get walking() {
       return !!travel
@@ -940,7 +1417,12 @@ export function createScene(canvas) {
       return heading
     },
     turn(dx, dy) {
+      if (overviewMode) return
       heading -= dx * 0.005
+      if (flight.height > 5) {
+        aerialPitch = T.MathUtils.clamp(aerialPitch + dy * 0.004, -1.6, 0.3)
+        return
+      }
       pitch = T.MathUtils.clamp(pitch + dy * 0.003, -0.025, 0.8)
     },
     zoomBy(d) {
@@ -951,16 +1433,17 @@ export function createScene(canvas) {
     },
     navigate,
     pickStand(x, y) {
-      if (!region || player.position.z < SHORE - 16) return null
+      if (!room) return null
       ray.setFromCamera({ x: (x / innerWidth) * 2 - 1, y: 1 - (2 * y) / innerHeight }, camera)
       const bounds = new T.Box3(),
         hit = V()
       let target = null,
         best = Infinity
-      for (const c of region.near(player.position.x, player.position.z, 19)) {
+      for (const c of [room.c]) {
         for (const e of c.items) {
-          bounds.min.set(e.x - 0.71, 0, e.z - 0.71)
-          bounds.max.set(e.x + 0.71, 2.36, e.z + 0.71)
+          const floor = elevationAt(e.x, e.z)
+          bounds.min.set(e.x - 0.71, floor, e.z - 0.71)
+          bounds.max.set(e.x + 0.71, floor + 2.36, e.z + 0.71)
           if (!ray.ray.intersectBox(bounds, hit)) continue
           const distance = hit.distanceTo(camera.position)
           if (distance < best) {
@@ -974,11 +1457,21 @@ export function createScene(canvas) {
     click(x, y) {
       route = []
       ray.setFromCamera({ x: (x / innerWidth) * 2 - 1, y: 1 - (y / innerHeight) * 2 }, camera)
-      const p = ray.ray.intersectPlane(ground, V())
+      // Refine the hit against the local surface as the ray crosses sloping courts.
+      let p = player.position.clone()
+      for (let i = 0; i < 7 && p; i++) {
+        ground.constant = -elevationAt(p.x, p.z)
+        const next = ray.ray.intersectPlane(ground, V())
+        if (next && next.distanceTo(p) < 0.01) {
+          p = next
+          break
+        }
+        p = next
+      }
       if (p && allowed(p.x, p.z) && p.distanceTo(player.position) < 65) navigate(p.x, p.z)
     },
     screen(x, y, z) {
-      const v = V(x, y, z).project(camera)
+      const v = V(x, y + elevationAt(x, z), z).project(camera)
       return { x: ((v.x + 1) * innerWidth) / 2, y: ((1 - v.y) * innerHeight) / 2, behind: v.z > 1 || v.z < 0 }
     },
   }
@@ -986,7 +1479,7 @@ export function createScene(canvas) {
 
 // The mainland connects to the old quay. Its geometry stays separate from streamed exhibits.
 function causeway(model) {
-  const color = model === 'palace' ? red : blue
+  const color = climates[model].accent
   for (let j = 0; j < 41; j++) {
     box(root, j % 2 ? 0xb27246 : 0xc48452, 0, 0.005, 18.2 + j * 0.5, 5.65, 0.1, 0.485)
   }
@@ -1053,13 +1546,13 @@ function displayPiece(e) {
       for (const j of [-1, 1]) box(g, ivory, 0.34 * j, 1.45, 0.3 * side, 0.17, 0.85, 0.17)
     box(g, ink, 0, 1.91, 0, 1.14, 0.19, 0.95)
     for (const j of [-1, 1]) box(g, accent, j * 0.25, 2.11, 0, 0.64, 0.15, 0.93, 0, 0, -j * 0.46)
-  } else if (/电影|影视|动漫|动画/.test(e.subName)) {
+  } else if (/电影|影视|动漫|动画/.test(e.subName) || e.sub === 'movies' || e.sub === 'film-tv') {
     box(g, 0x173042, 0, 1.49, 0, 1.08, 0.79, 0.31)
     box(g, ink, 0, 1.51, 0.17, 0.9, 0.54, 0.04)
     for (const i of [-1, 0, 1]) box(g, ivory, i * 0.29, 1.91, 0, 0.14, 0.21, 0.36, 0, 0, -0.45)
     box(g, 0x273e52, 0, 2.13, 0, 1.19, 0.16, 0.31, 0, 0, 0.32)
     for (const s of [-1, 1]) box(g, ivory, s * 0.27, 1.5, 0.21, 0.085, 0.37, 0.03)
-  } else if (/音乐|歌剧|舞蹈/.test(e.subName)) {
+  } else if (/音乐|歌剧|舞蹈/.test(e.subName) || e.topic === '音乐') {
     for (const s of [-1, 1]) {
       rock(g, ink, 0.31 * s, 1.19 + 0.09 * s, 0, 0.245, 0.17, 0.195)
       box(g, ink, 0.31 * s + 0.14, 1.68 + 0.09 * s, 0, 0.09, 1, 0.13)
@@ -1067,10 +1560,19 @@ function displayPiece(e) {
     box(g, gold, 0.14, 2.11, 0, 0.75, 0.25, 0.16, 0, 0, 0.28)
   } else if (/人物|名人|科学家|领袖|作家|运动员|演员|学者|企业家|诗人|哲学/.test(e.subName)) {
     box(g, ink, 0, 1.18, 0, 0.83, 0.33, 0.61)
-    rock(g, stone, 0, 1.53, 0, 0.49, 0.34, 0.3)
-    rock(g, ivory, 0, 2, 0, 0.31, 0.42, 0.32)
-    rock(g, tan, 0, 2.19, -0.045, 0.34, 0.28, 0.32)
-    rock(g, stone, 0, 1.97, 0.29, 0.077, 0.105, 0.075)
+    const marble = e.rank % 3 === 1 ? stone : ivory
+    shape(g, foliage, stone, 0, 1.51, 0, 0.49, 0.245, 0.292)
+    cyl(g, marble, 0, 1.76, 0, 0.156, 0.21, 0.42)
+    shape(g, foliage, marble, 0, 2, 0.01, 0.265, 0.335, 0.267)
+    shape(g, foliage, tan, 0, 2.176, -0.036, 0.29, 0.226, 0.276)
+    for (const s of [-1, 1]) {
+      rock(g, stone, 0.252 * s, 1.974, 0, 0.047, 0.083, 0.056)
+      rock(g, stone, 0.103 * s, 2.05, 0.242, 0.086, 0.021, 0.038, 0, 0, s * 0.12)
+      rock(g, tan, 0.103 * s, 2.006, 0.249, 0.052, 0.016, 0.023)
+      shape(g, foliage, marble, 0.17 * s, 1.55, 0.212, 0.063, 0.26, 0.049, 0, 0, -s * 0.85)
+    }
+    rock(g, marble, 0, 1.963, 0.27, 0.037, 0.078, 0.058)
+    rock(g, stone, 0, 1.88, 0.255, 0.066, 0.017, 0.015)
   } else if (type === 0) {
     box(g, 0xab6a36, 0, 1.23, 0, 0.16, 0.49, 0.16)
     rock(g, ink, 0, 1.78, 0, 0.52, 0.52, 0.52)
@@ -1096,81 +1598,6 @@ function displayPiece(e) {
     box(g, gold, 0, 2.13, 0, 0.96, 0.13, 0.45)
   }
 }
-function garden(c, model) {
-  const { x, z } = c
-  seed = 37 + Math.abs(x * 57 + z * 985)
-  const sand = model === 'pyramid',
-    color = inks[c.group?.cat] || blue
-  box(root, sand ? 0xdda862 : pick([0x94b849, 0x81b653, 0x8fba45]), x, -0.08, z, SIZE, 0.16, SIZE)
-  for (const side of [-1, 1]) {
-    for (const d of [3, 8, 13]) {
-      box(root, side === 1 ? 0xf8d89c : 0xedd3a2, x, 0.009, z + side * d, 30, 0.036, 3)
-      box(root, 0xe9c68c, x + side * d, 0.007, z, 2.95, 0.029, 29)
-    }
-    for (const t of [-1, 1]) {
-      const a = x + side * 16.4,
-        b = z + t * 16.4
-      tree(
-        a,
-        b,
-        3 + random() * 3.4,
-        sand ? 'palm' : model === 'palace' ? 'pink' : side === t ? 'bush' : 'cypress',
-      )
-      for (let n = 0; n < 9; n++) {
-        const u = a - side * random() * 1.8,
-          v = b - t * random() * 1.8
-        rock(root, sand ? tan : 0x437d37, u, 0.24, v, 0.6, 0.47, 0.49)
-        rock(root, pick([0xff8381, 0xffcf44, ivory]), u, 0.67, v, 0.18, 0.19, 0.18)
-      }
-    }
-    for (let n = -2; n <= 2; n++) {
-      box(root, color, x + side * 1.75, 0.042, z + 7 * n, 0.097, 0.035, 6.93)
-      box(root, stone, x + 7 * n, 0.032, z + side * 1.76, 6.96, 0.024, 0.12)
-    }
-  }
-  for (let i = -8; i <= 8; i++) {
-    box(root, ivory, x, 0.02, z + i * 2, 3.38, 0.043, 1.97)
-    if (Math.abs(i) > 1) box(root, stone, x + i * 2, 0.02, z, 1.97, 0.042, 3.38)
-  }
-  box(root, color, x, 0.048, z, 2.28, 0.018, 2.28, 0, PI / 4)
-  box(root, gold, x, 0.059, z, 1.56, 0.018, 1.56, 0, PI / 4)
-  for (const side of [-1, 1]) {
-    for (const t of [-1, 1]) {
-      const tx = x + side * 5.5,
-        tz = z + t * 10.5
-      tree(
-        tx,
-        tz,
-        4.2 + random() * 2.5,
-        sand ? 'palm' : model === 'palace' ? 'pink' : model === 'tower' ? 'bush' : 'cypress',
-      )
-      for (const m of [5.5, 10.5]) {
-        const fx = x + side * m,
-          fz = z + t * 5.5
-        for (let i = -1; i <= 1; i++) {
-          rock(root, 0x478240, fx + i * 0.53, 0.23, fz, 0.65, 0.45, 0.62)
-          rock(root, pick([ivory, 0xfb5c43, gold]), fx + i * 0.53, 0.65, fz, 0.18, 0.17, 0.2)
-        }
-      }
-      const lampX = x + side * 10.5
-      box(root, 0x334342, lampX, 1.5, tz, 0.145, 3, 0.145)
-      box(root, color, lampX, 2.86, tz, 0.55, 0.15, 0.55)
-      rock(root, model === 'palace' ? 0xff5624 : 0xffdf72, lampX, 3.22, tz, 0.33, 0.4, 0.33)
-      box(root, gold, lampX, 3.65, tz, 0.43, 0.1, 0.43)
-    }
-  }
-  for (const e of c.items) displayPiece(e)
-  // Fill shorter ranks with low flower beds, keeping all walkways unobstructed.
-  for (let i = c.items.length; i < 36; i++) {
-    const a = x + [-3, 3, -8, 8, -13, 13][i % 6],
-      b = z + [-13, -8, -3, 3, 8, 13][Math.floor(i / 6)]
-    for (let k = -1; k <= 1; k++) {
-      rock(root, sand ? tan : 0x57953c, a + k * 0.49, 0.13, b, 0.54, 0.34, 0.59)
-      rock(root, pick([0xffb62b, ivory, 0xe97077]), a + k * 0.49, 0.43, b, 0.14, 0.16, 0.14)
-    }
-  }
-}
-
 function addSign(gate, c) {
   const canvas = document.createElement('canvas')
   canvas.width = 512
@@ -1184,7 +1611,12 @@ function addSign(gate, c) {
   ctx.font = 'bold 40px Microsoft YaHei, sans-serif'
   ctx.textAlign = 'center'
   ctx.fillStyle = '#ffedbc'
-  ctx.fillText(c.group.subName + (c.parts > 1 ? ' · ' + c.part + '/' + c.parts : ''), 256, 62, 460)
+  ctx.fillText(c.group.subName, 256, c.street ? 48 : 62, 460)
+  if (c.street) {
+    ctx.font = 'bold 23px Microsoft YaHei, sans-serif'
+    ctx.fillStyle = '#e8bd70'
+    ctx.fillText(c.street, 256, 79, 460)
+  }
   const texture = new T.CanvasTexture(canvas)
   texture.colorSpace = T.SRGBColorSpace
   const plate = new T.Mesh(new T.PlaneGeometry(4.08, 0.765), new T.MeshBasicMaterial({ map: texture }))
@@ -1193,7 +1625,7 @@ function addSign(gate, c) {
   gate.add(plate)
 }
 function gateway({ x, z, group }, model) {
-  const color = inks[group?.cat] || blue
+  const color = climates[model].accent
   for (const side of [-1, 1]) {
     const a = x + side * 2.2,
       b = z - 16

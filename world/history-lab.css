@@ -1,0 +1,113 @@
+#article .history-lab {
+  padding: clamp(15px, 4vw, 32px);
+  background: radial-gradient(ellipse at top right, #316364, transparent 70%), #0e2d3f;
+  color: #fff6df;
+  line-height: 1.5;
+  font-size: 14px;
+  --hl-gold: #ffcf80;
+}
+.hl-head,
+.hl-filters,
+.hl-track,
+.hl-bounds {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.hl-head b {
+  color: var(--hl-gold);
+  letter-spacing: 0.14em;
+}
+.history-lab button {
+  color: inherit;
+  font: inherit;
+  min-height: 34px;
+  padding: 3px 6px;
+}
+.history-lab button:hover:not(:disabled) {
+  color: var(--hl-gold);
+}
+.history-lab button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.hl-filters {
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.hl-filters button {
+  flex: 1;
+  background: #ffffff10;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.history-lab .hl-filters button[aria-pressed='true'] {
+  background: var(--hl-gold);
+  color: #113244;
+}
+.hl-focus {
+  border-left: 2px solid var(--hl-gold);
+  padding-left: 16px;
+  margin: 20px 0 12px;
+}
+.hl-focus strong {
+  color: var(--hl-gold);
+  font:
+    bold clamp(19px, 4vw, 30px) Georgia,
+    serif;
+  margin-right: 14px;
+}
+.hl-focus span {
+  color: #bad9d6;
+  display: inline-block;
+}
+#article .hl-focus h2 {
+  margin: 5px 0;
+  color: inherit;
+  font:
+    bold 22px/1.45 SimSun,
+    serif;
+}
+#article .hl-focus p {
+  margin: 0;
+  line-height: 1.65;
+  color: #e4f1ef;
+}
+.history-lab .hl-track button {
+  width: 34px;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+  font: 24px/1 Georgia;
+}
+.hl-track input {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--hl-gold);
+  cursor: pointer;
+  height: 30px;
+}
+.hl-bounds {
+  margin: 2px 40px 14px;
+  font-size: 12px;
+  color: #bad9d6;
+}
+.history-lab .hl-open {
+  border: 1px solid #ffe4b880;
+  color: var(--hl-gold);
+  border-radius: 20px;
+  width: 100%;
+  min-height: 40px;
+}
+@media (max-width: 480px) {
+  .history-lab .hl-filters button {
+    flex: 1 0 21%;
+    padding-inline: 2px;
+  }
+  .hl-bounds {
+    margin-inline: 12px;
+  }
+  .hl-focus {
+    padding-left: 10px;
+  }
+}

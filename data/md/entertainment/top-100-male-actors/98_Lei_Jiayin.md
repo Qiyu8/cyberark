@@ -1,6 +1,6 @@
 # 雷佳音 Lei Jiayin
 
-![雷佳音](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Lei_Jiayin.jpg/440px-Lei_Jiayin.jpg)
+![雷佳音](https://n.sinaimg.cn/sinacn18/317/w690h1227/20180514/ccb7-hapkuvk6043975.jpg)
 
 ## 基本信息
 

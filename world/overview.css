@@ -1,0 +1,223 @@
+#radar span {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  background: #0b2f47ed;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 9px;
+  white-space: nowrap;
+  border-radius: 14px;
+}
+body:has(#panel.ocean-panel[open]) > :not(#world, #panel, script) {
+  visibility: hidden;
+}
+#panel.ocean-panel {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  color: #fff5d6;
+}
+#panel.ocean-panel::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.ocean-panel #content {
+  padding: 0;
+}
+.ocean-panel #panelTitle,
+.ocean-panel .eyebrow {
+  text-align: center;
+  text-shadow: 0 2px 6px #05283b;
+}
+.ocean-panel .eyebrow {
+  color: var(--gold);
+  margin-top: 20px;
+}
+.ocean-panel #panelTitle {
+  margin: 4px 0;
+  letter-spacing: 5px;
+}
+#panel.ocean-panel #close,
+.sea-tools button,
+.sea-foot button {
+  color: #ffeab8;
+  background: #092c45c9;
+  border: 1px solid #eacd8c9c;
+  border-radius: 30px;
+  padding: 9px 17px;
+  font-weight: 600;
+}
+#panel.ocean-panel #close {
+  height: 42px;
+  width: 42px;
+  padding: 0;
+  right: var(--edge);
+  top: 22px;
+  z-index: 2;
+}
+.sea-tools,
+.sea-foot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1;
+}
+.sea-tools {
+  left: var(--edge);
+  top: 22px;
+}
+.sea-foot {
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 14px;
+}
+.sea-foot span {
+  color: #e9f7ff;
+  letter-spacing: 1px;
+}
+#panel.ocean-panel .isle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: var(--size);
+  height: calc(var(--size) * 0.8);
+  border-radius: 50%;
+  background: none;
+  text-align: center;
+}
+.isle span,
+.isle em {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 7px 18px;
+  border-radius: 14px;
+  background: #09283fee;
+  color: white;
+  border: 1px solid #e4f7fb88;
+  box-shadow: 0 5px 20px #08203452;
+}
+.isle span {
+  top: 90%;
+  transition: transform 0.18s;
+}
+.isle strong {
+  display: block;
+  font-size: clamp(16px, 1.6vw, 21px);
+  letter-spacing: 2px;
+  font-family: SimSun, serif;
+}
+.isle small {
+  font-size: 12px;
+  color: #bde8f0;
+}
+.isle em {
+  top: -7%;
+  font: bold 12px/1.4 system-ui;
+  padding: 4px 12px;
+}
+.isle[aria-current='true'] span,
+.isle em {
+  color: #ffe095;
+  border: 1px solid #ffd173;
+}
+.isle:is(:hover, :focus-visible) span {
+  transform: translate(-50%, -5px);
+  background: #fff1ca;
+  border-color: #fff1ca;
+  color: #102e40;
+}
+.isle:is(:hover, :focus-visible) small {
+  color: #225367;
+}
+#panel.ocean-panel :is(.sea-tools, .sea-foot) button:hover,
+#panel.ocean-panel #close:hover {
+  background: #205672;
+}
+@media (max-width: 800px) {
+  .sea-tools {
+    flex-direction: column;
+    gap: 4px;
+    top: 12px;
+  }
+  .sea-tools button,
+  .sea-foot button {
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+  .ocean-panel #panelTitle {
+    font-size: 23px;
+    letter-spacing: 2px;
+  }
+  .ocean-panel .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .isle span {
+    padding: 4px 9px;
+    border-radius: 10px;
+  }
+  .isle small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 510px) {
+  .ocean-panel .eyebrow,
+  .isle small,
+  .sea-foot span {
+    display: none;
+  }
+  .ocean-panel #panelTitle {
+    font-size: 19px;
+    margin-top: 10px;
+  }
+  .sea-tools {
+    flex-direction: row;
+    top: 7px;
+    gap: 5px;
+  }
+  .sea-tools button,
+  .sea-foot button {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .sea-foot {
+    bottom: 6px;
+  }
+  #panel.ocean-panel #close {
+    top: 5px;
+    width: 32px;
+    height: 32px;
+  }
+  .isle span {
+    padding: 3px 10px;
+  }
+  .isle strong {
+    font-size: 14px;
+  }
+  .isle em {
+    top: -12%;
+    padding: 2px 7px;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .isle span {
+    transition: none;
+  }
+}

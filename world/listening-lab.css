@@ -1,0 +1,78 @@
+#article .listening-lab {
+  background: radial-gradient(ellipse at 90% 0%, #355866, transparent 70%), #102c40;
+  color: #fff7df;
+  padding: clamp(18px, 4vw, 32px) clamp(16px, 5vw, 38px);
+}
+.listening-lab > div:first-child,
+.listening-lab small {
+  font-size: 13px;
+  color: #f1cd89;
+  letter-spacing: 0.08em;
+}
+#article .listening-lab h2 {
+  margin: 6px 0 0;
+  font-size: 24px;
+}
+.listening-score {
+  position: relative;
+  height: 100px;
+  margin: 18px 0;
+  background: repeating-linear-gradient(to bottom, #ffffff14 0 1px, transparent 1px 20%);
+  border-bottom: 1px solid #ffffff14;
+  overflow: hidden;
+}
+.listening-score i {
+  position: absolute;
+  height: 4px;
+  background: #ffcf7e;
+  border-radius: 4px;
+}
+.listening-score i.accompaniment {
+  background: #7eddd2;
+}
+.listening-score b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 10px white;
+  z-index: 1;
+}
+.listening-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.listening-controls input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #ffcf7e;
+  cursor: pointer;
+  height: 30px;
+}
+.listening-lab button {
+  padding: 6px 15px;
+  border: 1px solid #ffcf7e66;
+  border-radius: 30px;
+  color: #ffcf7e;
+  font-size: 14px;
+}
+.listening-controls button {
+  background: #ffcf7e;
+  color: #102c40;
+  font-weight: 700;
+}
+.listening-lab button:hover {
+  background: #fff1bd;
+  color: #102c40;
+}
+#article .listening-lab p {
+  color: #daebee;
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 14px 0;
+}

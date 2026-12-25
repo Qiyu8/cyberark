@@ -1,5 +1,7 @@
 // [Wikimedia Commons file, credit, license] for each unmodified image in plates/.
 export const credits = {
+  leonardo: ['Francesco_Melzi_-_Portrait_of_Leonardo_(colour_correction).png', '归于 Francesco Melzi', 'pd'],
+  supper: ['The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg', 'Leonardo da Vinci', 'pd'],
   parthenon: ['The_Parthenon_in_Athens.jpg', 'Steve Swayne', 'by2'],
   athena: ['NAMA_Athéna_Varvakeion.jpg', 'Marsyas', 'by2.5'],
   socrates: ['Socrates_Louvre.jpg', 'Eric Gaba (Sting)', 'sa2.5'],

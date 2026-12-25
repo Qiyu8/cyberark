@@ -1,3 +1,6 @@
+import { valleyBlocked } from './town-valleys.js'
+import { challenge } from './challenge.js'
+import { rankings } from './rankings.js'
 // Each court holds at most six rows of six exhibits. Aisles join across court boundaries.
 export const SIZE = 36
 export const SHORE = 38
@@ -77,10 +80,8 @@ export function createCatalog(raw) {
     Object.keys(topics).map((id) => [id, { id, courts: [], groups: [], items: [] }]),
   )
   const all = [],
-    byKey = new Map(),
-    facts = new Map(),
-    memberships = new Map()
-  for (const [cat, catName, sub, subName, entries] of raw) {
+    byKey = new Map()
+  for (const [cat, catName, sub, subName, entries, topic] of rankings(raw)) {
     const island = destination(cat, sub)
     if (!island) throw Error('未分配分类 ' + cat)
     const region = regions[island]
@@ -88,31 +89,31 @@ export function createCatalog(raw) {
     region.groups.push(group)
     const parts = Math.ceil(entries.length / 36)
     const per = Math.ceil(entries.length / parts)
-    entries.forEach(([name, file, id, fact], i) => {
-      if (fact) {
-        if (!facts.has(fact[0])) facts.set(fact[0], new Set())
-        facts.get(fact[0]).add(fact[1])
+    entries.forEach(([name, file, id, fact, extra = []], i) => {
+      if (i % per === 0) {
+        const part = 1 + Math.floor(i / per)
+        const section = parts > 1 ? '第 ' + part + ' 厅 / 共 ' + parts + ' 厅' : ''
+        region.courts.push({ group, items: [], part, parts, section })
       }
-      if (!memberships.has(name)) memberships.set(name, new Set())
-      memberships.get(name).add(subName)
-      if (i % per === 0) region.courts.push({ group, items: [], part: 1 + Math.floor(i / per), parts })
       const court = region.courts.at(-1)
       const key = 'item-' + id
       if (byKey.has(key)) throw Error('展位重复 ' + key)
       const item = {
         key,
         fact,
+        fields: fact ? [fact, ...extra] : [],
         cat,
         catName,
         sub,
         subName,
+        topic,
         island,
         file,
         name,
         title: name,
         rank: i + 1,
         court,
-        search: [name, file.replace(/[-_]/g, ' '), catName, subName].join(' ').toLowerCase(),
+        search: [name, file.replace(/[-_]/g, ' '), catName, topic, subName].join(' ').toLowerCase(),
       }
       group.items.push(item)
       court.items.push(item)
@@ -129,20 +130,30 @@ export function createCatalog(raw) {
     paris: 'painting',
   }
   for (const region of Object.values(regions)) {
-    const priority = (c) =>
-      c.group.sub === entrances[region.id] && c.part === 1 ? -1 : Number(c.items.length < 10)
-    region.courts.sort((a, b) => priority(a) - priority(b))
+    // Keep all streets of each ranking together along a continuous serpentine
+    // route. Reserve single-street towns to the west of the bridge so the
+    // featured town starts at x=0 and its neighbours stay reachable on foot.
+    const entrance = region.groups.find((g) => g.sub === entrances[region.id])
     const cols = 2 * Math.floor(Math.sqrt(region.courts.length) / 2) + 1
     const depth = Math.ceil(region.courts.length / cols)
+    const half = (cols - 1) / 2
+    const west = region.groups.filter((g) => g !== entrance && g.items[0].court.parts === 1).slice(-half)
+    const ordered = [
+      ...west,
+      entrance,
+      ...region.groups.filter((g) => g !== entrance && !west.includes(g)),
+    ].filter(Boolean)
+    const route = ordered.flatMap((g) => region.courts.filter((c) => c.group === g))
+    region.courts = [...route.slice(west.length), ...route.slice(0, west.length)]
     region.width = cols * SIZE
     region.end = SHORE + depth * SIZE
     region.grid = new Map()
-    // Fill from the bridge outwards. The unused tail of the last row is a garden.
     for (let n = 0; n < depth * cols; n++) {
       const row = Math.floor(n / cols),
         j = n % cols
-      const col = Math.ceil(j / 2) * (j % 2 ? -1 : 1)
-      const c = region.courts[n] || { items: [] }
+      const col = (j - half) * (row % 2 ? -1 : 1)
+      const c = route[n] || { items: [] }
+      c.street = c.parts > 1 ? '第 ' + c.part + ' 街区 / 共 ' + c.parts + ' 区' : ''
       c.x = col * SIZE
       c.z = SHORE + (row + 0.5) * SIZE
       region.grid.set(col + ',' + row, c)
@@ -167,23 +178,6 @@ export function createCatalog(raw) {
       return nearby
     }
   }
-  const subjects = Array.from(new Set(raw.map((row) => row[3])))
-  function challenge(e) {
-    const seed = parseInt(e.key.slice(-6), 16)
-    let answer = e.subName,
-      question = '这条典藏收录在哪份榜单中？'
-    let alternatives = subjects.filter((v) => !memberships.get(e.name).has(v))
-    if (e.fact && facts.get(e.fact[0]).size >= 3) {
-      const [field, value] = e.fact
-      question = '根据方舟原文，哪一项是「' + e.name + '」的' + field + '？'
-      answer = value
-      alternatives = [...facts.get(field)].filter((v) => v !== value)
-    }
-    const a = alternatives.splice(seed % alternatives.length, 1)[0]
-    const choices = [a, alternatives[Math.floor(seed / 7) % alternatives.length]]
-    choices.splice(seed % 3, 0, answer)
-    return { question, choices, answer: seed % 3 }
-  }
   return { all, regions, byKey, challenge }
 }
 
@@ -192,14 +186,22 @@ export function onCampus(region, x, z) {
   if (z >= 18 && z < SHORE + 0.6 && Math.abs(x) < 2.35) return true
   if (z < SHORE + 0.45 || z > region.end - 0.45 || Math.abs(x) > region.width / 2 - 0.45) return false
   const c = region.at(x, z)
-  if (!c) return false
+  if (!c || valleyBlocked(x, z)) return false
   const dx = x - c.x,
     dz = z - c.z
-  if (Math.abs(Math.abs(dz) - 10.5) < 0.57 && [5.5, 10.5].some((v) => Math.abs(Math.abs(dx) - v) < 0.57))
+  if (Math.abs(Math.abs(dz) - 10.5) < 1.49 && [5.5, 10.5].some((v) => Math.abs(Math.abs(dx) - v) < 1.49))
     return false
-  if (Math.abs(Math.abs(dx) - 16.4) < 0.68 && Math.abs(Math.abs(dz) - 16.4) < 0.68) return false
+  if (Math.abs(Math.abs(dx) - 16.4) < 1.65 && Math.abs(Math.abs(dz) - 16.4) < 1.65) return false
   if (Math.abs(Math.abs(dx) - 2.2) < 0.58 && Math.abs(dz + 16) < 0.58) return false
-  return !c.items.some((e) => (x - e.x) ** 2 + (z - e.z) ** 2 < 0.92)
+  return true
+}
+
+export function inGallery(c, x, z) {
+  return (
+    Math.abs(x - c.x) <= 16.8 &&
+    Math.abs(z - c.z) <= 16.8 &&
+    !c.items.some((e) => (x - e.x) ** 2 + (z - e.z) ** 2 < 1.12)
+  )
 }
 
 // A bounded local search. Distant jumps use the district directory instead.

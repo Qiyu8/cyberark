@@ -1,0 +1,124 @@
+#article .painting-lab {
+  background: linear-gradient(140deg, #3b3534, #1c2028);
+  color: #fff8eb;
+  padding: clamp(16px, 4vw, 30px);
+  font-size: 15px;
+}
+.painting-head,
+.painting-lab label,
+.painting-steps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.painting-head {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.painting-head strong {
+  font:
+    bold 22px SimSun,
+    serif;
+  letter-spacing: 2px;
+}
+.painting-head span,
+.painting-lab label,
+#article .painting-lab a {
+  color: #edd5a6;
+  font-size: 13px;
+}
+.painting-pair {
+  display: grid;
+  grid-template-columns: 1fr 1.84fr;
+  gap: clamp(10px, 2vw, 24px);
+  align-items: center;
+}
+.painting-map,
+.painting-lens {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  box-shadow:
+    0 0 0 1px #ffe6bd55,
+    0 5px 18px #0004;
+}
+#article .painting-map img,
+#article .painting-lens img {
+  width: 100%;
+  display: block;
+  border-radius: 0;
+  max-width: none;
+  height: auto;
+  margin: 0;
+}
+.painting-map {
+  cursor: crosshair;
+}
+.painting-map i {
+  position: absolute;
+  left: clamp(8px, var(--px), 100% - 8px);
+  top: clamp(8px, var(--py), 100% - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff5cc;
+  box-shadow:
+    0 0 0 2px #0009,
+    0 0 0 6px #ffd87a55;
+  transform: translate(-50%, -50%);
+}
+.painting-lens {
+  aspect-ratio: 1.2;
+  background: #17191b;
+}
+.painting-lens img {
+  position: absolute;
+}
+.painting-lens span {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: #0c1b2ac9;
+  padding: 1px 10px;
+  color: white;
+  border-radius: 15px;
+  font-size: 13px;
+}
+.painting-lab label {
+  margin: 14px 0;
+}
+.painting-lab input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #f9d182;
+  height: 30px;
+}
+.painting-steps {
+  gap: 7px;
+}
+.painting-steps button {
+  flex: 1;
+  border: 1px solid #fff5;
+  border-radius: 8px;
+  font-size: 14px;
+  min-height: 40px;
+}
+.painting-steps button[aria-pressed='true'] {
+  color: #201c16;
+  background: #f6d79b;
+}
+#article .painting-lab p {
+  margin: 14px 0 6px;
+  color: inherit;
+}
+@media (max-width: 510px) {
+  .painting-steps button {
+    font-size: 12px;
+  }
+  .painting-head span {
+    font-size: 11px;
+  }
+  .painting-head strong {
+    font-size: 18px;
+  }
+}

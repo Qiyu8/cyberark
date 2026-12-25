@@ -1,0 +1,64 @@
+#article .museum-lab {
+  background: linear-gradient(140deg, #17465a, #0b263b);
+  color: #fff9ec;
+  padding: clamp(16px, 4vw, 30px) clamp(16px, 5vw, 38px);
+}
+#article .museum-lab h2 {
+  font-size: clamp(18px, 3vw, 23px);
+  line-height: 1.4;
+  margin: 6px 0 16px;
+}
+.museum-lab canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.museum-lab label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 15px;
+}
+.museum-lab .museum-value {
+  font-variant-numeric: tabular-nums;
+  color: #ffdc91;
+  font-weight: bold;
+}
+.museum-lab input {
+  grid-column: 1 / -1;
+  width: 100%;
+  cursor: pointer;
+  height: 32px;
+  margin: 0 0 4px;
+  accent-color: #ffcf73;
+}
+.museum-steps {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.museum-steps button {
+  font-size: 14px;
+  border: 1px solid #ffffff45;
+  background: #ffffff08;
+  border-radius: 20px;
+  min-height: 36px;
+  flex: 1;
+}
+.museum-steps button:is(:hover, [aria-pressed='true']) {
+  color: #ffdc91;
+  border-color: #ffdc91;
+  background: #fcce7415;
+}
+.museum-lab strong {
+  color: #ffdf96;
+  font-size: 15px;
+}
+#article .museum-lab p {
+  color: #d4e7ee;
+  font-size: 15px;
+  margin: 3px 0 0;
+  line-height: 1.7;
+}

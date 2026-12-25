@@ -1,0 +1,79 @@
+#article .literature-lab {
+  padding: clamp(18px, 4vw, 34px);
+  background: radial-gradient(ellipse at top right, #365451, #133335 70%);
+  color: #fff4de;
+}
+.lit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: #fbd98f;
+  font-size: 14px;
+}
+.lit-head small {
+  color: #c1d8ce;
+}
+#article .literature-lab h2 {
+  font:
+    bold clamp(19px, 3vw, 24px)/1.5 SimSun,
+    serif;
+  color: #fff4de;
+  margin: 12px 0 18px;
+}
+.lit-views {
+  display: flex;
+  gap: 6px;
+}
+.lit-views button {
+  flex: 1;
+  background: #ffffff12;
+  border-radius: 12px 12px 0 0;
+  border: 1px solid #fff3;
+  padding: 10px 3px;
+  color: #ffe4ae;
+  font-size: clamp(13px, 3vw, 16px);
+}
+.lit-views button:hover {
+  background: #ffffff25;
+}
+.lit-views button[aria-pressed='true'] {
+  background: #fff3d9;
+  color: #743f22;
+  font-weight: bold;
+}
+.lit-paper {
+  padding: 20px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(95deg, #f2dfbd, #fff7e6 6%, #fff3d9);
+  color: #34291f;
+  box-shadow: 0 5px 0 -2px #ceb589;
+}
+#article .lit-paper p,
+#article .lit-note p {
+  color: inherit;
+  margin: 0 0 10px;
+  font:
+    17px/1.8 SimSun,
+    serif;
+}
+.lit-paper small {
+  color: #85512c;
+}
+.lit-note {
+  margin-top: 22px;
+}
+.lit-note b {
+  color: #fbd98f;
+  font-size: 14px;
+}
+.lit-note button {
+  border: 1px solid #ffdb9880;
+  padding: 8px 14px;
+  border-radius: 22px;
+  color: #ffe3a8;
+  font-size: 14px;
+}
+.lit-note button:hover {
+  background: #fff2;
+}

@@ -1,0 +1,82 @@
+#article .relations {
+  background: #102f43;
+  color: #ffda8e;
+  padding: 24px clamp(18px, 4vw, 40px) 30px;
+  font:
+    14px/1.6 system-ui,
+    sans-serif;
+}
+.relations > strong {
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+.relations > span {
+  margin-left: 12px;
+  color: #d5e5eb;
+  font-size: 13px;
+}
+.relations > div {
+  margin: 16px 0 0 5px;
+  display: grid;
+  gap: 10px;
+  position: relative;
+  padding-left: 21px;
+}
+.relations > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(#dfb86c 80%, transparent);
+}
+#article .relations button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 5px 10px;
+  text-align: left;
+  padding: 13px 34px 13px 15px;
+  color: #fff9eb;
+  background: #ffffff0a;
+  border: 1px solid #a9d2df40;
+  border-radius: 10px;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#article .relations button:is(:hover, :focus-visible) {
+  background: #224960;
+  border-color: #ffda8e;
+}
+.relations button::before {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #ffda8e;
+  left: -25px;
+  top: 22px;
+  transform: rotate(45deg);
+}
+.relations button::after {
+  content: '›';
+  position: absolute;
+  right: 14px;
+  color: #ffda8e;
+  font-size: 22px;
+  top: calc(50% - 18px);
+}
+.relations button b {
+  font-size: 16px;
+}
+.relations button small {
+  font-size: 12px;
+  color: #ffda8e;
+}
+.relations button span {
+  grid-column: 1/-1;
+  color: #c9dee6;
+}

@@ -6,6 +6,7 @@
     <meta name="description" content="赛博方舟典藏实体详情。">
     <title>实体详情 - 赛博方舟</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="world/works.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <script src="vendor/marked.min.js"></script>
@@ -329,6 +330,25 @@
         
         // entityFile 可能包含子目录前缀，buildMdPath 统一处理
         const mdUrl = buildMdPath(catSlug, subSlug, entityFile);
+        async function insertWorks(container, text) {
+            if (!container) return;
+            try {
+                const { workShelf } = await import('./world/works.js');
+                if (!text) {
+                    const response = await fetch(mdUrl);
+                    if (!response.ok) return;
+                    text = await response.text();
+                }
+                const entry = {cat: catSlug, sub: parentSubSlug, file: mdUrl.split('/' + parentSubSlug + '/').pop()};
+                const shelf = workShelf(entry, text);
+                if (!shelf || !container.isConnected) return;
+                const lead = container.querySelector('h1, .rm-image');
+                if (lead) lead.after(shelf);
+                else container.prepend(shelf);
+            } catch (error) {
+                console.warn('作品入口暂不可用', error);
+            }
+        }
 
         // 检测是否存在同名专属 HTML 页面，有则直接跳转
         const htmlUrl = mdUrl.replace(/\.md$/, '_page.html');
@@ -347,6 +367,7 @@
             if (mediaCheck.ok) {
                 const mediaData = await mediaCheck.json();
                 renderRichMediaPage(mediaData, catSlug, subSlug, entityFile);
+                insertWorks(document.querySelector('#entityDetail .rm-page'));
                 return;
             }
         } catch(e) { /* 无 media.json，继续渲染普通 MD */ }
@@ -359,6 +380,7 @@
             // 用 marked 渲染
             const htmlContent = marked.parse(mdText);
             document.getElementById('entityDetail').innerHTML = `<div class="md-content">${htmlContent}</div>`;
+            insertWorks(document.querySelector('#entityDetail .md-content'), mdText);
             
             // 提取 h1 作为页面标题和面包屑
             const h1 = document.querySelector('.md-content h1');

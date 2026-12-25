@@ -6,8 +6,18 @@
     <title>文明群岛 · 赛博方舟</title>
     <link rel="icon" href="data:," />
     <meta name="description" content="在文明群岛自由漫游，走近古老建筑，解开历史谜题，收集你的文明印记。" />
-    <link rel="stylesheet" href="world/world.css" />
-    <link rel="stylesheet" href="world/gallery.css" />
+    <link rel="stylesheet" href="world/world.css?v=halls1" />
+    <link rel="stylesheet" href="world/gallery.css?v=3" />
+    <link rel="stylesheet" href="world/museum.css" />
+    <link rel="stylesheet" href="world/history-lab.css?v=2" />
+    <link rel="stylesheet" href="world/arcade-lab.css" />
+    <link rel="stylesheet" href="world/painting-lab.css" />
+    <link rel="stylesheet" href="world/listening-lab.css" />
+    <link rel="stylesheet" href="world/literature-lab.css" />
+    <link rel="stylesheet" href="world/relations.css" />
+    <link rel="stylesheet" href="world/paris.css" />
+    <link rel="stylesheet" href="world/overview.css" />
+    <link rel="stylesheet" href="world/works.css" />
   </head>
   <body>
     <canvas id="world" aria-label="文明群岛三维场景"></canvas>
@@ -34,26 +44,33 @@
         <div>文明群岛<small>CYBER ARK</small></div>
       </a>
       <nav aria-label="游戏功能">
-        <button id="map" title="群岛地图 (M)" aria-label="群岛地图"></button>
+        <button id="map" title="群岛全景 (M)" aria-label="群岛地图"></button>
         <button id="book" title="文明图鉴 (J)" aria-label="文明图鉴"></button>
-        <button id="sound" title="开启声音" aria-label="开启声音"></button>
+        <button id="sound" title="关闭背景音乐和音效" aria-label="关闭背景音乐和音效"></button>
         <button id="help" title="操作说明" aria-label="操作说明"></button>
       </nav>
     </header>
     <button id="quest" class="glass"></button>
+    <button id="paris" hidden></button>
     <div id="district" class="glass">
-      <button id="explore" title="进入典藏展区"></button>
+      <button id="explore" title="进入榜单城镇"></button>
+      <button id="towns" title="城镇名录 (T)" aria-label="城镇名录"></button>
       <button id="searchWorld" title="搜索全部典藏 (F)" aria-label="搜索全部典藏"></button>
     </div>
+    <div id="hallNav" class="glass" hidden><button id="prevHall" aria-label="上一厅">‹</button><button id="hallTitle"></button><button id="nextHall" aria-label="下一厅">›</button></div>
     <div id="stands"></div>
+    <button id="neighbour" class="tag" hidden></button>
     <div id="labels"></div>
     <div id="location"></div>
-    <button id="radar" aria-label="查看群岛地图"><canvas width="288" height="288"></canvas></button>
+    <button id="radar" aria-label="查看群岛地图" title="查看群岛全景 (M)"><canvas width="288" height="288"></canvas><span>群岛全景</span></button>
     <div id="hint" class="glass">
       <span><kbd>W A S D</kbd> 移动</span><span><i id="mouse"></i> 拖动视角</span
-      ><span><kbd>Shift</kbd> 奔跑</span><span><kbd>E</kbd> 互动</span>
+      ><span><kbd>Shift</kbd> 奔跑</span><span><kbd>空格</kbd> 按住飞行</span><span><kbd>E</kbd> 互动</span>
     </div>
     <div id="stick"><b></b></div>
+    <button id="fly" class="glass" aria-label="按住飞行">↑ 飞行</button>
+    <button class="glass" id="survey" hidden>V · 俯瞰全岛</button>
+    <div id="airStatus" class="glass" hidden></div>
     <button id="action" hidden></button>
     <div id="toast" role="status" hidden></div>
     <dialog id="panel" aria-labelledby="panelTitle">
@@ -63,7 +80,10 @@
     <dialog id="reader" aria-labelledby="readerTitle">
       <div class="reader-bar">
         <span id="readerTitle">方舟原文</span>
+        <button id="readerLinks" hidden>关联探索</button>
+        <button id="readerVisit" hidden>去展台</button>
         <button id="readerBack" autofocus>返回</button>
+        <button id="readerClose" aria-label="关闭阅读" hidden>×</button>
       </div>
       <article id="article" tabindex="0" aria-live="polite"></article>
     </dialog>
@@ -78,6 +98,6 @@
     </dialog>
     <script defer src="pathUtils.js"></script>
     <script defer src="vendor/marked.min.js"></script>
-    <script type="module" src="world/game.js"></script>
+    <script type="module" src="world/game.js?v=halls1"></script>
   </body>
 </html>

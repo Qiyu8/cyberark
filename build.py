@@ -48,6 +48,17 @@ NUMBER_PREFIX = re.compile(r'^\d+\s*[.、)]\s*')
 TOPN = re.compile(r'Top\s*\d+', re.I)
 MARKDOWN_NOISE = re.compile(r'[*`]')
 TABLE_ROW = re.compile(r'^\|([^|]+)\|([^|]+)\|')
+# Prefer ideas and contributions over biographical trivia.
+QUIZ_FIELDS = (
+    '著名理论 著名理论/成就 突出特征 艺术特点 研究领域 代表作品 代表作 办学特色 专科特色 '
+    '主要成就 特征 主要领域 艺术风格 艺术流派 流派 主要贡献 风格 体裁 领域 所属领域 '
+    '核心价值 核心名句 核心建筑/亮点 代表作/主要贡献 佛教传统 经典类别 参战方 湖泊类型 桥梁类型 '
+    '导演 发明者 作曲家 作者 画家 诗人 歌手 演唱者 艺术家 创始人 开发商 开发商/发行商 制作公司 '
+    '制作方/创作者 创作者/制作方 译者/作者 发行商 游戏类型 节目类型 播出平台 '
+    '地区/朝代 地理位置 所在位置 位置 所在国家/地区 国家/地区 '
+    '专辑 乐器 调性 所属集团 类型 时代 朝代 产地 原产地 所在城市 总部 所在地 所在国家 '
+    '国家 国籍 发行年份 出版年份 上映年份 首映年份 创作年份 发明年份 建造年份 建校年份 成立年份'
+).split()
 OVERVIEW_STEMS = {'00-index', '00_index', 'zonglan', 'zonglanjianjie'}
 # 用于判断"同名是否同一实体"的身份字段
 IDENTITY_KEYS = {'中文名', '英文名', '原名', '艺术家', '作者', '导演', '编剧', '主演',
@@ -172,12 +183,16 @@ class Build:
         identity = tuple(sorted((k, v) for k, v in pairs.items() if k in IDENTITY_KEYS))
         digest = hashlib.md5(''.join(parts).encode('utf-8')).hexdigest()
         facts = []
+        # Extra Markdown fields must not affect the original deduplication identity.
+        for line in parts:
+            m = re.match(r'^\s*(?:[-+]\s+)?\*\*([^*：:]+)[：:]?\*\*\s*[：:]?\s*(.+)$', line)
+            if m and m[1].strip() in QUIZ_FIELDS:
+                pairs.setdefault(m[1].strip(), m[2].strip())
         for key, value in pairs.items():
             label = key.strip('* ')
             value = value.strip('* ')
-            if (re.fullmatch(r'国家(?:/地区)?|国籍|地点|地区|所在地|作者|艺术家|画家|导演|作曲家|作家|诗人|歌手|演唱者|创始人|创立时间|发行年份|发行时间|出版年份|年份|年代|朝代|出生年份|出生地|出生日期|成立时间|建造年代|类型|体裁|风格|所属国家|所属领域|主要领域|总部|开发商|品牌|英文名|英文名称', label)
-                    and re.fullmatch(r'[^<>\[\]*|]{1,35}', value)
-                    and value not in ('未知', '不详', '无', '暂无', 'N/A', '-', '—')):
+            if (label in QUIZ_FIELDS and re.fullmatch(r'[^<>\[\]*|]{1,48}', value)
+                    and not re.search(r'未知|不详|暂无|待补|待填|N/A|https?://|^无$|^[-—]+$', value)):
                 facts.append((label, value))
         return h1, identity, digest, facts
 
@@ -347,10 +362,9 @@ class Build:
                     path = f"{cat['slug']}/{sub_slug}/{entry['file']}"
                     key = hashlib.sha256(path.encode('utf-8')).hexdigest()[:16]
                     facts = self._facts[cat['slug'], sub_slug, entry['file']]
-                    # Prefer a fact not already printed in the title.
-                    options = [pair for pair in facts if pair[1] not in entry['name']]
-                    fact = min(options, key=lambda pair: pair[0].startswith('英文'), default=None)
-                    rows.append([entry['name'], entry['file'], key, fact])
+                    options = sorted(facts, key=lambda pair: QUIZ_FIELDS.index(pair[0]))[:4]
+                    rows.append([entry['name'], entry['file'], key,
+                                 options[0] if options else None, options[1:]])
                     groups.setdefault(entry['name'], []).append({
                         'name': entry['name'],
                         'en': self.clean_name(entry['file']),
@@ -367,6 +381,7 @@ class Build:
                     add(child_sub, child['name'],
                         self.normalize_ranking(cat['slug'], child_sub, child['name']))
         self._write(WORLD, self._dump(catalog))
+        self.check_paris_route(catalog)
         index = []
         for name, rows in groups.items():
             row = rows[0]
@@ -443,6 +458,55 @@ class Build:
         self.stats['md_unreferenced'] = orphans
         if orphans:
             self.warn(f'{orphans} 个 md 未被任何榜单引用（多为 INDEX.md 或素材页）')
+
+    def check_paris_route(self, catalog):
+        """Validate the hand-edited pilot against this build, including --check."""
+        keys = {'item-' + row[2]: row[0] for group in catalog for row in group[4]}
+        try:
+            with open(os.path.join(DATA, 'curation', 'paris.json'), encoding='utf8') as f:
+                route = json.load(f)
+            steps = route['steps']
+            ids = {step['id'] for step in steps}
+            if len(steps) != 4 or ids != {'mona', 'leonardo', 'supper', 'louvre'}:
+                self.error('paris.json: 四站 ID 缺失或重复')
+            seen = set()
+            for step in steps:
+                name = step['name']
+                if step['key'] not in keys:
+                    self.error(f'paris.json: {name} 主展位不存在')
+                for key in [step['key'], *step['aliases']]:
+                    if key in seen or (name not in keys[key] if key in keys else
+                                       key not in ('mona', 'louvre') or key != step['id']):
+                        self.error(f'paris.json: {name} 展位无效或重复 {key}')
+                    seen.add(key)
+                choices = step['options']
+                if len(step['reviews']) != 3:
+                    self.error(f'paris.json: {name} reviews 需要三轮复习题')
+                for question, options, answer in step['reviews']:
+                    if (not question.strip() or len(options) != 3 or len(set(options)) != 3
+                            or not all(option.strip() for option in options)
+                            or type(answer) is not int or answer not in range(3)):
+                        self.error(f'paris.json: {name} reviews 题目或选项无效')
+                if (len(set(choices)) != 3 or len(choices) != 3 or not all(c.strip() for c in choices)
+                        or type(step['answer']) is not int or step['answer'] not in range(3)):
+                    self.error(f'paris.json: {name} 选项或答案错误')
+                if not all(step[k].strip() for k in ('intro','question','hint','fact','action','clue')):
+                    self.error(f'paris.json: {name} 缺少题目或提示')
+                if (step['image'] not in (step['id']+'.jpg', step['id']+'.png')
+                        or not os.path.isfile(os.path.join(BASE, 'world', 'plates', step['image']))):
+                    self.error(f'paris.json: {name} 缺少配图')
+                if not route['sources'][step['source']][1].startswith('https://'):
+                    self.error(f'paris.json: {name} 缺少参考来源')
+            required = {('leonardo', 'created', 'mona'), ('leonardo', 'created', 'supper'),
+                        ('mona', 'held_by', 'louvre')}
+            if {tuple(edge[:3]) for edge in route['edges']} != required or len(route['edges']) != 3:
+                self.error('paris.json: edges 与已审核关系不一致')
+            for start, kind, end, source in route['edges']:
+                if (start not in ids or end not in ids or start == end
+                        or kind not in ('created', 'held_by') or source not in route['sources']):
+                    self.error(f'paris.json: 关联错误 {start} {kind} {end}')
+        except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+            self.error(f'paris.json: {exc}')
 
     # ---------- run ----------
     def run(self):

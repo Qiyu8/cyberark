@@ -1,8 +1,7 @@
-import { sites } from './atlas.js'
 import { exhibits } from './exhibits.js'
+import { workShelf } from './works.js'
 import { credits } from './credits.js'
-
-import { coverDesign } from './covers.js'
+import { coverDesign, siteForArticle } from './covers.js'
 
 const expand =
   '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>'
@@ -123,14 +122,14 @@ function entityCover(page, entry, media, cover, markdown) {
   const plates = []
   const https = (url) => URL.canParse(url) && new URL(url).protocol === 'https:'
   if (!actor || media?.name !== main || !https(media.avatarSource)) media = null
-  if (media?.avatar?.startsWith('../../../../world/plates/')) {
+  if (media?.avatar) {
     cover = {
       title: main,
-      src: new URL(media.avatar.slice(12), document.baseURI).href,
+      src: media.avatar,
       source: media.avatarSource,
       credit: media.avatarCredit,
       license: https(media.avatarLicense) ? media.avatarLicense : null,
-      code: 'CC BY-SA 4.0',
+      code: media.avatarLicense ? 'CC BY-SA 4.0' : null,
       format: 'portrait',
     }
   }
@@ -163,7 +162,7 @@ function entityCover(page, entry, media, cover, markdown) {
 }
 
 export function exhibitPage(entry, body, media, cover, markdown) {
-  const site = sites.find((s) => s.source === entry.name)
+  const site = siteForArticle(entry)
   const page = document.createDocumentFragment()
   const plates = site ? exhibitCover(page, site) : entityCover(page, entry, media, cover, markdown)
   const copy = el('div', 'manuscript')
@@ -185,6 +184,8 @@ export function exhibitPage(entry, body, media, cover, markdown) {
   body.querySelectorAll('h2').forEach((h) => {
     if (!h.nextElementSibling || h.nextElementSibling.matches('h2')) h.remove()
   })
+  const shelf = workShelf(entry, markdown)
+  if (shelf) copy.append(shelf)
   copy.append(el('div', 'section-rule', '方舟原文'), body)
   if (plates.length) {
     const foot = el('footer', 'sources')
