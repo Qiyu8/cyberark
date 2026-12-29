@@ -1,0 +1,147 @@
+#expedition {
+  position: fixed;
+  top: calc(var(--edge) + 68px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: min(366px, 94vw);
+  border: 1px solid #edcb7c;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #092d39f5, #112642f0);
+  padding: 9px 14px 12px;
+  box-shadow: 0 5px 24px #0714254d;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #fff7e7;
+}
+#expedition > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffdf96;
+}
+#expedition strong::before {
+  content: '✧ ';
+  font-size: 16px;
+}
+#expedition small {
+  margin-left: auto;
+  font-size: 12px;
+  color: #a8ebd6;
+}
+#expedition > div:first-child button {
+  width: 34px;
+  height: 34px;
+  margin: -5px -8px -5px 0;
+  font-size: 21px;
+}
+#expedition p {
+  margin: 6px 0 9px;
+}
+.exp-compass {
+  display: flex;
+  gap: 5px;
+}
+.exp-compass span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+  background: #6aa29829;
+  padding: 5px 0;
+  border: 1px solid #7aa89c52;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.exp-compass i {
+  display: inline-block;
+  font: 700 18px/1 Arial;
+  color: #84f6c4;
+}
+.exp-compass b {
+  font-size: 11px;
+  color: #acf0d5;
+}
+.exp-compass .found {
+  color: #a6cfc7;
+  background: none;
+}
+.exp-compass .found :is(i, b) {
+  display: none;
+}
+.exp-compass .found::before {
+  content: '✓';
+  color: #77edbe;
+}
+.exp-compass .close {
+  border-color: #ffda89;
+}
+.exp-touch {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  margin: 7px 0 -4px;
+  border-radius: 9px;
+  color: #ffdf96;
+  font-size: 13px;
+}
+.exp-touch.ready {
+  background: var(--gold);
+  color: #102b41;
+  font-weight: bold;
+}
+.exp-touch:not(.ready):hover {
+  background: #ffffff18;
+}
+body:has(#expedition:not([hidden])) #toast {
+  top: auto;
+  bottom: 16%;
+}
+body.surveying #expedition,
+body.indoors #expedition {
+  display: none;
+}
+@media (max-width: 850px) {
+  body:has(#expedition:not([hidden])) :is(#quest, #paris) {
+    display: none;
+  }
+  #expedition {
+    left: var(--edge);
+    transform: none;
+    top: 74px;
+    width: min(330px, calc(100vw - 166px));
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  #expedition p {
+    margin: 4px 0;
+  }
+  body:has(#expedition:not([hidden])) #district {
+    top: 222px;
+  }
+}
+@media (max-width: 485px) {
+  #expedition {
+    top: 70px;
+    width: calc(100vw - 2 * var(--edge));
+  }
+  body:has(#expedition:not([hidden])) :is(#streetGuide, #adventure, #district) {
+    visibility: hidden;
+  }
+  .exp-compass span {
+    font-size: 12px;
+  }
+}
+@media (max-height: 530px) {
+  #expedition {
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(326px, 56vw);
+  }
+  body:has(#expedition:not([hidden])) :is(#paris, #district, .brand) {
+    display: none;
+  }
+}

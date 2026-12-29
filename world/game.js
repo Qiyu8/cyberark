@@ -1,17 +1,31 @@
+import { createCollectionRoom } from './collection-room.js'
+import { hallTheme } from './hall-themes.js'
+import { createCompanions } from './companions.js'
+import { readSpiritState } from './spirit-data.js'
+import { createExchange } from './exchange.js'
+import { coastDistance, crossingIntent } from './passage.js'
+import { createExpedition, treasureRoute } from './expedition.js'
+import { createFrontiers, nextTrail, travelRecord } from './frontiers.js'
+import { landmark, viewingPoint } from './town-themes.js'
+import { streetGuide } from './street-guide.js'
+import { questBook } from './quest-book.js?v=halls1'
+import { adventure } from './adventure.js'
 import { entrances } from './rank-towns.js'
 import { townGuide, chat } from './town-ui.js'
 import { riverX } from './town-valleys.js'
-import { createSound } from './sound.js?v=labs1'
+import { createSound } from './sound.js?v=halls1'
 import { islands, sites } from './atlas.js'
-import { createScene } from './scene.js?v=halls1'
-import { labs, labFor, labResults, labCaption, interactiveExhibit } from './labs.js?v=arcade1'
+import { createScene } from './scene.js?v=curator1'
+import { openThinking, title as thinkingTitle } from './thinking/launch.js'
+import { labs, labFor, labResults, labCaption, interactiveExhibit } from './labs.js?v=library2'
 import { relatedSection } from './relations.js'
-import { createCatalog, topics, SHORE, SIZE } from './districts.js?v=halls1'
+import { cartPoint, createCatalog, topics, SHORE, SIZE } from './districts.js?v=landmarks2'
 import { exhibitPage } from './gallery.js?v=works1'
 import { hasPortrait, loadCover } from './covers.js?v=labs1'
 
 const $ = (id) => document.getElementById(id)
 const icons = {
+  cabinet: 'M7 3h14v18H7zM4 5H2v14h2M14 6l1.6 4.4L19 12l-3.4 1.6L14 18l-1.6-4.4L9 12l3.4-1.6Z',
   search: 'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
   map: 'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15',
   book: 'M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14',
@@ -78,6 +92,8 @@ try {
 } catch {
   writable = false
 }
+const companionState = readSpiritState(data.companions)
+const voyages = travelRecord(data.voyages)
 const met = new Set(Array.isArray(data.met) ? data.met : [])
 const stamps = new Set(Array.isArray(data.stamps) ? data.stamps : [])
 const seals = new Set(Array.isArray(data.seals) ? data.seals : [])
@@ -102,6 +118,11 @@ function save() {
     localStorage.setItem(
       storageKey,
       JSON.stringify({
+        companions: companionState,
+        voyages,
+        streetRecords: data.streetRecords,
+        adventure: data.adventure,
+        expedition: data.expedition,
         finds,
         met: [...met],
         seals: [...seals],
@@ -143,7 +164,7 @@ function enter(i) {
   stop()
   island = i
   region = catalog?.regions[i.id]
-  game.enter(i.model, region)
+  game.enter(i.model, region, i.id)
   currentCourt = null
   near = null
   $('location').innerHTML = `<small>${icon('pin', 17)}${i.era} · ${i.region}</small><b>${i.name}</b>`
@@ -259,6 +280,37 @@ function islandList() {
   )
 }
 $('map').onclick = $('radar').onclick = map
+function hallGuide(target) {
+  const routes = [
+    ['art', /世界名画/, 'temple'],
+    ['book', /小说|儿童文学/, 'book'],
+    ['music', /古典音乐/, 'sound'],
+    ['science', /航空航天|物理学/, 'star'],
+    ['history', /著名王朝/, 'pyramid'],
+    ['games', /冒险解谜游戏/, 'arena'],
+    ['portrait', /世界顶级艺术家/, 'palace'],
+  ]
+  const stops = routes.flatMap(([id, match, symbol]) => {
+    const item = catalog.all.find(e => match.test(e.subName) && hallTheme(e.court).id === id)
+    return item ? [{ court: item.court, symbol }] : []
+  })
+  function arriveAt(court) {
+    panel.close()
+    if (court.group.island !== island.id) enter(islandFor(court.group.island))
+    enterHall(court)
+  }
+  const selected = stops.find(({ court }) => hallTheme(court).id === target)
+  if (selected) return arriveAt(selected.court)
+  open('七馆漫游', '主题导览 · 选择一座展馆，直接抵达入口',
+    stops.map(({ court, symbol }) => place(
+      symbol, hallTheme(court).name,
+      court.group.subName + ' · ' + court.range,
+      court.items.filter(e => seals.has(e.key)).length + ' / ' + court.items.length,
+    )).join(''))
+  content.querySelectorAll('.place').forEach((button, index) => {
+    button.onclick = () => arriveAt(stops[index].court)
+  })
+}
 function list(mode = 'all') {
   const local = mode === 'local',
     fav = mode === 'fav'
@@ -309,7 +361,21 @@ function list(mode = 'all') {
       button.className = 'btn primary across'
       button.textContent = '互动展馆　›'
       button.onclick = () => directory('labs')
-      content.querySelector('.tabs').after(button)
+      const guide = document.createElement('button')
+      guide.className = 'btn across'
+      guide.textContent = '七馆漫游　›'
+      guide.onclick = () => hallGuide()
+      const links = document.createElement('div')
+      links.className = 'hall-links'
+      links.append(guide, button)
+      content.querySelector('.tabs').after(links)
+      if (collectionRoom) {
+        const cards = document.createElement('button')
+        cards.className = 'card-entry unlocked'
+        cards.innerHTML = icon('cabinet', 20) + '<span>文明典藏 · 私人陈列室</span>' + icon('arrow', 16)
+        cards.onclick = () => exhibitCards()
+        links.before(cards)
+      }
     }
   }
   if (local) $('next').onclick = map
@@ -337,9 +403,17 @@ function help() {
     '探险手册',
     '赛博方舟 · 文明群岛',
     `
+    <h3>文明典藏</h3><p>按 I 打开私人陈列室。收藏或获得印记都能解锁卡牌。集齐同一辑可点亮典藏卡，选三张放入展位，还能下载个人陈列海报。</p>
+    <h3>精灵之旅</h3><p>按 C 打开精灵图鉴，找到目标后靠近按 Z，光点进入金色区域时回应。首只精灵会自动同行。按 H 查看秘境地图，靠近石门按 L 调查或扎营。按 Y 进入道馆训练、切换技能或挑战守护者。新收集的印记会给伙伴增加经验，3 级可以进化。</p>
+    <h3>跨越海陆空</h3><p>沿主岛两侧走到岸边，继续朝海面走即可跃入水中。上浮到水面按 X 返回。持续按住空格或触屏飞行键，升到 38 米后自动穿云进入天空之城，松开可取消。骑龙飞到开阔处，持续按 X 降入云底即可返航。也可以点击屏幕上的穿越按钮。</p>
+    <h3>三界集市</h3><p>按 U 或在远征菜单里打开集市。破解铭文赚陆晶，捕鱼得海珠，穿过星环得星砂。三种材料可以互换，用来升级疾行靴、深潜气瓶和御风鞍。</p>
+    <h3>海陆空远征</h3><p>按 B 选择远征。五岛遗珍中，循罗盘找到铭文后按 Q 解谜。深海用 J 手刀、K 鱼叉、E 进食。云海用 R 领航、E 与星灵互动。按 Esc 退出海底或云海，回到出发地点。</p>
+    <h3>冒险手记</h3><p>按 R 打开委托与背包。选择音乐、科学、历史或名画馆任务，和馆员交谈，找展品、解机关、领徽章。进度保存在当前浏览器。</p>
+    <h3>小镇街区</h3><p>在户外按 G 查看门牌、寻找店铺或参加追风邮差挑战。按 T 输入完整门牌可直接带路。邮局收信，果摊提供短时自动奔跑，八音屋可以试奏。</p>
     <h3>找到金色菱形</h3><p>点击地标名称自动走近，或自己走到附近按 E。观察建筑，读完故事后答题，即可获得印记。答错可以重试。</p>
+    <h3>天气与时间</h3><p>点击小地图上方的时钟，选择天气、拖动时间或恢复昼夜流动。按 H 打开秘境地图。</p>
     <h3>自由漫游</h3><p>用 WASD、方向键或左下摇杆移动，按住 Shift 奔跑。长按空格或触屏飞行键升空，拖动调整俯角，按 V 俯瞰全岛，松开飞行键自动降落。拖动画面转动视角，滚轮调整远近。也可以点地面行走。</p>
-    <h3>走进榜单小镇</h3><p>穿过南桥或点击「进入城镇」。按 T 打开城镇名录，选择岛屿、榜单和街区。小地图上青色圆点是居民。点击绿色名字自动走近，或靠近按 E 交谈，听听他们推荐的词条。沿街找桥过河，到任一门前按 E 进馆，馆内可以切换展厅，按 Esc 返回街道，走近展台按 E 阅读、答题、收藏。按 F 搜索全部词条。</p>
+    <h3>走进榜单小镇</h3><p>穿过南桥或点击「进入城镇」。按 T 打开城镇名录，选择岛屿、榜单和街区。小地图上青色圆点是居民。点击绿色名字自动走近，或靠近按 E 交谈，听听他们推荐的词条。沿街找桥过河，按 G 查看街区向导，到主馆门前按 E 进馆，馆内可以切换展厅，按 Esc 返回街道，走近展台按 E 阅读、答题、收藏。按 F 搜索全部词条。</p>
     <h3>互动展馆</h3><p>按 J 打开图鉴，进入「互动展馆」。可以浏览历史、放大名画、试听乐曲、切换文学视角、做实验或试玩游戏。点「退出试玩」可回到原文，点「去展台」前往新地点。</p>
     <h3>每日寻宝</h3><p>每座岛每天有一颗蓝色晶石。跟随小地图上的蓝点走近晶石，拾取一条方舟典藏。在图鉴的「每日寻宝」中随时回顾。</p>
     <h3>启程与收藏</h3><p>按 M 或点击小地图俯瞰五座岛屿。选岛直接抵达，再按 M 返回原处。J 查看图鉴。进度保存在当前浏览器。</p>
@@ -607,16 +681,54 @@ function detail(s) {
     <button class="btn" id="archive" hidden>阅读方舟原文 ${icon('book', 17)}</button>`,
   )
   archive(s)
-  bindCollection(s)
-  siteQuiz(s, i, done)
+  const earnStamp = bindCollection(s)
+  siteQuiz(s, i, done, earnStamp)
+}
+const collectionRoom = game && catalog && createCollectionRoom({
+  catalog, sites, favorites, stamps, seals,
+  onVisit(item) {
+    if (item.court) visit(item, true)
+    else detail(item)
+  },
+})
+function exhibitCards(item) {
+  stop()
+  collectionRoom.open(item)
+}
+if (collectionRoom) {
+  $('cabinet').hidden = false
+  $('cabinet').innerHTML = icon('cabinet', 22)
+  $('cabinet').onclick = () => exhibitCards()
 }
 function bindCollection(s) {
   panelEntry = s
   tour?.attach(s)
+  const card = document.createElement('button')
+  if (collectionRoom) {
+    card.className = 'card-entry'
+    card.onclick = () => exhibitCards(s)
+    $('save').parentElement.after(card)
+  }
   function updateFav() {
+    if (collectionRoom) {
+      const { count, total, complete, owned } = collectionRoom.progress(s)
+      card.classList.toggle('unlocked', owned)
+      card.innerHTML = icon('cabinet', 19) + '<span>' +
+        (complete ? '套装集齐 · 查看典藏卡' : owned ? '查看卡牌 · 布置展位' : '预览卡牌 · 收藏或答题解锁') +
+        '</span><small>套装 ' + count + ' / ' + total + '</small>' + icon('arrow', 14)
+    }
     const fav = favorites.has(s.key)
     $('save').innerHTML = icon('save', 17, fav ? 'currentColor' : 'none') + (fav ? '已收藏' : '收藏')
     $('save').setAttribute('aria-pressed', fav)
+  }
+  function earnStamp() {
+    const note = collectionRoom?.reward(s)
+    const record = s.court ? seals : stamps
+    const bonus = record.has(s.key) ? '' : companions.learn()
+    record.add(s.key)
+    updateFav()
+    save()
+    return bonus + (note ? '　✦ ' + note : '')
   }
   updateFav()
   $('save').onclick = () => {
@@ -627,12 +739,14 @@ function bindCollection(s) {
     tone([523, 784])
   }
   $('share').onclick = () => share(s)
+  return earnStamp
 }
-function siteQuiz(s, i, done) {
-  function reward(fresh) {
+function siteQuiz(s, i, done, earnStamp) {
+  function reward(fresh, bonus = '') {
     const next = i.sites.find((site) => !stamps.has(site.key)),
       all = stamps.size === sites.length
-    $('quiz').innerHTML = `<div class="prompt">${fresh ? '回答正确！获得' : '已获得'}「${s.title}」印记
+    $('quiz').innerHTML =
+      `<div class="prompt">${fresh ? '回答正确！获得' : '已获得'}「${s.title}」印记${bonus}
     <br>${all ? '全部印记集齐，恭喜成为文明守护者！' : next ? i.name + ' · ' + count(i) + ' / 3 枚印记' : '本岛印记已集齐，可以启程了。'}</div>
     <div class="row" style="margin-bottom:16px"><button id="retry" class="btn">重温问题</button><button id="continue" class="btn primary">${all ? '查看图鉴' : next ? '下一处探索' : '前往其他岛屿'}</button></div>`
     $('retry').onclick = quiz
@@ -660,11 +774,10 @@ function siteQuiz(s, i, done) {
             tone([294, 220])
             return
           }
-          stamps.add(s.key)
-          save()
+          const bonus = earnStamp()
           progress()
           tone([523, 659, 784, 1046])
-          reward(true)
+          reward(true, bonus)
         }),
     )
   }
@@ -693,12 +806,14 @@ function indicators() {
   const airborne = game.altitude > 0
   $('survey').hidden = !airborne
   $('airStatus').hidden = !airborne
+  $('restorerTag').hidden = $('dialTag').hidden = true
   $('neighbour').hidden = true
   if (airborne) {
+    streets?.update(null)
     $('survey').textContent = game.surveying ? 'V · 返回飞行' : 'V · 俯瞰全岛'
     near = guide = null
     $('airStatus').textContent =
-      '✦　' + Math.ceil(game.altitude) + ' m　·　' + (keys.has('Space') ? '松开降落' : '正在降落')
+      '✦　' + Math.ceil(game.altitude) + ' m　·　' + (keys.has('Space') ? game.altitude >= 18 && !game.surveying ? '38 米穿云' : '松开降落' : '正在降落')
     $('hint').hidden = $('action').hidden = true
     for (const el of [...labels, ...standLabels]) el.hidden = true
     return
@@ -709,14 +824,23 @@ function indicators() {
   $('hint').hidden = !!near
   if (near && $('action').dataset.key !== near.key) {
     $('action').dataset.key = near.key
-    $('action').innerHTML = near.person
-      ? '<kbd>E</kbd>交谈 · '
-      : near.door
-        ? '<kbd>E</kbd>进馆 · '
-        : near.exit
-          ? '<kbd>E</kbd>'
-          : '<kbd>E</kbd>探索 · '
-    $('action').append(near.title)
+    $('action').innerHTML =
+      near.person || near.talk
+        ? '<kbd>E</kbd>交谈 · '
+        : near.door
+          ? '<kbd>E</kbd>' + near.door.address + ' · '
+          : near.exit
+            ? '<kbd>E</kbd>'
+            : '<kbd>E</kbd>探索 · '
+    const action = $('action')
+    action.classList.toggle('rankDoor', !!near.door)
+    if (near.door) {
+      action.append(near.door.ranking)
+      const detail = document.createElement('small')
+      detail.textContent =
+        near.door.rankLabel + ' · ' + near.door.purpose + (near.door.item ? ' · ' + near.door.item.name : '')
+      action.append(detail)
+    } else action.append(near.title)
   }
   const rects = []
   const quest = (region ? $('district') : $('quest')).getBoundingClientRect()
@@ -740,7 +864,8 @@ function indicators() {
       rects.push(p)
     }
   })
-  if (guide?.person && distance(guide.person.position) < 3) inspect(guide)
+  if (guide?.door && distance(guide.door) < 1.22) inspect(guide)
+  else if (guide?.person && distance(guide.person.position) < 3) inspect(guide)
   else if (guide?.person && !game.walking && game.residents.includes(guide.person)) {
     const pos = guide.person.position
     if (!game.navigate(pos.x, pos.z)) guide = null
@@ -818,6 +943,12 @@ function radar() {
   ctx.fillText('N', 144, 30)
 }
 window.addEventListener('keydown', (e) => {
+  if (e.target.closest?.('#weatherPanel') || collectionRoom?.visible || document.getElementById('thinking-book') || companions?.visible || e.defaultPrevented) return
+  if (exchange.visible) {
+    if (e.code === 'KeyU' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) exchange.close()
+    return
+  }
+  if (frontiers.open || $('dialControls').open) return
   if (
     panel.open &&
     panel.classList.contains('ocean-panel') &&
@@ -837,6 +968,13 @@ window.addEventListener('keydown', (e) => {
   }
   keys.add(e.code)
   if (e.repeat) return
+  if (['KeyC', 'KeyH', 'KeyY', 'KeyZ', 'KeyL'].includes(e.code)) return companions.key(e.code)
+  if (e.code === 'KeyU') return trade()
+  if (e.code === 'KeyB') return frontiers.menu()
+  if (e.code === 'KeyQ') return relicHunt?.interact()
+  if (e.code === 'KeyX' && !$('realmGate').hidden) return $('realmGate').click()
+  if (e.code === 'KeyG') streets?.journal()
+  if (e.code === 'KeyR') (book?.journal || mystery?.journal)?.()
   if (e.code === 'KeyT' && catalog) towns()
   if (e.code === 'KeyF' && catalog) {
     e.preventDefault()
@@ -844,6 +982,7 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.code === 'KeyV') game.toggleSurvey()
   if (e.code === 'KeyM') map()
+  if (e.code === 'KeyI' && collectionRoom) exhibitCards()
   if (e.code === 'KeyJ') list()
   if (e.code === 'KeyE' && near) inspect(near)
   if (e.code === 'Escape') game.room ? leaveHall() : stop()
@@ -1148,7 +1287,7 @@ function towns() {
     here: island,
     met,
     seals,
-    arrive(c, inside = false) {
+    arrive(c, inside = false, door = null) {
       panel.close()
       stop()
       if (c.group.island !== island.id) enter(islandFor(c.group.island))
@@ -1157,7 +1296,8 @@ function towns() {
       if (location.hash) history.replaceState(null, '', location.pathname + location.search)
       currentCourt = c
       updateDistrict()
-      toast(c.group.subName + ' · 走近居民按 E 交谈')
+      if (door) return streets.meet(door, c)
+      toast(c.theme.name + ' · 按 G 体验' + c.theme.spot + '与送信挑战')
       tone([392, 523])
     },
   })
@@ -1227,7 +1367,10 @@ function enterHall(c, door = null, item = null) {
   game.arrive(item?.x ?? c.x, item ? item.z - 1.94 : c.z - 15.15, Math.PI, c)
   currentCourt = c
   updateDistrict()
-  if (!item) tone([392, 494, 587])
+  if (!item) {
+    toast(hallTheme(c).name + ' · ' + c.range + '　靠近展台按 E')
+    tone([392, 494, 587])
+  }
 }
 function leaveHall() {
   stop()
@@ -1247,7 +1390,7 @@ $('explore').onclick = () => {
     toast('已返回主岛')
   } else {
     game.arrive(0, SHORE + 9.45)
-    toast('进入' + topics[island.id] + '小镇')
+    toast('按 G 逛街、参加追风邮差挑战')
   }
   if (location.hash) history.replaceState(null, '', location.pathname + location.search)
   tone([392, 523])
@@ -1292,8 +1435,8 @@ function updateDistrict() {
     expanded
       ? island.name +
           ' · ' +
-          (group?.catName || topics[island.id]) +
-          (room ? ' · 室内展馆' : currentCourt?.street ? ' · ' + currentCourt.street : '')
+          ((!room && currentCourt?.theme?.name) || group?.catName || topics[island.id]) +
+          (room ? ' · ' + hallTheme(room).name : currentCourt?.districtTitle ? ' · ' + currentCourt.districtTitle : '')
       : island.era + ' · ' + island.region,
   )
   const districtName = group ? group.subName : currentCourt === 'bridge' ? '南岸长桥' : '滨海花园'
@@ -1304,7 +1447,7 @@ function updateDistrict() {
     $('quest').innerHTML =
       '<div class="row">' +
       icon('book', 18) +
-      (room ? '<strong>展馆探索</strong>' : '<strong>城镇探索</strong>') +
+      (room ? '<strong>' + hallTheme(room).name + '</strong>' : '<strong>城镇探索</strong>') +
       icon('arrow', 15) +
       '</div><p>' +
       (group ? '本榜印记' : '全岛印记') +
@@ -1346,6 +1489,7 @@ function districtIndicators() {
     currentCourt = c
     updateDistrict()
   }
+  streets?.update(c)
   if (p.z < SHORE - 17) {
     for (const b of standLabels) b.hidden = true
     return
@@ -1356,6 +1500,7 @@ function districtIndicators() {
   if (nearby[0] && distance(nearby[0]) <= 2.45) near = nearby[0]
   const rects = []
   const hud = $('district').getBoundingClientRect()
+  if (book) near = book.markers(rects, hud, near, distance, approachActor)
   const narrow = innerWidth < 720
   const locals = game.residents
     .filter((person) => distance(person.position) < 14)
@@ -1363,35 +1508,57 @@ function districtIndicators() {
   if (locals.length) residentTag(locals[0], rects, hud)
   if (!game.room && !guide && c.group) {
     const door = entrances(c).find((d) => distance(d) < 1.48)
-    if (door) near = { door, c, key: 'enter-' + c.items[0].key, title: c.group.subName }
+    if (distance(cartPoint(c)) < 2.27)
+      near = { cart: true, c, key: c.address + '-cart', title: '果摊 · 补充体力' }
+    if (distance(landmark(c)) < 3.3)
+      near = { landmark: true, c, key: c.address + '-scene', title: c.theme.action + ' · ' + c.theme.spot }
+    if (door) near = { door, c, key: 'enter-' + door.address, title: door.title }
   }
   if (game.room && !guide && Math.abs(p.x - c.x) < 2 && p.z < c.z - 15.65)
     near = { exit: true, key: 'exit', title: '返回街道' }
   let n = 0
-  for (const e of nearby) {
-    if (e === near || n >= 1 || distance(e) > 6) continue
+  const outdoors = !game.room && c.group && !streets?.running() && !guide && !(near && narrow)
+  const signs = outdoors
+    ? entrances(c)
+        .filter((d) => distance(d) < 9 && d !== near?.door)
+        .sort((a, b) => distance(a) - distance(b))
+    : nearby
+  for (const e of signs) {
+    if (e === near || n >= (outdoors && !narrow ? 2 : 1) || (!outdoors && distance(e) > 6)) continue
     const spot = game.screen(e.x, 2.9, e.z)
-    const w = narrow ? 68 : 94
+    const w = outdoors ? (narrow ? 78 : 110) : narrow ? 68 : 94
+    if (outdoors && spot.x >= 0 && spot.x <= innerWidth)
+      spot.x = Math.min(innerWidth - w, Math.max(w, spot.x))
     if (
       spot.behind ||
       spot.x < w ||
       spot.x > innerWidth - w ||
       spot.y < 108 ||
+      (spot.x > innerWidth - 190 && spot.y < 185) ||
       spot.y > innerHeight * 0.74 ||
       (spot.x < hud.right + w && spot.y < hud.bottom + 58) ||
-      rects.some((other) => Math.abs(other.x - spot.x) < w * 2 && Math.abs(other.y - spot.y) < 57)
+      rects.some(
+        (other) => Math.abs(other.x - spot.x) < w * 2 && Math.abs(other.y - spot.y) < (outdoors ? 78 : 57),
+      )
     )
       continue
     rects.push(spot)
     const b = standLabels[n++]
     b.hidden = false
-    if (b.dataset.key !== e.key) {
-      b.dataset.key = e.key
+    const key = outdoors ? e.address : e.key
+    if (b.dataset.key !== key) {
+      b.dataset.key = key
       const title = document.createElement('span')
-      title.textContent = e.title
+      title.textContent = outdoors ? e.ranking : e.title
+      b.classList.toggle('rankDoor', outdoors)
       b.replaceChildren(title)
-      b.title = e.title
-      b.onclick = () => approachStand(e)
+      if (outdoors) {
+        const detail = document.createElement('small')
+        detail.textContent = e.rankLabel + ' · ' + e.purpose
+        b.append(detail)
+      }
+      b.title = outdoors ? e.address + ' · ' + e.title : e.title
+      b.onclick = outdoors ? () => streets.meet(e, c) : () => approachStand(e)
     }
     b.classList.toggle('done', seals.has(e.key))
     b.style.left = Math.round(spot.x) + 'px'
@@ -1426,15 +1593,49 @@ function districtRadar(dot) {
       ctx.beginPath()
       for (let z = c.z - SIZE / 2; z <= c.z + SIZE / 2; z++) ctx.lineTo(riverX(c, z), z)
       ctx.stroke()
-      for (const d of entrances(c)) dot(d.x, d.z, 0.83, '#f4cd75')
+      const spot = landmark(c)
+      dot(spot.x, spot.z, 1.75, c.theme.ink)
+      dot(spot.x, spot.z, 1, '#fff6b4')
+      for (const d of entrances(c))
+        dot(
+          d.x,
+          d.z,
+          d.kind === 'main' ? 1.45 : 0.92,
+          d.kind === 'main' ? '#073c81' : d.kind === 'postal' ? '#de3039' : d.item ? '#196d70' : '#f4cd75',
+        )
       continue
     }
-    dot(c.x, c.z - 16, 1.4, '#146f75')
+    const theme = hallTheme(c)
+    const color = value => '#' + value.toString(16).padStart(6, '0')
+    ctx.fillStyle = color(theme.ink)
+    ctx.fillRect(c.x - 18, c.z - 18, 36, 36)
+    ctx.strokeStyle = color(theme.trim)
+    ctx.lineWidth = 0.28
+    if (theme.id === 'art' || theme.id === 'history') {
+      const start = theme.id === 'art' ? 4 : -12
+      for (const offset of [start, start + 5]) {
+        ctx.fillStyle = '#ffdd9626'
+        ctx.fillRect(c.x - 18, c.z + offset, 36, 18 - offset)
+        for (let j = 0; j <= 3; j++)
+          ctx.strokeRect(c.x - 17, c.z + offset + j, 34, 0.01)
+      }
+    } else if (theme.id === 'book' || theme.id === 'science') {
+      for (const r of theme.id === 'book' ? [9, 12.2] : [5, 10, 16]) {
+        ctx.beginPath()
+        ctx.arc(c.x, c.z, r, 0, 2 * Math.PI)
+        ctx.stroke()
+      }
+    }
+    ctx.fillStyle = color(theme.carpet)
+    ctx.fillRect(c.x - 1.55, c.z - 18, 3.1, 36)
+    dot(c.x, c.z - 16, 1.4, '#99ffed')
     for (const e of c.items) {
       dot(e.x, e.z, 1.31, '#334638')
       dot(e.x, e.z, 0.94, seals.has(e.key) ? '#69ffd3' : '#ffc348')
     }
   }
+  streets?.radar(dot)
+  book?.radar(dot)
   for (const { position: v } of game.residents) {
     dot(v.x, v.z, 1.44, '#113f42')
     dot(v.x, v.z, 1.03, '#66ffd1')
@@ -1458,8 +1659,30 @@ function districtRadar(dot) {
   ctx.fill()
   ctx.restore()
 }
+function approachActor(actor) {
+  stop()
+  if (distance(actor) < 2.5) return inspect(actor)
+  const dz = Math.sign(game.pos.z - actor.z) || -1
+  if (game.navigate(actor.x, actor.z + dz * 1.65)) guide = actor
+  else toast('请走近后按 E 互动')
+}
+let boostUntil = 0
 function inspect(item) {
-  if (item.door) return enterHall(item.c, item.door)
+  if (item.landmark) {
+    stop()
+    game.trigger(item.c)
+    tone(item.c.island === 'rome' ? [196, 294, 392] : [392, 523, 659, 784])
+    toast(item.c.theme.effect)
+    return
+  }
+  if (item.cart) {
+    boostUntil = performance.now() + 20000
+    tone([392, 494, 659])
+    toast('摊主送来一杯鲜榨果汁 · 20 秒内自动奔跑')
+    return
+  }
+  if (item.tag instanceof HTMLButtonElement) return book.interact(item)
+  if (item.door) return storefront(item.door, item.c)
   if (item.exit) return leaveHall()
   if (item.person) return speak(item.person)
   if (!item.court) return detail(item)
@@ -1477,6 +1700,8 @@ function inspect(item) {
   )
   $('panelTitle').textContent = item.name
   $('itemIntro').textContent = '收录于「' + item.subName + '」，阅读原文寻找线索。'
+  mystery?.attach(item)
+  book?.attach(item)
   const lab = labFor(item)
   $('readItem').onclick = async () => {
     await readArticle(item)
@@ -1484,11 +1709,18 @@ function inspect(item) {
       article.querySelector('.arcade-card')?.scrollIntoView({ block: 'start' })
   }
   const experiment = lab?.labTitle(item)
-  if (experiment) $('readItem').append(' · ' + experiment)
+  if (experiment === thinkingTitle) {
+    const playBook = document.createElement('button')
+    playBook.className = 'btn primary across'
+    playBook.textContent = '翻开 3D 有声绘本'
+    playBook.onclick = () => openThinking(lab.bookName(item))
+    $('readItem').before(playBook)
+    $('readItem').classList.remove('primary')
+  } else if (experiment) $('readItem').append(' · ' + experiment)
   $('browseGroup').onclick = () => directory('all', group)
-  bindCollection(item)
+  const earnStamp = bindCollection(item)
   let round = 0
-  function finish(explanation) {
+  function finish(explanation, bonus = '') {
     $('quiz').innerHTML =
       '<div class="prompt"></div><div class="row"><button id="retry" class="btn">重温问题</button><button class="btn primary" id="nextItem">下一件</button></div>'
     $('quiz').firstChild.textContent =
@@ -1497,7 +1729,8 @@ function inspect(item) {
       ' ' +
       group.items.filter((i) => seals.has(i.key)).length +
       ' / ' +
-      group.items.length
+      group.items.length +
+      bonus
     if (explanation) {
       const note = document.createElement('p')
       note.textContent = explanation
@@ -1521,10 +1754,9 @@ function inspect(item) {
       $('quiz').innerHTML =
         '<p>阅读任务 · 打开原文，找出一个值得记住的细节，再回来领取印记。</p><button id="claimReading" class="btn across" disabled>读完了，领取印记</button>'
       $('claimReading').onclick = () => {
-        seals.add(item.key)
-        save()
+        const bonus = earnStamp()
         updateDistrict()
-        finish()
+        finish(null, bonus)
       }
       return
     }
@@ -1546,11 +1778,10 @@ function inspect(item) {
           tone([294, 220])
           return
         }
-        seals.add(item.key)
-        save()
+        const bonus = earnStamp()
         tone([523, 659, 784, 1046])
         updateDistrict()
-        finish(challenge.explanation)
+        finish(challenge.explanation, bonus)
       }
       $('quiz').lastChild.before(button)
     })
@@ -1559,21 +1790,289 @@ function inspect(item) {
   else quiz()
 }
 
+const mystery =
+  game &&
+  catalog &&
+  adventure({
+    game,
+    catalog,
+    open,
+    tone,
+    raw: data.adventure,
+    save(state) {
+      data.adventure = state
+      save()
+    },
+    close() {
+      panel.close()
+    },
+    travel(e, direct) {
+      if (direct) return visit(e)
+      if (e.island !== island.id) enter(islandFor(e.island))
+      enterHall(e.court)
+      toast('靠近画作按 E 查验 · 按 R 重读手记')
+    },
+  })
+const book =
+  mystery &&
+  questBook({
+    game,
+    catalog,
+    open,
+    tone,
+    stop,
+    visit,
+    mystery,
+    raw: data.expedition,
+    oldState: mystery.progress,
+    persist(state) {
+      data.expedition = state
+      save()
+    },
+    close: () => panel.close(),
+    enterGallery(e) {
+      if (e.island !== island.id) enter(islandFor(e.island))
+      enterHall(e.court)
+    },
+  })
+const streets =
+  game &&
+  catalog &&
+  streetGuide({
+    game,
+    open,
+    stop,
+    tone,
+    toast,
+    raw: data.streetRecords,
+    catalog,
+    islands,
+    explore(c) {
+      stop()
+      const p = viewingPoint(c)
+      if (game.arrive(p.x, p.z, Math.PI)) {
+        game.zoomBy(c.island === 'beijing' ? 0.04 : 0.32)
+        game.turn(0, -28)
+        inspect({ landmark: true, c })
+      } else toast('请走近' + c.theme.spot + '按 E')
+    },
+    revisit(c) {
+      stop()
+      if (c.group.island !== island.id) enter(islandFor(c.group.island))
+      game.arrive(c.x, c.z - 9.45)
+      currentCourt = c
+      updateDistrict()
+      toast('重访 ' + c.districtTitle)
+    },
+    close: () => panel.close(),
+    save(records) {
+      data.streetRecords = records
+      save()
+    },
+    meet(door, c) {
+      stop()
+      if (distance(door) < 1.48) return storefront(door, c)
+      if (game.navigate(door.x, door.z)) guide = { door, c }
+      else toast('请走近 ' + door.title + ' 按 E')
+    },
+  })
+function storefront(door, c) {
+  stop()
+  const target = c.items[Math.floor(Math.random() * c.items.length)]
+  switch (door.kind) {
+    case 'main':
+    case 'feature':
+    case 'focus':
+      return enterHall(c, door, door.item)
+    case 'map':
+      return towns()
+    case 'journal':
+      return book.journal()
+    case 'favorites':
+      return directory('fav')
+    case 'read':
+      return readArticle(target)
+    case 'pick':
+      open(
+        door.title,
+        c.districtTitle,
+        '<button class="btn primary across" id="openExchange">三界集市 · 物资交换与装备升级</button><button class="btn across" id="luckyPick">今日惊喜 · 随机发现一件藏品</button>',
+      )
+      $('openExchange').onclick = () => {
+        panel.close()
+        trade()
+      }
+      $('luckyPick').onclick = () => inspect(target)
+      return
+    case 'challenge':
+      return inspect(c.items.find((e) => catalog.challenge(e, 0)) || target)
+    case 'chime':
+      return streets.instrument(c, door)
+    case 'postal':
+      return streets.journal()
+    case 'next': {
+      const dest = region.courts[(region.courts.indexOf(c) + 1) % region.courts.length]
+      game.arrive(dest.x, dest.z - 9.45)
+      toast('驿站抵达 · ' + dest.districtTitle)
+      break
+    }
+  }
+}
+const companions =
+  game &&
+  createCompanions({
+    game,
+    state: companionState,
+    save,
+    stop,
+    tone,
+    toast,
+    panel,
+    openPanel: open,
+    busy: () => streets?.running(),
+    travel(id) {
+      const next = islandFor(id)
+      if (next) enter(next)
+    },
+  })
+const exchange = createExchange({ record: voyages, save, toast })
+function trade() {
+  if (streets?.running()) return toast('送信计时中，完成后再逛集市')
+  stop()
+  exchange.open()
+}
+const relicHunt =
+  game &&
+  catalog &&
+  createExpedition({ scene: game.scene, toast, tone, state: voyages.trail, earn: exchange.earn, save })
+const frontiers = createFrontiers({
+  record: voyages,
+  exchange,
+  passageShot: (id) => game.passageShot(id),
+  save,
+  stop,
+  toast,
+  canTravel() {
+    if (streets?.running()) {
+      toast('请先完成送信，或起飞结束计时')
+      return false
+    }
+    return !!game
+  },
+  destinations() {
+    if (!catalog) return []
+    return islands.map((i) => {
+      const c = nextTrail(catalog.regions[i.id].courts, voyages.trail.trails)
+      return { c, name: i.name, relic: treasureRoute(c).relic }
+    })
+  },
+  trail(destination) {
+    if (!relicHunt) return toast('街区目录尚未载入')
+    stop()
+    if (game.room) leaveHall()
+    if (destination && destination.island !== island.id) enter(islandFor(destination.island))
+    let c = destination || region.at(game.pos.x, game.pos.z)
+    if (destination || !c?.group || game.altitude) {
+      if (!c?.group) c = nextTrail(region.courts, voyages.trail.trails)
+      game.arrive(c.x, c.z - 9.45)
+      currentCourt = c
+      updateDistrict()
+    }
+    relicHunt.journal(c)
+  },
+})
+const gate = $('realmGate')
+let crossingTime = 0
+gate.onclick = () => {
+  if (gate.hidden || frontiers.open || exchange.visible) return
+  crossingTime = 0
+  frontiers.launch(gate.dataset.id, true)
+}
+function updateRoutes(time, dt, move) {
+  const p = game.pos
+  const outside = !game.room && !game.surveying && !streets?.running()
+  const c = outside && !game.altitude && region?.at(p.x, p.z)
+  relicHunt?.update(c?.group ? c : null, p, time, game.heading)
+  const id =
+    outside &&
+    (game.altitude >= 18 ? 'skies' : !game.altitude && coastDistance(p.x, p.z) < 1.55 ? 'dive' : null)
+  gate.hidden = !id
+  if (!id) {
+    crossingTime = 0
+    return
+  }
+  if (gate.dataset.id !== id) {
+    crossingTime = 0
+    gate.dataset.id = id
+    frontiers.preload(id)
+    gate.textContent = id === 'dive' ? '向外走入海 · X 跃入' : '长按飞行穿云 · X'
+  }
+  const intent = crossingIntent(p, game.heading, game.altitude, move)
+  crossingTime = intent === id ? crossingTime + dt : 0
+  const fraction = crossingTime / 0.42
+  gate.style.setProperty('--held', Math.round(fraction * 100) + '%')
+  if (fraction >= 1) gate.click()
+}
 let launchTrip
 function start() {
   const key = location.hash.slice(1)
   launchTrip = key === 'paris-art-01' || !game
   if (launchTrip && tour) return tour.home()
   if (!game) return
+  if (['companions', 'spirits', 'sanctuaries', 'arenas'].includes(key)) {
+    history.replaceState(null, '', location.pathname + location.search)
+    if (!island) enter(islandFor(data.island) || islands[0])
+    $('loading').hidden = true
+    companions.update(performance.now() * 0.001, 0)
+    game.update(performance.now() * 0.001, 0, { x: 0, y: 0, fly: false, run: false })
+    return key === 'companions' ? companions.hub() : companions.open(key)
+  }
+  if (['voyage', 'trail', 'dive', 'skies', 'exchange'].includes(key)) {
+    history.replaceState(null, '', location.pathname + location.search)
+    if (!island) enter(islandFor(data.island) || islands[0])
+    $('loading').hidden = true
+    if (key === 'exchange' || key === 'voyage')
+      game.update(performance.now() * 0.001, 0, { x: 0, y: 0, fly: false, run: false })
+    if (key === 'exchange') return trade()
+    return key === 'voyage' ? frontiers.menu() : frontiers.launch(key)
+  }
+  if ((key === 'collection' && collectionRoom) || ((key === 'halls' || key.startsWith('hall-')) && catalog)) {
+    history.replaceState(null, '', location.pathname + location.search)
+    if (!island) enter(islandFor(data.island) || islands[0])
+    game.update(performance.now() / 1000, 0, { x: 0, y: 0, run: false, fly: false })
+    $('loading').hidden = true
+    return key === 'collection' ? exhibitCards() : hallGuide(key.slice(5))
+  }
   if (key === 'overview') {
     history.replaceState(null, '', location.pathname + location.search)
     if (!island) enter(islandFor(data.island) || islands[0])
     $('loading').hidden = true
     return map()
   }
+  if (key.startsWith('street-') && catalog) {
+    const street = catalog.byKey.get(key.slice(7))?.court
+    if (street) {
+      history.replaceState(null, '', location.pathname + location.search)
+      enter(islandFor(street.group.island))
+      game.arrive(street.x, street.z - 9.45)
+      currentCourt = street
+      updateDistrict()
+      toast('按 G 打开街区地图，开始送信挑战')
+      return
+    }
+  }
   const e = catalog?.byKey.get(key)
   const s = siteFor(key)
   enter(islandFor(e?.island || s?.island) || islandFor(data.island) || islands[0])
+  if (book && (key === 'star-lock' || book.has(key))) {
+    history.replaceState(null, '', location.pathname + location.search)
+    requestAnimationFrame(() => book.travel(key))
+    return
+  }
+  if (key === 'adventure' && mystery) {
+    history.replaceState(null, '', location.pathname + location.search)
+    return mystery.journal()
+  }
   if (catalog && (key === 'labs' || key.startsWith('labs-'))) {
     history.replaceState(null, '', location.pathname + location.search)
     return directory(
@@ -1586,6 +2085,11 @@ function start() {
   else if (s) approach(s)
 }
 window.addEventListener('hashchange', () => {
+  collectionRoom?.close()
+  companions?.close()
+  exchange.close()
+  frontiers.exit()
+  $('dialControls').close()
   $('viewer').close()
   reader.close()
   panel.close()
@@ -1622,7 +2126,13 @@ let last = 0
 function frame(now) {
   const dt = Math.min(0.085, (now - last) * 0.001)
   last = now
-  if (!$('loading').hidden || (!panel.open && !reader.open)) {
+  if (
+    !collectionRoom?.visible &&
+    !companions.visible &&
+    !exchange.visible &&
+    !frontiers.open &&
+    (!$('loading').hidden || (!panel.open && !reader.open))
+  ) {
     if (now > checkDay) {
       checkDay = now + 30000
       if (dayKey !== localDay()) refreshTreasure()
@@ -1630,11 +2140,14 @@ function frame(now) {
     const move = {
       x: pressed('KeyD', 'ArrowRight') - pressed('KeyA', 'ArrowLeft') + stick.x,
       y: pressed('KeyS', 'ArrowDown') - pressed('KeyW', 'ArrowUp') + stick.y,
-      run: pressed('ShiftLeft', 'ShiftRight'),
+      run: (!game.room && now < boostUntil) || pressed('ShiftLeft', 'ShiftRight'),
       fly: !game.room && keys.has('Space'),
+      stride: 1 + voyages.market.levels.land * 0.1,
     }
     if (move.x || move.y) guide = null
     game.update(now * 0.001, dt, move)
+    companions.update(now * 0.001, dt)
+    updateRoutes(now * 0.001, dt, move)
     indicators()
     radar()
     $('loading').hidden = true

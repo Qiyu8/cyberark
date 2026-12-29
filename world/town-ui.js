@@ -1,3 +1,5 @@
+import { themes } from './town-themes.js'
+import { entrances } from './rank-towns.js'
 export function townGuide({ open, icon, catalog, islands, here, arrive, met, seals }) {
   const places = islands.flatMap((island) =>
     catalog.regions[island.id].groups.map((g) => {
@@ -9,7 +11,23 @@ export function townGuide({ open, icon, catalog, islands, here, arrive, met, sea
         g,
         streets,
 
-        search: [g.subName, g.catName, island.name, names].join(' ').toLowerCase(),
+        search: [
+          g.subName,
+          g.catName,
+          island.name,
+          themes[island.id].name,
+          names,
+          ...streets.map(
+            (c) =>
+              c.districtTitle +
+              ' ' +
+              entrances(c)
+                .map((d) => d.address + ' ' + d.title)
+                .join(' '),
+          ),
+        ]
+          .join(' ')
+          .toLowerCase(),
       }
     }),
   )
@@ -18,7 +36,8 @@ export function townGuide({ open, icon, catalog, islands, here, arrive, met, sea
     places.length + ' 座榜单城镇　/　T',
     `
  <section id="townGuide">
- <div class="town-filters"><select aria-label="岛屿"></select><input type="search" placeholder="搜索榜单或词条" aria-label="搜索城镇"></div>
+ <div class="townFlavors"></div>
+ <div class="town-filters"><select aria-label="岛屿"></select><input type="search" placeholder="搜索门牌、街名、榜单或词条" aria-label="搜索城镇"></div>
  <div class="row"><strong role="status"></strong><button class="btn" id="newTown">随机走访</button></div>
  <div id="townResults"></div>
  </section>`,
@@ -27,12 +46,23 @@ export function townGuide({ open, icon, catalog, islands, here, arrive, met, sea
     pick = root.querySelector('select'),
     search = root.querySelector('input'),
     list = root.querySelector('#townResults')
+  for (const i of islands) {
+    const t = themes[i.id]
+    const b = document.createElement('button')
+    b.textContent = t.name
+    b.title = i.name + ' · ' + t.spot
+    b.style.background = t.ink
+    b.onclick = () => arrive(catalog.regions[i.id].courts[0])
+    root.querySelector('.townFlavors').append(b)
+  }
   pick.add(new Option('全部群岛', ''))
   for (const i of islands) pick.add(new Option(i.name, i.id))
   pick.value = here.id
   let filtered = []
   function render() {
     const query = search.value.trim().toLowerCase()
+    const address = /^[雅沙京罗艺]\d{3}(-\d{2})?$/.test(query)
+    if (address) pick.value = ''
     filtered = places.filter((t) => (!pick.value || t.island.id === pick.value) && t.search.includes(query))
     root.querySelector('strong').textContent =
       filtered.length +
@@ -49,17 +79,30 @@ export function townGuide({ open, icon, catalog, islands, here, arrive, met, sea
       const wins = g.items.filter((e) => seals.has(e.key)).length
       card.querySelector('small').textContent = [
         island.name,
+        themes[island.id].name,
         g.catName,
         wins + '/' + g.items.length + ' 印记',
         met.has(g.items[0].key) ? '已交谈' : '',
       ]
         .filter(Boolean)
         .join(' · ')
+      const exact = streets.flatMap((c) =>
+        entrances(c)
+          .filter((d) => d.address === query || (d.title.toLowerCase() === query && d.kind !== 'main'))
+          .map((d) => ({ c, d })),
+      )
+      for (const { c, d } of exact) {
+        const btn = document.createElement('button')
+        btn.className = 'btn primary'
+        btn.textContent = d.address + ' · ' + d.title + '　带路'
+        btn.onclick = () => arrive(c, false, d)
+        card.lastChild.append(btn)
+      }
       for (const c of streets) {
         const btn = document.createElement('button')
         btn.className = 'btn'
-        btn.textContent = streets.length === 1 ? '前往小镇' : '第 ' + c.part + ' 街区'
-        btn.title = c.items[0].name + ' ～ ' + c.items.at(-1).name
+        btn.textContent = c.range + ' · ' + c.address
+        btn.title = c.streetName + ' · ' + c.items[0].name + ' ～ ' + c.items.at(-1).name
         btn.onclick = () => arrive(c)
         card.lastChild.append(btn)
       }

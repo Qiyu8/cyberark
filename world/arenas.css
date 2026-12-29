@@ -1,0 +1,404 @@
+.gymPin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  z-index: 2;
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #fff2cb;
+  background: #62373bed;
+  border: 1px solid #ffcf7b;
+  border-radius: 20px;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px #35201955;
+}
+.gymModal {
+  position: fixed;
+  inset: 0;
+  width: min(760px, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 0;
+  border-radius: 24px;
+  border: 1px solid #f6da99;
+  color: #fff9e7;
+  background: #102c42;
+  box-shadow: 0 15px 70px #06121fc7;
+  overscroll-behavior: contain;
+  font-size: 14px;
+}
+.gymModal::backdrop {
+  background: #05152ecc;
+  backdrop-filter: blur(6px);
+}
+.gymModal button {
+  font-weight: bold;
+}
+.gymModal button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.gymModal button:enabled:hover {
+  filter: brightness(1.09);
+  box-shadow: 0 0 0 2px #ffd075;
+}
+.gymHeading,
+.gymTabs,
+.gymActions,
+.gymTurn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gymHeading {
+  padding: 13px 20px;
+  background: linear-gradient(115deg, #215269, #152d47);
+}
+.gymHeading h2,
+.gymResult h3 {
+  font:
+    bold 24px/1.2 SimSun,
+    serif;
+  margin: 3px 0;
+  letter-spacing: 2px;
+}
+.gymHeading small,
+.gymHeading strong {
+  color: #ffda8b;
+  font-size: 12px;
+}
+.gymHeading strong {
+  margin-left: auto;
+}
+.gymClose {
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff55;
+}
+.gymTabs {
+  gap: 6px;
+  padding: 9px 16px;
+}
+.gymTabs button {
+  flex: 1;
+  border-radius: 10px;
+  background: #ffffff0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  gap: 9px;
+  font-size: 14px;
+}
+.gymTabs button.selected {
+  background: #ffe7a9;
+  color: #142e44;
+  opacity: 1;
+}
+.gymTabs i {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  border: 2px solid #ffd984;
+  border-radius: 50%;
+  background: var(--t);
+  font:
+    700 17px SimSun,
+    serif;
+  width: 33px;
+  height: 33px;
+  text-shadow: 0 1px 3px #0004;
+  box-shadow: 0 3px 0 #202c593b;
+}
+.gymTabs small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.82;
+}
+.gymStage {
+  overflow: hidden;
+  position: relative;
+  height: clamp(208px, 32vh, 300px);
+  background:
+    radial-gradient(ellipse at 55% 47%, #fffce4, #ffefd6a1 33%, transparent 74%),
+    linear-gradient(170deg, var(--gym-hue, #9582c9), #bddae7);
+}
+.gymStage canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gymHUD,
+.gymNotice {
+  position: absolute;
+  background: #10243fe8;
+  padding: 6px 12px;
+  border-radius: 11px;
+  box-shadow: 0 3px 10px #1a29492b;
+  line-height: 1.45;
+}
+.gymHUD {
+  width: 36%;
+  max-width: 230px;
+  top: 10px;
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  white-space: nowrap;
+}
+.gymHUD.left {
+  left: 12px;
+}
+.gymHUD.right {
+  right: 12px;
+}
+.gymHUD div {
+  width: 100%;
+  height: 6px;
+  border-radius: 9px;
+  background: #0006;
+  overflow: hidden;
+  order: 2;
+}
+.gymHUD i {
+  display: block;
+  height: 100%;
+  background: #68e5c1;
+}
+.gymHUD.right i {
+  background: #ff9b72;
+}
+.gymNotice {
+  bottom: 9px;
+  text-align: center;
+  max-width: 92%;
+  width: max-content;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: #ffde94;
+}
+.gymTools {
+  padding: 15px 20px;
+  color: #183246;
+  background: #fff7e3;
+}
+.gymTools p {
+  margin: 0;
+}
+.gymRule {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.gymSetup,
+.gymSkills {
+  display: grid;
+  gap: 9px;
+  margin-top: 10px;
+}
+.gymSetup {
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+}
+.gymSetup label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #83532b;
+}
+.gymSetup select,
+.gymTools button {
+  border-radius: 10px;
+  background: #eee2c6;
+  min-height: 41px;
+  font: inherit;
+  padding: 7px 13px;
+  color: #183246;
+  border: 1px solid #d2bf91;
+  font-weight: 700;
+}
+.gymSetup select {
+  display: block;
+  background: #fffcf2;
+  width: 100%;
+  margin-top: 3px;
+  font-size: 14px;
+}
+.gymTools .gymXp {
+  margin: 10px 0;
+  color: #576050;
+  font-size: 13px;
+}
+.gymActions button {
+  flex: 1;
+}
+.gymActions .gymGo,
+.gymTools .gymEvolve:enabled {
+  background: linear-gradient(#ffde89, #ffbe54);
+  border-color: #dc9d39;
+}
+.gymTools .gymRetreat {
+  min-height: 0;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+.gymTurn span {
+  color: #b34626;
+  font-weight: bold;
+  flex: 1;
+  text-align: center;
+}
+.gymPower {
+  font-size: 13px;
+  color: #755298;
+  font-weight: bold;
+}
+.gymSkills {
+  grid-template-columns: 1fr 1fr;
+}
+.gymSkills button {
+  text-align: left;
+  background: #faf0d0;
+  line-height: 1.5;
+}
+.gymSkills button:nth-child(2) {
+  background: #ddf1df;
+}
+.gymSkills button:nth-child(3) {
+  background: #ffdfad;
+}
+.gymSkills button:nth-child(4) {
+  background: #eee4ff;
+}
+.gymSkills small {
+  display: block;
+}
+.gymSkills em {
+  font-size: 12px;
+  float: right;
+  color: #775496;
+  font-style: normal;
+}
+.gymResult {
+  text-align: center;
+  padding: 10px 0 18px;
+}
+.gymResult h3 {
+  color: #a85619;
+}
+@media (max-width: 575px) {
+  .gymModal {
+    border-radius: 16px;
+    font-size: 13px;
+  }
+  .gymHeading {
+    padding: 9px 11px;
+  }
+  .gymHeading h2 {
+    font-size: 19px;
+  }
+  .gymTabs {
+    padding: 7px;
+    gap: 4px;
+  }
+  .gymTabs button {
+    flex-direction: column;
+    padding: 5px 1px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .gymTabs i {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+  .gymTabs small {
+    font-size: 10px;
+  }
+  .gymStage {
+    height: 215px;
+  }
+  .gymHUD {
+    width: 45%;
+    font-size: 11px;
+    line-height: 1.25;
+    padding: 5px 7px;
+    gap: 2px;
+  }
+  .gymHUD.left {
+    left: 6px;
+  }
+  .gymHUD.right {
+    right: 6px;
+  }
+  .gymNotice {
+    padding: 5px 9px;
+    font-size: 12px;
+    bottom: 5px;
+  }
+  .gymTools {
+    padding: 11px;
+  }
+  .gymTools .gymXp,
+  .gymTools .gymRule {
+    font-size: 12px;
+  }
+  .gymSetup {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .gymSetup label {
+    min-width: 0;
+  }
+  .gymSetup .gymEvolve {
+    grid-column: span 2;
+    min-height: 32px;
+  }
+  .gymSetup select,
+  .gymTools button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .gymTurn,
+  .gymActions {
+    gap: 5px;
+  }
+  .gymSkills {
+    gap: 5px;
+  }
+  .gymSkills small {
+    font-size: 11px;
+  }
+  .gymPower {
+    margin-top: 5px;
+  }
+}
+@media (max-height: 560px) {
+  .gymStage {
+    height: 182px;
+  }
+  .gymHeading small,
+  .gymTabs i {
+    display: none;
+  }
+  .gymHeading {
+    padding: 7px 12px;
+  }
+  .gymHeading h2 {
+    font-size: 18px;
+  }
+  .gymTabs {
+    padding: 3px 10px;
+  }
+  .gymTools {
+    padding: 8px 14px;
+  }
+}

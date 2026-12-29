@@ -19,7 +19,11 @@ export function createSound(button, icon, toast) {
   }
   function mix() {
     if (!audio) return
-    const level = document.querySelector('dialog[open]') ? 0.13 : 0.36
+    const level = document.querySelector('#dialControls[open][data-hall=melody]')
+      ? 0
+      : document.querySelector('dialog[open]')
+        ? 0.13
+        : 0.36
     background.gain.setTargetAtTime(level, audio.currentTime, 0.18)
   }
   function play() {

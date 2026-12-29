@@ -1,0 +1,45 @@
+.voyage-chronicle > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 7px 0;
+}
+.voyage-chronicle button {
+  background: var(--seal);
+  border: 1px solid #e6bf76a8;
+  line-height: 1.35;
+  border-radius: 10px;
+  padding: 4px 1px;
+  color: #ffefc0;
+}
+.voyage-chronicle button b {
+  display: block;
+  font-size: 14px;
+}
+.voyage-chronicle button small {
+  font:
+    bold 15px Georgia,
+    serif;
+}
+.voyage-chronicle button[aria-pressed='true'] {
+  outline: 2px solid #ffe99a;
+  outline-offset: 1px;
+  background: #ffe9ab;
+  color: #252a3a;
+}
+#dialControls .voyage-chronicle p {
+  margin: 0;
+  min-height: 2.8em;
+  line-height: 1.4;
+}
+@media (max-height: 480px) {
+  .voyage-chronicle > div {
+    margin: 3px 0;
+  }
+  .voyage-chronicle button {
+    padding: 1px;
+  }
+  #dialControls .voyage-chronicle p {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,89 @@
+.organBox {
+  display: grid;
+  gap: 8px;
+}
+.organHead,
+.organLine,
+.organKeys {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.organHead {
+  padding-right: 32px;
+}
+.organHead strong {
+  margin-right: auto;
+  font-size: 14px;
+}
+.organHead button {
+  background: #24445e;
+  border: 1px solid #5c7280;
+  border-radius: 16px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.organHead .organHint[aria-pressed='true'] {
+  background: #236455;
+  color: #d6fff8;
+}
+.organLine span {
+  flex: 1;
+  border-bottom: 2px solid #547380;
+  text-align: center;
+  font:
+    600 17px/24px Georgia,
+    serif;
+  color: #fff;
+}
+.organLine span:nth-child(4) {
+  margin-right: 9px;
+}
+.organLine .next,
+.organLine .hearing {
+  color: #ffdc80;
+  border-color: currentColor;
+}
+.organLine .played {
+  color: #87e3ce;
+  border-color: currentColor;
+}
+.organKeys button {
+  flex: 1;
+  color: #192a40;
+  border-radius: 5px;
+  background: #fff5de;
+  box-shadow: inset 0 -4px var(--note);
+  padding: 7px 0 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.organKeys button.lit,
+.organKeys button:active {
+  background: var(--note);
+  transform: translateY(3px);
+}
+.organStatus {
+  font-size: 13px;
+  color: #f4efdd;
+  text-align: center;
+}
+@media (max-width: 450px), (max-height: 480px) {
+  .organBox {
+    gap: 5px;
+  }
+  .organHead,
+  .organLine,
+  .organKeys {
+    gap: 4px;
+  }
+  .organHead button {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .organHead strong,
+  .organStatus,
+  .organKeys button {
+    font-size: 12px;
+  }
+}

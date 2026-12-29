@@ -1,0 +1,39 @@
+.opticalDesk strong {
+  display: block;
+  padding-right: 24px;
+  font-size: 14px;
+}
+.opticalDesk > div {
+  display: flex;
+  gap: 8px;
+}
+.opticalDesk button {
+  flex: 1;
+  border: 1px solid #75d5df;
+  border-radius: 10px;
+  padding: 6px 1px;
+  background: #214961;
+  color: #ffedb2;
+  font-size: 13px;
+}
+.opticalDesk button:hover {
+  background: #275f75;
+}
+.opticalDesk button b {
+  display: block;
+  color: #b5f8ff;
+  font-size: 14px;
+}
+#dialControls .opticalDesk p {
+  margin: 5px 0 8px;
+  font-size: 13px;
+}
+@media (max-width: 460px) {
+  .opticalDesk strong,
+  #dialControls .opticalDesk p {
+    font-size: 12px;
+  }
+  .opticalDesk button b {
+    font-size: 12px;
+  }
+}

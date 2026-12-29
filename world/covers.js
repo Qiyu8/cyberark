@@ -1,3 +1,4 @@
+import { galleryPlate } from './gallery-plates.js'
 import { sites } from './atlas.js'
 
 // Only reuse landmark plates for other listings of the very same subject.
@@ -59,6 +60,7 @@ export async function loadCover(entry, signal) {
     const local = cat === 'art' && localPaintings.get(entry.name)
     if (local && photo?.format === 'plate' && !photo.role && photo.code === '公有领域')
       photo.src = new URL('./plates/' + local + '.jpg', import.meta.url).href
+    if(photo && galleryPlate(entry))photo.src=galleryPlate(entry)
     return photo
   } catch {
     // A failed index request leaves the article's typeset cover intact.

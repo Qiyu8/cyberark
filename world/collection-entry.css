@@ -1,0 +1,63 @@
+#cabinet {
+  color: #ffdb8a;
+}
+#content .card-entry {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  gap: 9px;
+  text-align: left;
+  border: 1px solid #b9985d70;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #604629;
+  background: #fff5de;
+  margin: 12px 0;
+}
+#content .card-entry.unlocked {
+  background: linear-gradient(115deg, #123d46, #1b5550);
+  color: #ffdf9a;
+}
+#content .card-entry:hover {
+  box-shadow: 0 0 0 2px #d9a44899;
+}
+#content .card-entry span {
+  flex: 1;
+  font-weight: bold;
+}
+.card-entry small {
+  white-space: nowrap;
+}
+@media (max-width: 370px) {
+  body > header nav {
+    gap: 3px;
+  }
+  body > header nav button,
+  body > header #companions,
+  body > header #voyage {
+    height: 31px;
+    width: 31px;
+  }
+  body > header .brand svg {
+    width: 32px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1210px) {
+  body.indoors #hallNav {
+    top: 78px;
+  }
+}
+.hall-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.hall-links .btn.across {
+  margin-top: 0;
+}
+@media (min-width: 851px) and (max-width: 1250px) {
+  body > #paris {
+    left: 45%;
+  }
+}

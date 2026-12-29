@@ -1,0 +1,121 @@
+#companions {
+  border-radius: 30px;
+  color: #e0fff3;
+  border: 1px solid #c3f5dc80;
+  background: #144552ed;
+  gap: 5px;
+  padding: 0 12px;
+  font-weight: 700;
+  width: auto;
+}
+#companions svg {
+  width: 29px;
+  height: 29px;
+}
+#companions:hover {
+  background: #13685c;
+}
+.journeyHero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #e2fff6;
+  background: radial-gradient(ellipse at 91% 30%, #369486, transparent 55%), #154152;
+  border-radius: 16px;
+  padding: 17px 18px;
+  margin: 16px 0 12px;
+}
+.journeyHero b {
+  font-size: 18px;
+  color: #ffe2a1;
+}
+.journeyHero svg {
+  width: 68px;
+  height: 68px;
+}
+.journeyHero span,
+.journey small {
+  display: block;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.journey button {
+  background: #f2e9d9;
+  border-radius: 12px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  padding: 13px;
+  width: 100%;
+}
+.journey kbd {
+  color: white;
+  background: #265866;
+  font: bold 15px Georgia;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 50%;
+}
+.journey small {
+  color: #4c6167;
+}
+.journey em {
+  font-weight: 700;
+  color: #83521a;
+  white-space: nowrap;
+  margin-left: auto;
+}
+@media (max-width: 1160px) {
+  #companions,
+  #voyage {
+    padding: 0;
+    width: 46px;
+  }
+  #companions span,
+  #voyage span {
+    display: none;
+  }
+}
+@media (max-width: 990px) {
+  body > header nav {
+    gap: 6px;
+  }
+  body > header nav button,
+  #companions,
+  #voyage {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 650px) {
+  body > header .brand div {
+    display: none;
+  }
+  body > header nav {
+    gap: 5px;
+  }
+  body > header nav button,
+  #companions,
+  #voyage {
+    width: 35px;
+    height: 35px;
+  }
+  #companions svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 370px) {
+  .journey button {
+    padding: 9px;
+    gap: 6px;
+  }
+  .journey small {
+    font-size: 12px;
+  }
+}

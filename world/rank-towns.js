@@ -1,4 +1,7 @@
 import * as T from '../vendor/three.module.min.js'
+import { hallNames, mainScale, shopScale } from './hall-plan.js'
+import { constructHall } from './hall-models.js'
+import { passingClouds, windowLights } from './outdoor-light.js'
 import { stoneFinish } from './surfaces.js'
 
 // The regional palette and ornament follow the subject of the exhibition.
@@ -53,7 +56,9 @@ const block = new T.BoxGeometry(),
 const hip = new T.CylinderGeometry(0.18, 0.7071, 1, 4).rotateY(pi / 4)
 const stone = new T.MeshStandardMaterial({ roughness: 0.9, flatShading: true })
 stoneFinish(stone)
+passingClouds(stone)
 const paint = new T.MeshLambertMaterial({ flatShading: true })
+windowLights(paint)
 function keyHash(key) {
   let h = 62
   for (const ch of key) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0
@@ -76,65 +81,136 @@ const fronts = [
   { x: 10.5, z: 10.5, landing: 8.45 },
   { x: 16.4, z: 16.4, landing: 14.2 },
 ]
+const blocks = new WeakMap()
+const shops = [
+  'main',
+  'read',
+  'map',
+  'feature',
+  'chime',
+  'journal',
+  'postal',
+  'pick',
+  'next',
+  'focus',
+  'challenge',
+  'favorites',
+]
+const shopNames = [
+  '',
+  '旧书铺',
+  '旅行社',
+  '',
+  '八音屋',
+  '探险公会',
+  '邮局',
+  '惊喜集市',
+  '驿站',
+  '',
+  '谜题社',
+  '收藏室',
+]
+const colors = [
+  0x183f65, 0x885337, 0x354f88, 0x216c71, 0x73458b, 0x375b37, 0xb23535, 0x995520, 0x3a6381, 0x6c3759,
+  0x276256, 0x8a4934,
+]
 export function entrances(c) {
   if (!c?.group) return []
+  if (blocks.has(c)) return blocks.get(c)
   const points = []
   for (const side of [-1, 1])
     for (const end of [-1, 1])
-      for (const f of fronts) points.push({ x: c.x + side * f.landing, z: c.z + end * f.z })
+      for (const f of fronts) {
+        const i = points.length
+        const kind = shops[i]
+        const item =
+          kind === 'feature'
+            ? c.items[Math.floor(c.items.length / 2)]
+            : kind === 'focus'
+              ? c.items.at(-1)
+              : null
+        const purpose = shopNames[i] || (kind === 'main' ? '主馆' : kind === 'feature' ? '精选馆' : '压轴馆')
+        const ranking = c.group.subName
+        const rankLabel = item ? '第 ' + item.rank + ' 名' : c.range
+        const title = [ranking, rankLabel, purpose, item?.name].filter(Boolean).join(' · ')
+        points.push({
+          x: c.x + side * (kind === 'main' ? 5.5 - 1.24 * mainScale - 0.67 : f.landing),
+          z: c.z + end * f.z,
+          index: i,
+          kind,
+          title,
+          ranking,
+          rankLabel,
+          purpose,
+          landmark: kind === 'main' ? hallNames[c.hall] : null,
+          item,
+          color: colors[i],
+          address: c.address + '-' + String(i + 1).padStart(2, '0'),
+        })
+      }
+  blocks.set(c, points)
   return points
 }
 
-// The entire street uses one painted plaque. Leave the source string intact,
-// including all qualifiers, punctuation and the Top count.
+// Bake all twelve different signs into one atlas to keep one draw call per street.
 function signs(c, theme, placements) {
   if (!globalThis.document || !placements.length) return
   const canvas = document.createElement('canvas')
-  canvas.width = 768
-  canvas.height = 208
+  const width = 384,
+    height = 112
+  canvas.width = width * 3
+  canvas.height = height * 4
   const ctx = canvas.getContext('2d')
   const name = c.group.subName
-  const lacquer = ctx.createLinearGradient(0, 0, 0, 208)
-  lacquer.addColorStop(0, '#' + theme.accent.toString(16).padStart(6, '0'))
-  lacquer.addColorStop(1, '#101f30')
-  ctx.fillStyle = lacquer
-  ctx.fillRect(0, 0, 768, 208)
-  ctx.strokeStyle = '#e9af54'
-  for (const pad of [6, 16]) {
-    ctx.lineWidth = pad === 6 ? 7 : 2
-    ctx.strokeRect(pad, pad, 768 - pad * 2, 208 - pad * 2)
-  }
-  for (const x of [41, 727]) {
+  for (const door of entrances(c)) {
     ctx.save()
-    ctx.translate(x, 104)
-    ctx.rotate(pi / 4)
-    ctx.fillStyle = '#ffc56c'
-    ctx.fillRect(-10, -10, 20, 20)
+    ctx.translate((door.index % 3) * width, Math.floor(door.index / 3) * height)
+    const lacquer = ctx.createLinearGradient(0, 0, 0, height)
+    lacquer.addColorStop(0, '#' + door.color.toString(16).padStart(6, '0'))
+    lacquer.addColorStop(1, '#101f30')
+    ctx.fillStyle = lacquer
+    ctx.fillRect(0, 0, width, height)
+    ctx.strokeStyle = '#e9bd71'
+    ctx.lineWidth = 3
+    ctx.strokeRect(4, 4, width - 8, height - 8)
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = '#fff4d3'
+    ctx.font = 'bold 40px "Microsoft YaHei",sans-serif'
+    ctx.fillText(door.ranking, 192, 35, 354)
+    ctx.fillStyle = '#ffcf78'
+    ctx.font = 'bold 32px "Microsoft YaHei",sans-serif'
+    ctx.fillText(door.rankLabel + ' · ' + door.purpose, 192, 80, 354)
     ctx.restore()
   }
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.shadowColor = '#0009'
-  ctx.shadowBlur = 3
-  ctx.fillStyle = '#fff1c8'
-  ctx.font = 'bold 90px "Microsoft YaHei",sans-serif'
-  const split = name.match(/^(.*?)(\s*Top\s*\d+)$/i)
-  if (split && ctx.measureText(name).width > 710) {
-    ctx.font = 'bold 84px "Microsoft YaHei",sans-serif'
-    ctx.fillText(split[1], 384, 79, 646)
-    ctx.font = 'bold 63px Georgia,serif'
-    ctx.fillStyle = '#ffcd76'
-    ctx.fillText(split[2].trim(), 384, 151, 640)
-  } else ctx.fillText(name, 384, 107, 646)
   const geometry = new T.BufferGeometry(),
     pos = [],
     uv = [],
     indices = []
-  for (const { x, y, z, side } of placements) {
-    const u = side * 1.18
+  for (const { x, y, z, side, scale } of placements) {
+    const u = side * 1.18 * scale,
+      halfHeight = 0.32 * scale
     const n = pos.length / 3
-    pos.push(x, y - 0.32, z - u, x, y - 0.32, z + u, x, y + 0.32, z + u, x, y + 0.32, z - u)
-    uv.push(0, 0, 1, 0, 1, 1, 0, 1)
+    pos.push(
+      x,
+      y - halfHeight,
+      z - u,
+      x,
+      y - halfHeight,
+      z + u,
+      x,
+      y + halfHeight,
+      z + u,
+      x,
+      y + halfHeight,
+      z - u,
+    )
+    const k = n / 4,
+      left = (k % 3) / 3,
+      right = left + 1 / 3,
+      top = 1 - Math.floor(k / 3) / 4,
+      bottom = top - 1 / 4
+    uv.push(left, bottom, right, bottom, right, top, left, top)
     indices.push(n, n + 1, n + 2, n, n + 2, n + 3)
   }
   geometry.setIndex(indices)
@@ -173,7 +249,9 @@ export function buildTown(c, model) {
   let bx = 0,
     bz = 0,
     quarter = 0
-  function basis(x, z, k = 0) {
+  let scale = 1
+  function basis(x, z, k = 0, size = 1) {
+    scale = size
     bx = x + c.x
     bz = z + c.z
     quarter = k
@@ -183,8 +261,12 @@ export function buildTown(c, model) {
   function put(geo, tint, x, y, z, w, h, d, detail = false, ax = 0, az = 0) {
     const pass = batches[+detail]
     if (!pass.has(geo)) pass.set(geo, [])
-    o.position.set(bx + cos[quarter] * x + sin[quarter] * z, y, bz + cos[quarter] * z - sin[quarter] * x)
-    o.scale.set(w, h, d)
+    o.position.set(
+      bx + scale * (cos[quarter] * x + sin[quarter] * z),
+      y * scale,
+      bz + scale * (cos[quarter] * z - sin[quarter] * x),
+    )
+    o.scale.set(w * scale, h * scale, d * scale)
     o.rotation.set(ax, (quarter * pi) / 2, az, 'YXZ')
     o.updateMatrix()
     pass.get(geo).push({ matrix: o.matrix.clone(), tint })
@@ -196,6 +278,9 @@ export function buildTown(c, model) {
     put(globe, color, x, y, z, r, r, r, true)
   }
   function portal(w, side) {
+    const door = entrances(c)[placements.length]
+    const dye = door.kind === 'main' ? accent : door.color
+
     const d = w + 0.022
     // A double door with lit panes, knockers, paired sconces and a gilded
     // threshold. Every hall presents the same entry affordance to the player.
@@ -203,7 +288,7 @@ export function buildTown(c, model) {
     box(brass, 0, 0.184, d + 0.07, 1.69, 0.069, 0.13, true)
     const glass = type === 'science' || type === 'nature' ? 0x6ac9c5 : lantern
     for (const s of [-1, 1]) {
-      box(accent, 0.355 * s, 1.19, d + 0.056, 0.68, 1.98, 0.074, true)
+      box(dye, 0.355 * s, 1.19, d + 0.056, 0.68, 1.98, 0.074, true)
       box(wood, 0.356 * s, 0.68, d + 0.1, 0.51, 0.77, 0.038, true)
       box(glass, 0.356 * s, 1.66, d + 0.1, 0.51, 0.81, 0.038, true)
       box(brass, 0.356 * s, 1.66, d + 0.132, 0.039, 0.81, 0.02, true)
@@ -214,9 +299,42 @@ export function buildTown(c, model) {
       put(globe, lantern, s * 0.968, 1.78, d + 0.13, 0.133, 0.272, 0.144, true)
     }
     box(wood, 0, 2.64, d + 0.06, 2.43, 0.708, 0.175, true)
-    placements.push({ x: bx - side * (d + 0.163), y: 2.64, z: bz, side })
+    if (door.kind !== 'main') {
+      for (let j = -3; j <= 3; j++) {
+        const stripe = j % 2 ? dye : cream
+        box(stripe, j * 0.332, 4.02, d + 0.47, 0.333, 0.072, 0.9, true, 0.27)
+        box(stripe, j * 0.332, 3.83, d + 0.892, 0.333, 0.176, 0.054, true)
+      }
+    }
+    if (['read', 'pick', 'postal', 'challenge', 'chime'].includes(door.kind)) {
+      box(wood, 0, 0.53, d + 0.13, 1.72, 0.87, 0.1, true)
+      box(trim, 0, 1, d + 0.14, 1.86, 0.1, 0.13, true)
+      for (let k = -4; k <= 4; k++) {
+        const tint = [brass, 0xb44536, 0x4a8957, 0xdd7939, 0x316590][(k + 4) % 5]
+        if (door.kind === 'pick') {
+          for (let row = 0; row < 2; row++) bead(tint, k * 0.186, 1.12 + row * 0.12, d + 0.129, 0.154)
+        } else {
+          const h = door.kind === 'chime' ? 0.44 - k * 0.067 : 0.22 + 0.06 * ((k + 5) % 3)
+          put(
+            door.kind === 'chime' ? column : block,
+            door.kind === 'chime' ? brass : tint,
+            k * 0.17,
+            1.05 + h / 2,
+            d + 0.15,
+            0.135,
+            h,
+            0.102,
+            true,
+          )
+        }
+      }
+    }
+    placements.push({ x: bx - side * (d + 0.163) * scale, y: 2.64 * scale, z: bz, side, scale })
   }
+  // Window accessories use a separate sequence so shop colours and floor counts stay stable.
+  let bay = variant % 7
   function facade(y, w, lit) {
+    const motif = (bay++ * 3 + quarter) % 7
     const d = w + 0.016
     for (const s of [-1, 1]) {
       box(wood, s * w * 0.51, y, d, 0.53, 1.15, 0.068, true)
@@ -224,12 +342,35 @@ export function buildTown(c, model) {
       box(trim, s * w * 0.51, y, d + 0.092, 0.044, 0.99, 0.038, true)
       box(trim, s * w * 0.51, y + 0.09, d + 0.091, 0.47, 0.052, 0.042, true)
       box(trim, s * w * 0.51, y - 0.58, d + 0.028, 0.61, 0.09, 0.19, true)
+      const x = s*w*.51
+      if (motif === 1 || motif === 2) {
+        // Slatted shutters, with contrasting hinges.
+        box(accent,x+s*.36,y,d+.061,.16,.99,.063,true)
+        for(const dy of [-.34,.34]) box(wood,x+s*.36,y+dy,d+.1,.162,.049,.037,true)
+      } else if(motif===0 || motif===5) {
+        const tint=model==='pyramid'?0x56875d:0x398149
+        box(model==='palace'?0xa03124:0xab643c,x,y-.53,d+.125,.61,.187,.165,true)
+        put(globe,tint,x,y-.431,d+.127,.59,.198,.21,true)
+        for(let i=-1;i<=1;i++) bead(i===0?0xffcc54:model==='palace'?0xfaa2b7:0xff6e58,x+i*.157,y-.354+i*.023,d+.18,.086)
+        if(y>3)for(let i=0;i<4;i++) bead(tint,x+s*(.207+.022*Math.sin(i*3)),y-.55-i*.102,d+.205,.134-i*.012)
+      }
     }
   }
   function rooftop(y, w, wall, hero) {
     const e = w + 0.285
     box(trim, 0, y, 0, 2 * e, 0.14, 2 * e)
-    if (model === 'pyramid') {
+    if (model === 'arena') {
+      box(0x92816d, 0, y + 0.18, 0, 2 * e, 0.34, 2 * e)
+      for (const s of [-1, 1])
+        for (let i = -1; i <= 1; i++) {
+          box(trim, s * (e - 0.13), y + 0.49, i * (e - 0.13), 0.31, 0.42, 0.34, true)
+          if (!i) box(trim, 0, y + 0.49, s * (e - 0.13), 0.37, 0.42, 0.31, true)
+        }
+      if (hero) box(0x923e35, 0, y + 0.53, 0, 1.3, 0.44, 1.3)
+    } else if (model === 'temple') {
+      put(hip, hero ? 0x41632b : 0x24604b, 0, y + 0.61, 0, e * 2.23, 1.34, e * 2.23)
+      box(wood, 0, y + 0.12, 0, e * 2.17, 0.17, e * 2.17)
+    } else if (model === 'pyramid') {
       box(wall, 0, y + 0.17, 0, 2 * w, 0.24, 2 * w)
       for (let i = 0; i < 4; i++) {
         const q = quarter
@@ -239,10 +380,6 @@ export function buildTown(c, model) {
         quarter = q
       }
       if (hero) put(globe, roof, 0, y + 0.51, 0, 1.62, 1.49, 1.62)
-    } else if (model === 'temple' && hero) {
-      put(column, cream, 0, y + 0.32, 0, 1.88, 0.59, 1.88)
-      put(globe, roof, 0, y + 0.53, 0, 1.97, 1.91, 1.97)
-      bead(brass, 0, y + 1.52, 0, 0.19)
     } else if (model === 'palace') {
       put(hip, hero ? 0xe39b2b : roof, 0, y + 0.44, 0, e * 2.21, 0.89, e * 2.21)
       for (const s of [-1, 1]) {
@@ -264,9 +401,17 @@ export function buildTown(c, model) {
     }
   }
   function hall(x, z, side, index) {
-    basis(x, z, side === 1 ? 3 : 1)
+    basis(x, z, side === 1 ? 3 : 1, placements.length ? shopScale : mainScale)
     const wall = walls[Math.floor(rnd() * 3)]
     const upper = rnd() > 0.35
+    if (!placements.length && c.hall != null) {
+      group.userData.landmark = hallNames[c.hall]
+      constructHall(c.hall, put, { block, globe, column, hip }, accent)
+      portal(0.96, side)
+      // Preserve the street's existing shop colours and window lights.
+      for (let i = 0; i < (upper ? 7 : 3); i++) rnd()
+      return
+    }
     const h = upper ? 4.97 : 3.3
     box(wall, 0, h * 0.5, 0, 1.92, h, 1.92)
     box(trim, 0, 0.147, 0, 2.15, 0.29, 2.15)
@@ -284,7 +429,7 @@ export function buildTown(c, model) {
     rooftop(h, 0.96, wall, index === 0 || index === 2)
   }
   function house(x, z, side, corner) {
-    basis(x, z)
+    basis(x, z, 0, shopScale)
     const wall = walls[Math.floor(rnd() * 3)],
       w = corner ? 1.21 : 1.02
     const storeys = corner ? (rnd() > 0.54 ? 3 : 2) : rnd() > 0.33 ? 2 : 1
@@ -339,6 +484,19 @@ export function buildTown(c, model) {
       arcade(s, t * 10.5, n === variant % 4 || rnd() > 0.47)
       n++
     }
+  // Keep the sightline to the northern landmark clear.
+  {
+    basis(0, 10.5)
+    for (let i = -10; i <= 10; i++) {
+      const u = i * 0.5,
+        y = 4.04 + u * u * 0.035
+      box(wood, u, y, 0, 0.53, 0.04, 0.04, true, 0, u * 0.07)
+      if (i % 4 === 0) {
+        put(globe, lantern, u, y - 0.26, 0, 0.31, 0.44, 0.31, true)
+        box(brass, u, y - 0.52, 0, 0.08, 0.14, 0.08, true)
+      } else box(i % 2 ? accent : 0xe9663b, u, y - 0.22, 0, 0.29, 0.29, 0.045, true, 0, pi / 4)
+    }
+  }
   const near = new T.Group()
   group.add(near)
   for (let pass = 0; pass < 2; pass++)

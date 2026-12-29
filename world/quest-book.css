@@ -1,0 +1,236 @@
+#panel .questRoute {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  margin: 12px 0;
+  padding: 20px 16px;
+  border-radius: 15px;
+  text-align: left;
+  color: #fffae8;
+  line-height: 1.65;
+  background:
+    linear-gradient(90deg, #0c283e 5%, #153452d9 55%, #15345230),
+    center 36% / cover url(plates/gallery-0.jpg);
+}
+#panel .questRoute:hover {
+  box-shadow: 0 0 0 3px #efb558;
+}
+#panel #artRoute {
+  background-image: linear-gradient(90deg, #402522 5%, #402522df 55%, #40252220), url(plates/mona.jpg);
+  background-position: center 30%;
+}
+.questRoute small {
+  color: #ffdb91;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.questRoute strong:after {
+  content: '　›';
+  color: #ffdb91;
+}
+.starBag {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #79531c;
+}
+.starBag span {
+  padding: 6px 12px;
+  background: #f6eace;
+  border: 1px solid #e5ca90;
+  border-radius: 16px;
+}
+.starNotes {
+  margin: 14px 0;
+  color: #60451e;
+}
+.starNotes summary {
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.starDrawing {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #d0a454;
+}
+.starDrawing img {
+  display: block;
+  width: 100%;
+}
+.starDrawing span {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffdf86;
+  background: #071d30cc;
+  border-radius: 8px;
+  font-size: 12px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+#dialControls {
+  position: fixed;
+  bottom: 12px;
+  top: auto;
+  margin: 0 auto;
+  width: min(530px, 96vw);
+  background: #10293ff5;
+  color: #ffdf96;
+  border: 1px solid #fed78b;
+  border-radius: 20px;
+  box-shadow: 0 8px 23px #1313225e;
+  padding: 15px 18px;
+}
+#dialControls::backdrop {
+  background: transparent;
+}
+#dialControls .starDrawing {
+  float: left;
+  width: 31%;
+  margin-right: 15px;
+}
+#dialControls p {
+  font-size: 13px;
+  margin: 5px 0 9px;
+  color: #f6efdd;
+}
+#dialExit {
+  position: absolute;
+  right: 7px;
+  top: 4px;
+  width: 38px;
+  height: 38px;
+  font-size: 24px;
+}
+.ringRow {
+  display: flex;
+  gap: 6px;
+}
+.ringRow button {
+  flex: 1;
+  font-size: 12px;
+  border-radius: 10px;
+  padding: 6px 1px;
+  background: #27425a;
+  border: 1px solid currentColor;
+}
+.ringRow button:hover {
+  background: #395770;
+}
+.ringRow button:nth-child(2) {
+  color: #71e8dd;
+}
+.ringRow button:nth-child(3) {
+  color: #ffa493;
+}
+.ringRow b {
+  display: block;
+  font-size: 15px;
+}
+body.dialView > :not(#world, #dialControls) {
+  visibility: hidden;
+}
+@media (max-width: 520px) {
+  #dialControls {
+    padding: 10px;
+    font-size: 13px;
+  }
+  #dialControls .starDrawing {
+    width: 26%;
+    margin-right: 8px;
+  }
+  #dialControls p {
+    font-size: 11px;
+    padding-right: 13px;
+  }
+  .ringRow button {
+    font-size: 10px;
+  }
+}
+@media (max-height: 480px) {
+  #dialControls {
+    bottom: 2px;
+    padding: 6px 12px;
+  }
+  #dialControls .starDrawing {
+    width: 25%;
+  }
+  #dialControls p {
+    margin: 1px 0;
+  }
+}
+.routeList {
+  display: grid;
+  gap: 9px;
+}
+#panel .routeList .questRoute {
+  margin: 0;
+  padding: 11px 16px;
+  position: relative;
+  overflow: hidden;
+}
+#panel .melody {
+  background: linear-gradient(105deg, #462345, #884061);
+}
+#panel .optics {
+  background: linear-gradient(105deg, #063a4c, #146c72);
+}
+#panel .chronicle {
+  background: linear-gradient(105deg, #4b281b, #98512e);
+}
+#panel .routeList small {
+  margin: 0;
+  font-size: 12px;
+}
+#panel .routeList [data-route] strong {
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+#panel .routeList span,
+.missionBanner span {
+  font-size: 12px;
+  color: #fff1d8;
+}
+#panel .routeList b,
+.missionBanner b {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 52px Georgia;
+  color: #ffe8ac;
+  opacity: 0.8;
+}
+.missionBanner {
+  position: relative;
+  border-radius: 12px;
+  padding: 17px 14px;
+  display: grid;
+  color: #ffedbf;
+  gap: 5px;
+}
+.missionBanner strong {
+  font:
+    700 22px SimSun,
+    serif;
+}
+#dialExit {
+  z-index: 2;
+}
+#dialControls[data-hall] {
+  max-height: 50dvh;
+}
+#machineControls > strong {
+  display: block;
+  padding-right: 30px;
+}
+@media (max-height: 600px) {
+  #panel .routeList .questRoute {
+    padding: 6px 12px;
+  }
+}

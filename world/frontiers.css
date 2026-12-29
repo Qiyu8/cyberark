@@ -1,0 +1,356 @@
+#voyage {
+  border-radius: 24px;
+  width: auto;
+  padding: 0 16px;
+  gap: 6px;
+  color: #1f3544;
+  background: linear-gradient(#ffecad, #f7bd59);
+  font-weight: bold;
+  box-shadow:
+    0 2px 10px #0a253f40,
+    inset 0 0 0 1px #fff4cf;
+}
+#voyage:hover {
+  background: #fff1bc;
+}
+#frontiers {
+  padding: 0;
+  border: 0;
+  background: #102e44;
+  color: #fffaea;
+  width: min(930px, 94vw);
+  max-width: 100vw;
+  max-height: 94dvh;
+  border-radius: 24px;
+  overscroll-behavior: contain;
+  box-shadow: 0 14px 80px #041b30aa;
+}
+#frontiers::backdrop {
+  background: #06172c96;
+  backdrop-filter: blur(7px);
+}
+#frontiers.realm {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+.realmRoot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.realmWait {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: #ffd888;
+}
+.voyageMenu {
+  position: relative;
+  padding: 30px;
+  background: radial-gradient(ellipse at 10% 0%, #265565, transparent 65%), #0e263e;
+  box-shadow: inset 0 0 0 1px #ffdb9044;
+  border-radius: inherit;
+}
+.voyageMenu small,
+.routeScore {
+  color: #ffde97;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 700;
+}
+.voyageMenu h2 {
+  font:
+    bold 32px/1.35 SimSun,
+    serif;
+  letter-spacing: 0.12em;
+  margin: 4px 0 22px;
+}
+.voyageClose {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #ffe6aa66;
+  font-size: 23px;
+}
+.voyageGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.voyageGrid button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: #fff7e5;
+  border-radius: 16px;
+  color: #15354b;
+  overflow: hidden;
+}
+.voyageGrid button:hover {
+  box-shadow: 0 0 0 3px #ffcf75;
+}
+.voyageGrid svg {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.voyageGrid strong {
+  font-size: 21px;
+  padding: 16px 18px 5px;
+}
+.routeScore {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  border-radius: 20px;
+  padding: 4px 10px;
+  background: #0a223cdb;
+}
+.routeDescription {
+  font-size: 14px;
+  color: #445b66;
+  padding: 0 18px 18px;
+  line-height: 1.7;
+}
+.routeGo {
+  margin: auto 18px 17px;
+  font-weight: 700;
+  color: #894719;
+}
+.voyageMenu footer {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #d0e7ee;
+}
+@media (max-width: 980px) {
+  #voyage {
+    width: 46px;
+    padding: 0;
+  }
+  #voyage span {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .voyageMenu {
+    padding: 18px 14px;
+  }
+  .voyageMenu h2 {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+  .voyageGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .voyageGrid button {
+    padding-left: 37%;
+    min-height: 135px;
+  }
+  .voyageGrid svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 37%;
+  }
+  .voyageGrid strong {
+    padding: 11px 12px 3px;
+    font-size: 18px;
+  }
+  .routeScore {
+    left: 6px;
+    top: auto;
+    bottom: 6px;
+    font-size: 11px;
+    letter-spacing: 0;
+    padding: 4px 6px;
+    max-width: 34%;
+  }
+  .routeDescription {
+    padding: 0 12px 6px;
+    font-size: 13px;
+  }
+  .routeGo {
+    margin: auto 12px 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 600px), (max-height: 530px) {
+  #voyage {
+    width: 36px;
+  }
+}
+@media (max-width: 385px) {
+  body > header .brand div {
+    display: none;
+  }
+}
+#realmGate {
+  position: absolute;
+  bottom: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 10px 16px;
+  color: #ffe19d;
+  border: 1px solid #ffc559;
+  border-radius: 24px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  #realmGate {
+    bottom: 100px;
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+.trailPorts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+.trailPorts button {
+  flex: 1 1 90px;
+  border-radius: 10px;
+  padding: 9px 2px;
+  background: #ffffff0c;
+  border: 1px solid #b2f4fc36;
+  font-weight: 700;
+  font-size: 14px;
+}
+.trailPorts button:hover {
+  background: #36839655;
+}
+.trailPorts span {
+  display: block;
+  color: #f9d793;
+  font-size: 12px;
+  font-weight: 400;
+}
+.voyageMenu footer {
+  margin-top: 12px;
+}
+@media (max-width: 680px) {
+  .trailPorts button {
+    font-size: 12px;
+    padding: 4px 1px;
+  }
+  .trailPorts {
+    margin-top: 10px;
+  }
+  .voyageMenu footer {
+    font-size: 12px;
+  }
+}
+@media (max-width: 485px) {
+  body:has(#expedition:not([hidden])) #location {
+    visibility: hidden;
+  }
+}
+#frontiers.realm.crossing,
+#frontiers.realm.crossing::backdrop {
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body:has(#frontiers.realm[open]) > :not(dialog, #world) {
+  visibility: hidden !important;
+}
+.passageVeil {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  z-index: 999;
+  opacity: 0;
+}
+.passageVeil.dive {
+  background: radial-gradient(ellipse at top, #beffff, #41ccd7 42%, #167899);
+}
+.passageVeil.dive i {
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 100%;
+  box-shadow:
+    inset 2px 2px 4px #fffe,
+    inset -2px -4px 5px #ffffff70;
+  border: 1px solid #d5ffff88;
+  animation: passageRise 1.45s linear infinite;
+}
+.passageVeil.skies {
+  background: linear-gradient(155deg, #e7f7ff, #fff4eb 70%, #ffdacc);
+}
+.passageVeil.skies i {
+  position: absolute;
+  background: radial-gradient(ellipse, #fff 12%, #fff0 68%);
+  width: 55vw;
+  height: 50vh;
+  animation: passageMist 1.8s linear infinite;
+}
+@keyframes passageRise {
+  from {
+    transform: translateY(35vh);
+  }
+  to {
+    transform: translateY(-85vh);
+  }
+}
+@keyframes passageMist {
+  from {
+    transform: translate(-45%, -50%) scale(0.45);
+  }
+  to {
+    transform: translate(-55%, 10%) scale(2);
+  }
+}
+#realmGate {
+  background: linear-gradient(to right, #0e727c var(--held, 0%), #102c48ee var(--held, 0%));
+}
+.voyageMarket {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e6bf6d88;
+  background: #3f4644;
+  border-radius: 12px;
+  padding: 10px 14px;
+  width: 100%;
+  color: #ffe2a1;
+  font-weight: bold;
+  margin-top: 12px;
+  text-align: left;
+}
+.voyageMarket span {
+  margin-left: auto;
+  color: #fff5dc;
+  font-size: 13px;
+  font-weight: 400;
+}
+.voyageMarket:hover {
+  background: #51594c;
+}
+@media (max-width: 500px) {
+  .voyageMarket {
+    font-size: 13px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .voyageMarket span {
+    font-size: 11px;
+  }
+}

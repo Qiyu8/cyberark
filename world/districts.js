@@ -1,3 +1,6 @@
+import { floorPlan } from './hall-levels.js'
+import { assignHalls, mainScale, shopScale } from './hall-plan.js'
+import { themes, landmark, bankSide, hasStalls } from './town-themes.js'
 import { valleyBlocked } from './town-valleys.js'
 import { challenge } from './challenge.js'
 import { rankings } from './rankings.js'
@@ -145,6 +148,44 @@ export function createCatalog(raw) {
     ].filter(Boolean)
     const route = ordered.flatMap((g) => region.courts.filter((c) => c.group === g))
     region.courts = [...route.slice(west.length), ...route.slice(0, west.length)]
+    const prefix = { athens: '雅', paris: '艺', rome: '罗', beijing: '京', giza: '沙' }[region.id]
+    const streets = {
+      athens: ['橄榄', '月桂', '白石', '陶灯', '星图', '风琴'],
+      paris: ['鸢尾', '蔷薇', '琥珀', '蓝调', '银杏', '绒花'],
+      rome: ['桂冠', '铜狮', '拱廊', '红陶', '金穗', '石松'],
+      beijing: ['青瓦', '海棠', '锦鲤', '朱雀', '松烟', '玉竹'],
+      giza: ['绿洲', '棕榈', '琉璃', '金砂', '日轮', '纸莎草'],
+    }[region.id]
+    const suffixes = [
+      '街',
+      '巷',
+      '坊',
+      '径',
+      '坡',
+      '里',
+      '路',
+      '大道',
+      '广场',
+      '河畔',
+      '花园',
+      '长街',
+      '东街',
+      '西街',
+      '小径',
+      '新街',
+      '高地',
+      '小巷',
+      '庭院',
+      '南街',
+    ]
+    region.courts.forEach((c, i) => {
+      c.address = prefix + String(i + 1).padStart(3, '0')
+      c.streetName = streets[(i + 2) % streets.length] + suffixes[Math.floor(i / streets.length)]
+      const firstRank = c.items[0].rank,
+        lastRank = c.items.at(-1).rank
+      c.range = '第 ' + firstRank + (firstRank === lastRank ? '' : '–' + lastRank) + ' 名'
+      c.districtTitle = c.address + ' · ' + c.streetName + ' · ' + c.range
+    })
     region.width = cols * SIZE
     region.end = SHORE + depth * SIZE
     region.grid = new Map()
@@ -154,6 +195,8 @@ export function createCatalog(raw) {
       const col = (j - half) * (row % 2 ? -1 : 1)
       const c = route[n] || { items: [] }
       c.street = c.parts > 1 ? '第 ' + c.part + ' 街区 / 共 ' + c.parts + ' 区' : ''
+      c.island = region.id
+      c.theme = themes[region.id]
       c.x = col * SIZE
       c.z = SHORE + (row + 0.5) * SIZE
       region.grid.set(col + ',' + row, c)
@@ -162,6 +205,7 @@ export function createCatalog(raw) {
         item.z = c.z + rows[Math.floor(i / 6)]
       })
     }
+    assignHalls(region)
     region.at = (x, z) => region.grid.get(Math.round(x / SIZE) + ',' + Math.floor((z - SHORE) / SIZE))
     region.near = (x, z, radius) => {
       const nearby = []
@@ -181,17 +225,43 @@ export function createCatalog(raw) {
   return { all, regions, byKey, challenge }
 }
 
+export function cartPoint(c) {
+  return { x: c.x + bankSide(c) * 3.75, z: c.z - 4.55 }
+}
 export function onCampus(region, x, z) {
   if (!region) return false
   if (z >= 18 && z < SHORE + 0.6 && Math.abs(x) < 2.35) return true
   if (z < SHORE + 0.45 || z > region.end - 0.45 || Math.abs(x) > region.width / 2 - 0.45) return false
   const c = region.at(x, z)
-  if (!c || valleyBlocked(x, z)) return false
+  if (!c || valleyBlocked(x, z, region.id)) return false
   const dx = x - c.x,
     dz = z - c.z
-  if (Math.abs(Math.abs(dz) - 10.5) < 1.49 && [5.5, 10.5].some((v) => Math.abs(Math.abs(dx) - v) < 1.49))
+  if (c.group) {
+    const site = landmark(c)
+    if (Math.hypot(x - site.x, z - site.z) < 1.36) return false
+    if (region.id === 'rome' && Math.abs(Math.abs(dx) - 2.25) < 0.88 && Math.abs(dz - 6.6) < 0.91)
+      return false
+    if (
+      region.id === 'athens' &&
+      ((Math.abs(Math.abs(dx) - 8) < 0.48 && Math.abs(Math.abs(dz) - 6.5) < 0.48) ||
+        (Math.abs(Math.abs(dx) - 13) < 0.48 && Math.abs(Math.abs(dz) - 3.6) < 0.48))
+    )
+      return false
+    const cart = cartPoint(c)
+    if (Math.abs(x - cart.x) < 1.38 && Math.abs(z - cart.z) < 0.93) return false
+    const market = hasStalls(c)
+    if (
+      Math.abs(Math.abs(dx) - 10) < (market ? 1.46 : 0.47) &&
+      Math.abs(Math.abs(dz) - 4.6) < (market ? 0.85 : 0.47)
+    )
+      return false
+    if (Math.abs(Math.abs(dx) - 2.25) < 0.35 && Math.abs(Math.abs(dz) - 6.6) < 0.35) return false
+  }
+  if (c.group && Math.max(Math.abs(dx + 5.5), Math.abs(dz + 10.5)) < 1.24 * mainScale + 0.32) return false
+  const shopRadius = 1.19 * shopScale + 0.31
+  if (Math.abs(Math.abs(dz) - 10.5) < shopRadius && [5.5, 10.5].some((v) => Math.abs(Math.abs(dx) - v) < shopRadius))
     return false
-  if (Math.abs(Math.abs(dx) - 16.4) < 1.65 && Math.abs(Math.abs(dz) - 16.4) < 1.65) return false
+  if (Math.max(Math.abs(Math.abs(dx) - 16.4), Math.abs(Math.abs(dz) - 16.4)) < 1.44 * shopScale + 0.27) return false
   if (Math.abs(Math.abs(dx) - 2.2) < 0.58 && Math.abs(dz + 16) < 0.58) return false
   return true
 }
@@ -200,6 +270,7 @@ export function inGallery(c, x, z) {
   return (
     Math.abs(x - c.x) <= 16.8 &&
     Math.abs(z - c.z) <= 16.8 &&
+    !floorPlan(c).columns.some(p => (x-p.x)**2 + (z-p.z)**2 < 0.8) &&
     !c.items.some((e) => (x - e.x) ** 2 + (z - e.z) ** 2 < 1.12)
   )
 }

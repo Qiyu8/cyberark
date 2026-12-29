@@ -1,6 +1,7 @@
 import * as T from '../vendor/three.module.min.js'
+import { passingClouds } from './outdoor-light.js'
 import { climates } from './island-climates.js'
-import { wind, noiseMap, plantMaterial, grass, flowers } from './surfaces.js'
+import { wind, noiseMap, plantMaterial, grass, flowers, leaves, frond } from './surfaces.js'
 
 // Kept independent of the catalogue: the navigation module imports these functions.
 const span = 36,
@@ -10,7 +11,13 @@ const smooth = T.MathUtils.smoothstep
 const centerX = (x) => span * Math.floor(x / span + 0.5)
 const centerZ = (z) => shore + 18 + span * Math.floor((z - shore) / span)
 const streamLane = (cx) => cx + (Math.round(cx / span) % 2 ? -5.5 : 5.5)
-const halfWidth = (z) => 0.88 + 0.088 * sin(z * 0.73) + 0.06 * cos(z * 1.18)
+const halfWidth = (z, id) => {
+  const dz = abs(z - centerZ(z))
+  const bay = id === 'paris' ? 1.32 : id === 'beijing' ? 0.61 : 0
+  return (
+    0.88 + 0.088 * sin(z * 0.73) + 0.06 * cos(z * 1.18) + bay * smooth(dz, 1.55, 4) * (1 - smooth(dz, 7.3, 9))
+  )
+}
 function bend(cx, z) {
   const dz = abs(z - centerZ(z))
   const meander = 0.52 * sin(z * 0.51 + cx * 0.29) + 0.17 * cos(z * 0.91 - cx * 0.27)
@@ -20,38 +27,45 @@ export function riverX(c, z) {
   return streamLane(c.x) + bend(c.x, z)
 }
 const deckAt = (dz) => dz <= 1.22 || abs(dz - 16) <= 0.94 || abs(dz - 10.5) <= 1.47
-export function valleyBlocked(x, z) {
+export function valleyBlocked(x, z, id) {
   if (z < shore) return false
   const cx = centerX(x),
     dx = x - streamLane(cx)
-  if (abs(dx) > 2.1) return false
+  if (abs(dx) > 3.45) return false
   const dz = abs(z - centerZ(z))
   if (deckAt(dz)) return false
-  return abs(dx - bend(cx, z)) < halfWidth(z) + 0.22
+  return abs(dx - bend(cx, z)) < halfWidth(z, id) + 0.22
 }
 
-function bankHeight(x, z, cx, dz) {
+function bankHeight(x, z, cx, dz, id) {
   const ax = abs(x - cx)
   const d = abs(x - streamLane(cx) - bend(cx, z))
-  const w = halfWidth(z)
+  const w = halfWidth(z, id)
   if (d < w + 0.43) return -0.46 * (1 - smooth(d, w - 0.21, w + 0.43))
   // Ridges fit between exhibition rows. Level pads remain under every stand and building.
-  const ridge = smooth(ax, 13.84, 17.9) * (1 - smooth(dz, 11.6, 14.5)) * smooth(dz, 1.9, 5.9)
+  const spine = 13.38 + .56*sin(.29*z+.23*x) + .43*cos(.42*x)
+  const ridge = smooth(ax, spine, 17.9) * (1 - smooth(dz, 11.6, 14.5)) * smooth(dz, 1.9, 5.9)
+  const bluff = smooth(ax, 10.97, 15.38) * smooth(dz,1.92,4.95) * (1-smooth(dz,6.21,8.72))
+  const knobs = .67 + .25*cos(x*.45+z*.35) + .08*sin(x*1.3-z*.68)
   const orchard = smooth(ax, 3.85, 7) * (1 - smooth(ax, 10, 14)) * max(0, 1 - ((dz - 5.5) / 1.73) ** 2)
   const folds = 0.77 + 0.17 * sin(z * 0.53 + x * 0.23) + 0.13 * cos(x * 0.85 - z * 0.26)
-  return max(2.28 * ridge, 0.46 * orchard) * folds * smooth(d, w + 0.43, w + 1.85)
+  return (
+    max((id === 'giza' ? 4.7 : id==='rome'?3.28:2.56) * ridge, (id === 'giza' ? 1.13 : 0.56) * orchard, bluff*knobs*(id==='giza'?2.24:1.57)) *
+    folds *
+    smooth(d, w + 0.43, w + 1.85)
+  )
 }
 function deckHeight(u, dz) {
   const arch = dz < 2 ? 0.34 : dz > 14 ? 0.19 : 0.015
   return 0.015 + arch * (1 - (u / 2.04) ** 2)
 }
-export function valleyHeight(x, z) {
+export function valleyHeight(x, z, id) {
   if (z < shore) return 0
   const cx = centerX(x),
     dz = abs(z - centerZ(z)),
     u = abs(x - streamLane(cx))
   if (u < 2.04 && deckAt(dz)) return deckHeight(u, dz)
-  return bankHeight(x, z, cx, dz)
+  return bankHeight(x, z, cx, dz, id)
 }
 
 const landMaterial = new T.MeshLambertMaterial({ vertexColors: true })
@@ -96,6 +110,7 @@ landMaterial.onBeforeCompile = (shader) => {
  `,
     )
 }
+passingClouds(landMaterial)
 const waterMaterial = new T.MeshLambertMaterial({ color: 0x3db4be, side: T.DoubleSide })
 waterMaterial.onBeforeCompile = (shader) => {
   shader.uniforms.grit = { value: noiseMap() }
@@ -122,6 +137,24 @@ waterMaterial.onBeforeCompile = (shader) => {
     )
 }
 
+const nightWater = new T.MeshBasicMaterial({ color: 0x153465, side: T.DoubleSide })
+nightWater.onBeforeCompile = (shader) => {
+  shader.uniforms.flow = wind
+  shader.vertexShader =
+    'varying vec2 st;\n' +
+    shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nst=uv;')
+  shader.fragmentShader =
+    'varying vec2 st;uniform float flow;\n' +
+    shader.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      `
+ float ripple=sin(st.y*32.+flow*3.)*.13+sin(st.y*13.-flow)*.08;
+ float pool=pow(max(0.,cos(st.x*5.+ripple*6.+.7)),6.);
+ outgoingLight+=vec3(1.,.28,.06)*pool*(.1+.7*smoothstep(.02,.21,ripple));
+ #include <opaque_fragment>
+ `,
+    )
+}
 function grid(nx, nz, material, vertex) {
   const xyz = [],
     colors = [],
@@ -159,6 +192,7 @@ export function buildValley(c, model) {
     mineral = new T.Color(theme.paving[1]),
     dark = meadow.clone().multiplyScalar(0.54)
   const color = new T.Color()
+  const id = c.island
   const dry = model === 'pyramid'
   let seed = 87123 + Math.abs(9239 * cx + 17239 * cz)
   function rand() {
@@ -170,12 +204,17 @@ export function buildValley(c, model) {
       z = cz + (v - 0.5) * span
     const dx = x - cx,
       dz = z - cz
-    const y = bankHeight(x, z, cx, abs(dz))
+    const y = bankHeight(x, z, cx, abs(dz), id)
     xyz.push(x, y, z)
     const river = abs(x - riverX(c, z))
-    const wet = 1 - smooth(river, halfWidth(z) + 0.19, halfWidth(z) + 0.83)
+    const wet = 1 - smooth(river, halfWidth(z, id) + 0.19, halfWidth(z, id) + 0.83)
     color.copy(meadow).lerp(dark, 0.25 + 0.14 * sin(z * 0.68 + x * 0.48) + 0.13 * cos(z * 0.82 - x * 0.61))
     color.lerp(mineral, wet * 0.82)
+    // Warm exposed rock above the grass line. Soft contact darkening anchors the houses.
+    color.lerp(mineral, .52*smooth(y,.7,2.4))
+    const rowDist=Math.abs(abs(dz)-10.5)
+    const houseDist=min(max(abs(abs(dx)-5.5),rowDist),max(abs(abs(dx)-10.5),rowDist),max(abs(abs(dx)-16.4),abs(abs(dz)-16.4)))
+    color.multiplyScalar(.61+.39*smooth(houseDist,.68,1.94))
     color.multiplyScalar(1 + min(y, 0.5) * 0.29)
     colors.push(color.r, color.g, color.b)
     const along =
@@ -191,11 +230,16 @@ export function buildValley(c, model) {
     lanes.push(along, across, trail)
   })
   group.add(floor)
-  const stream = grid(1, 96, waterMaterial, (u, v, xyz, colors, lanes, uv) => {
-    const z = cz + (v - 0.5) * span
-    xyz.push(riverX(c, z) + (u * 2 - 1) * (halfWidth(z) + 0.44), -0.082, z)
-    uv.push((u * 2 - 1) * 1.28, z)
-  })
+  const stream = grid(
+    1,
+    96,
+    model === 'palace' ? nightWater : waterMaterial,
+    (u, v, xyz, colors, lanes, uv) => {
+      const z = cz + (v - 0.5) * span
+      xyz.push(riverX(c, z) + (u * 2 - 1) * (halfWidth(z, id) + 0.44), -0.082, z)
+      uv.push((u * 2 - 1) * 1.28, z)
+    },
+  )
   group.add(stream)
   const batches = new Map(),
     transform = new T.Object3D()
@@ -230,7 +274,7 @@ export function buildValley(c, model) {
     }
   }
   function patch(x, z, h) {
-    const floor = bankHeight(x, z, cx, abs(z - cz))
+    const floor = bankHeight(x, z, cx, abs(z - cz), id)
     const paint = theme.flowers[Math.floor(rand() * 3)]
     for (let j = 0; j < 2; j++) {
       const heading = j * PI * 0.5 + rand() * 0.45
@@ -241,14 +285,14 @@ export function buildValley(c, model) {
   for (let i = 0; i < 78; i++) {
     const z = cz - 17.84 + rand() * 35.68,
       sign = i % 2 ? 1 : -1
-    const x = riverX(c, z) + sign * (halfWidth(z) + 0.16 + rand() * 0.29)
+    const x = riverX(c, z) + sign * (halfWidth(z, id) + 0.16 + rand() * 0.29)
     if (deckAt(abs(z - cz))) continue
     const h = 0.052 + rand() * 0.129
     add(
       pebble,
       theme.paving[i % 3],
       x,
-      bankHeight(x, z, cx, abs(z - cz)),
+      bankHeight(x, z, cx, abs(z - cz), id),
       z,
       h * 1.36,
       h,
@@ -265,7 +309,7 @@ export function buildValley(c, model) {
       if (abs(z - cz) < 2.17) continue
       patch(x, z, 0.24 + rand() * 0.57)
       if (k % 6 === 0)
-        add(pebble, dry ? 0xad8050 : 0x877e63, x, valleyHeight(x, z), z, 0.53, 0.38, 0.54, 0, rand() * PI)
+        add(pebble, dry ? 0xad8050 : 0x877e63, x, valleyHeight(x, z, id), z, 0.53, 0.38, 0.54, 0, rand() * PI)
     }
     for (let i = 0; i < 33; i++) {
       const x = cx + sign * (1.65 + rand() * 0.82) + 0.74 * sin(cz * 0.37 + i * 0.37),
@@ -274,15 +318,48 @@ export function buildValley(c, model) {
       patch(x, z, 0.16 + rand() * 0.3)
     }
   }
+  // Small stands of island-specific foliage along the high verges. The open
+  // centre and the 10.5 m door approaches stay clear on every street.
+  for (const sign of [-1,1]) {
+    for(const end of [-1,1]){
+      const x=cx+sign*(14+rand()*2.26),z=cz+end*(4.42+rand()*3.18)
+      const y=valleyHeight(x,z,id),a=rand()*PI
+      if(dry){
+        for(let k=0;k<9;k++){
+          const t=a+k*2.4,r=.49+rand()*.38
+          add(frond,k%2?0x6b9a6d:0x91b15d,x+r*.45*cos(t),y+r*.41,z+r*.45*sin(t),.62,r*1.64,1,-.98,-t)
+        }
+      } else {
+        const tall=model==='arena'
+        const blossom=model==='palace' || (model==='tower'&&rand()<.42)
+        const foliage=blossom?0xf98395:tall?0x255e43:model==='temple'?0x4b8b38:0x4b907a
+        const tint=blossom?0xffbec3:tall?0x478647:0x94be55
+        const h=(tall?3.85:2.53)+rand()*1.78
+        const w=tall?.68:1.07+rand()*.57
+        add(cube,0x70452d,x,y+.28*h-.19,z,.18,.56*h+.4,.2,.07,a)
+        for(let i=0;i<3;i++){
+          const t=a+i*2.094, r=i===0?0:.53*w
+          const u=x+r*cos(t),v=z+r*sin(t),top=y+h*(i===0?.84:.66)
+          add(pebble,i===0?tint:foliage,u,top,v,w*.72,h*(tall?.38:.235),w*.71,0,t)
+          for(let j=0;j<3;j++)
+            add(leaves,j===1?tint:foliage,u,top,v,2.12*w,h*(tall?.94:.73),1,tall?0:.15,t+j*PI/3)
+        }
+      }
+      for(let j=0;j<9;j++){
+        const t=j*2.4
+        patch(x+1.19*sin(t),z+1.11*cos(t),.28+rand()*.46)
+      }
+    }
+  }
   for (const [geo, items] of batches) {
     const plants = plantMaterial(geo)
-    if (!plants && (geo === grass || geo === flowers)) continue
+    if (!plants && (geo === grass || geo === flowers || geo === leaves || geo === frond)) continue
     const mesh = new T.InstancedMesh(geo, plants || stone, items.length)
     items.forEach(([matrix, paint], i) => {
       mesh.setMatrixAt(i, matrix)
       mesh.setColorAt(i, color.setHex(paint))
     })
-    mesh.castShadow = geo === cube
+    mesh.castShadow = geo === cube || geo === pebble
     mesh.receiveShadow = true
     group.add(mesh)
   }

@@ -1,0 +1,292 @@
+{
+  "engine": "edge-tts",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "totalDurationSec": 445.06,
+  "pages": [
+    {
+      "page": 1,
+      "file": "./assets/audio/page01.mp3",
+      "durationSec": 11.587,
+      "paraStartsSec": [
+        2.178,
+        7.519
+      ]
+    },
+    {
+      "page": 2,
+      "file": "./assets/audio/page02.mp3",
+      "durationSec": 17.997,
+      "paraStartsSec": [
+        0.22,
+        4.893,
+        10.955
+      ]
+    },
+    {
+      "page": 3,
+      "file": "./assets/audio/page03.mp3",
+      "durationSec": 8.884,
+      "paraStartsSec": [
+        1.923,
+        6.495
+      ]
+    },
+    {
+      "page": 4,
+      "file": "./assets/audio/page04.mp3",
+      "durationSec": 19.068,
+      "paraStartsSec": [
+        1.786,
+        7.881,
+        13.816
+      ]
+    },
+    {
+      "page": 5,
+      "file": "./assets/audio/page05.mp3",
+      "durationSec": 9.189,
+      "paraStartsSec": [
+        1.938,
+        7.007
+      ]
+    },
+    {
+      "page": 6,
+      "file": "./assets/audio/page06.mp3",
+      "durationSec": 15.975,
+      "paraStartsSec": [
+        2.057,
+        6.381,
+        11.04
+      ]
+    },
+    {
+      "page": 7,
+      "file": "./assets/audio/page07.mp3",
+      "durationSec": 9.628,
+      "paraStartsSec": [
+        1.84,
+        7.844
+      ]
+    },
+    {
+      "page": 8,
+      "file": "./assets/audio/page08.mp3",
+      "durationSec": 19.691,
+      "paraStartsSec": [
+        1.999,
+        8.368,
+        15.386
+      ]
+    },
+    {
+      "page": 9,
+      "file": "./assets/audio/page09.mp3",
+      "durationSec": 10.27,
+      "paraStartsSec": [
+        1.863,
+        7.839
+      ]
+    },
+    {
+      "page": 10,
+      "file": "./assets/audio/page10.mp3",
+      "durationSec": 19.958,
+      "paraStartsSec": [
+        1.967,
+        8.944,
+        15.496
+      ]
+    },
+    {
+      "page": 11,
+      "file": "./assets/audio/page11.mp3",
+      "durationSec": 10.235,
+      "paraStartsSec": [
+        1.801,
+        7.161
+      ]
+    },
+    {
+      "page": 12,
+      "file": "./assets/audio/page12.mp3",
+      "durationSec": 20.116,
+      "paraStartsSec": [
+        2.149,
+        9.417,
+        15.382
+      ]
+    },
+    {
+      "page": 13,
+      "file": "./assets/audio/page13.mp3",
+      "durationSec": 9.64,
+      "paraStartsSec": [
+        1.754,
+        7.523
+      ]
+    },
+    {
+      "page": 14,
+      "file": "./assets/audio/page14.mp3",
+      "durationSec": 18.4,
+      "paraStartsSec": [
+        1.956,
+        6.803,
+        12.634
+      ]
+    },
+    {
+      "page": 15,
+      "file": "./assets/audio/page15.mp3",
+      "durationSec": 9.962,
+      "paraStartsSec": [
+        1.822,
+        8.485
+      ]
+    },
+    {
+      "page": 16,
+      "file": "./assets/audio/page16.mp3",
+      "durationSec": 18.282,
+      "paraStartsSec": [
+        2.084,
+        6.801,
+        13.066
+      ]
+    },
+    {
+      "page": 17,
+      "file": "./assets/audio/page17.mp3",
+      "durationSec": 11.021,
+      "paraStartsSec": [
+        1.884,
+        9.163
+      ]
+    },
+    {
+      "page": 18,
+      "file": "./assets/audio/page18.mp3",
+      "durationSec": 18.568,
+      "paraStartsSec": [
+        2.032,
+        7.771,
+        11.547
+      ]
+    },
+    {
+      "page": 19,
+      "file": "./assets/audio/page19.mp3",
+      "durationSec": 11.588,
+      "paraStartsSec": [
+        1.859,
+        8.884
+      ]
+    },
+    {
+      "page": 20,
+      "file": "./assets/audio/page20.mp3",
+      "durationSec": 20.022,
+      "paraStartsSec": [
+        2.011,
+        9.433,
+        14.194
+      ]
+    },
+    {
+      "page": 21,
+      "file": "./assets/audio/page21.mp3",
+      "durationSec": 11.183,
+      "paraStartsSec": [
+        1.776,
+        8.869
+      ]
+    },
+    {
+      "page": 22,
+      "file": "./assets/audio/page22.mp3",
+      "durationSec": 18.594,
+      "paraStartsSec": [
+        1.564,
+        7.706,
+        14.373
+      ]
+    },
+    {
+      "page": 23,
+      "file": "./assets/audio/page23.mp3",
+      "durationSec": 11.387,
+      "paraStartsSec": [
+        1.787,
+        8.458
+      ]
+    },
+    {
+      "page": 24,
+      "file": "./assets/audio/page24.mp3",
+      "durationSec": 18.648,
+      "paraStartsSec": [
+        1.983,
+        8.013,
+        14.166
+      ]
+    },
+    {
+      "page": 25,
+      "file": "./assets/audio/page25.mp3",
+      "durationSec": 9.84,
+      "paraStartsSec": [
+        1.853,
+        7.444
+      ]
+    },
+    {
+      "page": 26,
+      "file": "./assets/audio/page26.mp3",
+      "durationSec": 20.129,
+      "paraStartsSec": [
+        2.091,
+        9.669,
+        16.028
+      ]
+    },
+    {
+      "page": 27,
+      "file": "./assets/audio/page27.mp3",
+      "durationSec": 10.403,
+      "paraStartsSec": [
+        1.824,
+        8.861
+      ]
+    },
+    {
+      "page": 28,
+      "file": "./assets/audio/page28.mp3",
+      "durationSec": 22.066,
+      "paraStartsSec": [
+        1.944,
+        9.26,
+        17.012
+      ]
+    },
+    {
+      "page": 29,
+      "file": "./assets/audio/page29.mp3",
+      "durationSec": 9.33,
+      "paraStartsSec": [
+        1.877,
+        7.035
+      ]
+    },
+    {
+      "page": 30,
+      "file": "./assets/audio/page30.mp3",
+      "durationSec": 23.403,
+      "paraStartsSec": [
+        1.839,
+        9.881,
+        16.745
+      ]
+    }
+  ]
+}

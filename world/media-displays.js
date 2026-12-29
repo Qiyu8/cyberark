@@ -1,3 +1,4 @@
+import { standHeight } from './hall-levels.js'
 import * as T from '../vendor/three.module.min.js'
 
 // The catalogue supplies only verified cover URLs. A missing cover stays a
@@ -52,8 +53,8 @@ function cover(ctx, record, seed, palette, image) {
     ctx.fillStyle = mid
     ctx.fillRect(-140, -78, 280, 156)
     const phase = seed % 5
-    if (phase === 0 || phase === 3) {
-      circle(ctx, phase === 0 ? 49 : -45, -16, 43, foil)
+    if (phase === 0) {
+      circle(ctx, 49, -16, 43, foil)
       for (let k = 0; k < 4; k++) {
         ctx.beginPath()
         ctx.moveTo(-145, 86)
@@ -65,6 +66,31 @@ function cover(ctx, record, seed, palette, image) {
         ctx.strokeStyle = foil
         ctx.lineWidth = 1.5
         ctx.stroke()
+      }
+    } else if (phase === 3) {
+      ctx.translate(0, 70)
+      for (let j = 0; j < 19; j++) {
+        ctx.rotate(Math.PI / 19)
+        ctx.fillStyle = j % 2 ? ink : foil
+        ctx.beginPath()
+        ctx.moveTo(0, 0)
+        ctx.lineTo(-160, 0)
+        ctx.lineTo(-160, 17)
+        ctx.fill()
+      }
+      circle(ctx, 0, 0, 35, foil)
+    } else if (phase === 4 && !book) {
+      ctx.rotate(-0.18)
+      ctx.fillStyle = ink
+      ctx.fillRect(-160, -52, 320, 104)
+      for (let j = -8; j < 8; j++) {
+        ctx.fillStyle = '#fff3ce'
+        ctx.fillRect(j * 20, -48, 18, 96)
+      }
+      for (let j = -7; j < 8; j++) {
+        if ([0, 3].includes((j + 7) % 7)) continue
+        ctx.fillStyle = ink
+        ctx.fillRect(j * 20 - 7, -50, 12, 59)
       }
     } else if (phase === 1) {
       ctx.strokeStyle = foil
@@ -95,7 +121,8 @@ function cover(ctx, record, seed, palette, image) {
       31,
       262,
     )
-    const title = e.name.replace(/^0\d{2}\s+/, '')
+    const edition = book && e.name.match(/^《([^》]+)》\s*[-—]\s*(.+)$/)
+    const title = edition ? edition[1] : e.name.replace(/^0\d{2}\s+/, '')
     const parts = Array.from(title)
     let line1 = title,
       line2 = ''
@@ -116,7 +143,7 @@ function cover(ctx, record, seed, palette, image) {
     const author = e.fields?.find(([key]) => /^(作者|原著|作词|作曲|演唱|歌手|艺术家|演奏者)$/.test(key))?.[1]
     ctx.fillStyle = foil
     ctx.font = 'bold ' + (book ? 22 : 15) + 'px "Microsoft YaHei",serif'
-    ctx.fillText(String(author || e.subName || ''), 160, book ? 384 : 294, 258)
+    ctx.fillText(String(author || edition?.[2] || e.subName || ''), 160, book ? 384 : 294, 258)
   }
   ctx.strokeStyle = foil
   ctx.lineWidth = 3
@@ -185,7 +212,7 @@ export function buildMediaDisplays(records, model) {
     const palette = palettes[(seed + e.rank * 5) % palettes.length]
     const [ink, mid, foil] = palette
     const base = new T.Matrix4().makeRotationY(e.x > (e.court?.x ?? 0) ? -2.8 : 2.8)
-    base.setPosition(e.x, 1.045, e.z)
+    base.setPosition(e.x, 1.045 + standHeight(e), e.z)
     function frame(x, y, z, w, h, d, rx = 0, ry = 0, rz = 0) {
       object.position.set(x, y, z)
       object.scale.set(w, h, d)

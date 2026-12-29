@@ -1,0 +1,528 @@
+.diveWorld {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #024364;
+  color: #f6ffff;
+  font:
+    600 14px/1.5 'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+  --pad: clamp(12px, 2.2vw, 32px);
+  user-select: none;
+  touch-action: none;
+}
+.diveWorld canvas,
+.diveWorld .diveVignette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.diveWorld canvas {
+  cursor: crosshair;
+}
+.diveWorld .diveVignette {
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 48%, #00163559);
+}
+.diveWorld .diveGlass,
+.diveWorld button {
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #031931e8, #063451c9);
+  backdrop-filter: blur(12px);
+  border: 1px solid #98ece664;
+  box-shadow:
+    inset 0 1px #dbffff24,
+    0 6px 22px #00193238;
+  border-radius: 15px;
+  color: #f6ffff;
+}
+.diveWorld button {
+  min-height: 42px;
+  padding: 9px 15px;
+  font: inherit;
+  cursor: pointer;
+}
+.diveWorld button:hover,
+.diveWorld button:focus-visible {
+  background: #12586a;
+}
+.diveWorld button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.diveWorld .diveStats {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  padding: 13px 17px;
+  width: min(260px, 61%);
+  pointer-events: none;
+}
+.diveWorld .diveRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.diveWorld .diveStats strong {
+  font-size: 18px;
+  color: #ffe19b;
+  letter-spacing: 1px;
+}
+.diveWorld .diveStats b {
+  font-variant-numeric: tabular-nums;
+}
+.diveWorld .diveMeter {
+  margin-top: 6px;
+  font-size: 12px;
+  display: grid;
+  grid-template-columns: 2.6em 1fr 3.2em;
+  align-items: center;
+  gap: 6px;
+  text-align: right;
+}
+.diveWorld .diveMeter i {
+  background: #00182e9e;
+  overflow: hidden;
+  height: 7px;
+  border-radius: 6px;
+}
+.diveWorld .diveMeter span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #26c9eb, #89ffdd);
+}
+.diveWorld .diveMeter:last-child span {
+  background: linear-gradient(90deg, #ff9252, #ffe287);
+}
+.diveWorld .diveStats[data-low] .diveRow + .diveMeter span {
+  background: #ff8362;
+}
+.diveWorld .diveExit {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+}
+.diveWorld .diveGoal {
+  position: absolute;
+  top: var(--pad);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 19px;
+  text-align: center;
+  pointer-events: none;
+}
+.diveWorld .diveGoal small {
+  display: block;
+  font-weight: 500;
+  color: #bcf4f1;
+  font-size: 12px;
+}
+.diveWorld .diveActions {
+  position: absolute;
+  bottom: var(--pad);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.diveWorld kbd {
+  font: 700 12px/1.4 system-ui;
+  border: 1px solid #99dbd4a1;
+  border-radius: 5px;
+  display: inline-block;
+  padding: 0 5px;
+  color: #fff0b3;
+  margin-right: 6px;
+}
+.diveWorld .diveActions button:nth-child(3) {
+  background: linear-gradient(140deg, #ffe6a1, #ffb348);
+  box-shadow:
+    inset 0 1px #fff7c4,
+    0 3px 18px #ffb34c44;
+  color: #102c3f;
+  border-color: #ffe89f;
+}
+.diveWorld .diveActions button:nth-child(3) kbd {
+  color: #102c3f;
+  border-color: #70451b70;
+}
+.diveWorld .diveMove {
+  padding: 10px 16px;
+  font-size: 13px;
+}
+.diveWorld .diveNotice {
+  position: absolute;
+  bottom: calc(var(--pad) + 58px);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  max-width: 92%;
+  width: max-content;
+  pointer-events: none;
+  color: #fff3cd;
+  text-shadow:
+    0 1px 3px #001d38,
+    0 2px 12px #002442;
+  background: #02253b99;
+  padding: 5px 14px;
+  border-radius: 24px;
+}
+.diveWorld .diveLock {
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: 54px;
+  width: 54px;
+  border: 1px solid #c2fff8aa;
+  box-shadow:
+    inset 0 0 12px #92fff537,
+    0 0 10px #92fff536;
+  border-radius: 50%;
+  color: #effffb;
+}
+.diveWorld .diveLock::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  mask-image: conic-gradient(
+    from -14deg,
+    black 28deg,
+    transparent 28deg 90deg,
+    black 90deg 118deg,
+    transparent 118deg 180deg,
+    black 180deg 208deg,
+    transparent 208deg 270deg,
+    black 270deg 298deg,
+    transparent 298deg
+  );
+}
+.diveWorld .diveLock[data-melee] {
+  border-color: #ffda87;
+  color: #ffe199;
+}
+.diveWorld .diveLock b {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  text-shadow: 0 1px 3px #002237;
+  background: #002f45a3;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+@media (max-width: 850px), (pointer: coarse) {
+  .diveWorld .diveStats {
+    padding: 9px 11px;
+  }
+  .diveWorld .diveStats strong {
+    font-size: 15px;
+  }
+  .diveWorld .diveMove,
+  .diveWorld kbd {
+    display: none;
+  }
+  .diveWorld .diveGoal {
+    top: calc(var(--pad) + 54px);
+    right: var(--pad);
+    left: auto;
+    transform: none;
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+  .diveWorld .diveGoal small {
+    display: none;
+  }
+  .diveWorld .diveNotice {
+    font-size: 12px;
+  }
+  .diveWorld .diveActions button {
+    padding: 9px 12px;
+  }
+}
+@media (max-width: 480px) {
+  .diveWorld .diveGoal {
+    top: calc(var(--pad) + 99px);
+    left: var(--pad);
+    right: auto;
+    font-size: 11px;
+  }
+  .diveWorld .diveStats {
+    width: min(215px, 57%);
+  }
+  .diveWorld .diveStats strong {
+    letter-spacing: 0;
+  }
+  .diveWorld .diveStats b {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .diveWorld .diveGoal {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .diveWorld .diveStats strong {
+    font-size: 13px;
+  }
+}
+.diveWorld .diveSurface {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(120deg, #005b60, #12727f);
+  border-color: #f2ffec;
+  color: #faffdb;
+  box-shadow: 0 4px 20px #06344647;
+  white-space: nowrap;
+}
+.diveWorld .diveSurface:hover {
+  background: #055861;
+}
+.diveWorld > :is(.diveNotice, .diveStats, .diveActions, .diveGoal, .diveLock) {
+  transition: opacity 0.35s;
+}
+.diveWorld[data-passage] > :is(.diveNotice, .diveStats, .diveActions, .diveGoal, .diveLock, .diveSurface) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (max-height: 420px) {
+  .diveWorld .diveSurface {
+    top: calc(var(--pad) + 16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diveWorld > :is(.diveNotice, .diveStats, .diveActions, .diveGoal, .diveLock) {
+    transition: none;
+  }
+}
+
+.diveWorld .trialOpen {
+  position: absolute;
+  right: var(--pad);
+  top: calc(var(--pad) + 50px);
+  border-color: #ffe29c;
+  color: #ffe29c;
+}
+.diveWorld .trialSkill {
+  min-width: 92px;
+  color: #8cfff4;
+  border-color: #70fff0;
+}
+.diveWorld[data-trial] :is([data-action='KeyJ'], [data-action='KeyK']),
+.diveWorld[data-passage] :is(.trialOpen, .trialGauge),
+.diveWorld .diveNotice:empty,
+.diveWorld .trialPanel[hidden],
+.diveWorld [hidden] {
+  display: none;
+}
+.diveWorld .trialGauge {
+  position: absolute;
+  left: 50%;
+  top: 63%;
+  transform: translateX(-50%);
+  width: min(240px, 60%);
+  height: 12px;
+  border: 2px solid #dafbff;
+  border-radius: 10px;
+  background: linear-gradient(to right, #0a2647 27.5%, #ffbf41 27.5% 72.5%, #0a2647 72.5%);
+  box-shadow: 0 3px 14px #001031cc;
+  pointer-events: none;
+}
+.trialGauge i {
+  position: absolute;
+  top: -6px;
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+  background: white;
+  box-shadow: 0 0 6px #03334e;
+}
+.diveWorld .trialPanel {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #03132a9c;
+  backdrop-filter: blur(7px);
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: var(--pad);
+}
+.trialPanel article {
+  margin: auto;
+  width: min(800px, 100%);
+  box-sizing: border-box;
+  border: 1px solid #61e0ef57;
+  background: radial-gradient(ellipse at top left, #124961, #061d36 65%);
+  border-radius: 22px;
+  padding: clamp(14px, 3vw, 30px);
+  box-shadow: 0 18px 64px #0013298c;
+}
+.trialPanel header,
+.trialResult {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.trialPanel h2 {
+  margin: 4px 0;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+.trialPanel small,
+.trialPanel footer {
+  color: #99e6e6;
+  font-size: 12px;
+}
+.trialPanel header button {
+  flex-shrink: 0;
+}
+.trialPanel .trialResult {
+  margin: 12px 0;
+  color: #ffe093;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ffce6414;
+}
+.trialModes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+.trialModes > div {
+  --accent: #67f4dc;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #1c5d70a8, #002339);
+  border: 1px solid #9ee9ec44;
+  border-radius: 16px;
+  padding: 16px;
+}
+.trialModes > div:nth-child(2) {
+  --accent: #ffda88;
+  background: linear-gradient(150deg, #51474b, #102940);
+}
+.trialModes > div:nth-child(3) {
+  --accent: #ffadc0;
+  background: linear-gradient(150deg, #45345b, #102440);
+}
+.trialModes b {
+  font-size: 18px;
+  color: var(--accent);
+}
+.trialModes p {
+  flex: 1;
+  color: #e6f6ff;
+  font-weight: 400;
+  line-height: 1.7;
+}
+.trialModes small {
+  margin: 8px 0 12px;
+  color: #c9e5ef;
+}
+.diveWorld .trialModes button[data-play] {
+  background: var(--accent);
+  color: #062037;
+  border-radius: 10px;
+}
+.diveWorld .trialModes button[data-play]:hover {
+  filter: brightness(1.12);
+}
+.diveWorld .trialCourse {
+  padding: 5px;
+  font-size: 12px;
+  border-radius: 9px;
+}
+.trialPanel summary {
+  cursor: pointer;
+  color: #ffe29c;
+  padding: 6px 0;
+}
+.trialPanel details div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px 0;
+}
+.trialPanel details span {
+  color: #789aaa;
+}
+.trialPanel footer {
+  margin-top: 10px;
+  font-weight: 400;
+}
+@media (max-width: 720px) {
+  .trialModes {
+    grid-template-columns: 1fr;
+  }
+  .trialModes p {
+    margin: 6px 0;
+  }
+  .trialPanel header button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .trialPanel details div {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 850px), (pointer: coarse) {
+  .diveWorld .trialSkill {
+    min-width: 60px;
+  }
+  .diveWorld .diveGoal {
+    top: calc(var(--pad) + 99px);
+    left: var(--pad);
+    right: auto;
+  }
+  .diveWorld .diveActions {
+    gap: 5px;
+  }
+  .diveWorld .diveActions button {
+    padding-inline: 9px;
+  }
+}
+@media (max-height: 460px) {
+  .diveWorld .diveGoal {
+    top: var(--pad);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .diveWorld .diveStats {
+    width: min(32%, 215px);
+  }
+  .diveWorld .diveSurface {
+    top: 32%;
+  }
+}
+
+.diveWorld .trialBearing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  font-size: 23px;
+  color: #ffeb99;
+  text-shadow:
+    0 1px 3px #001d38,
+    0 0 12px #ffb637;
+}

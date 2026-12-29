@@ -8,7 +8,7 @@ const catalog = createCatalog(
   JSON.parse(readFileSync(new URL('../data/world-catalog.json', import.meta.url))),
 )
 test('the activity directory reaches each exhibit and collapses repeated experiences after filtering', () => {
-  const expected = { history: 151, painting: 7, listening: 9, literature: 42, science: 6, games: 14 }
+  const expected = { history: 151, painting: 7, listening: 9, literature: 43, science: 6, games: 14 }
   for (const lab of labs) {
     const entries = catalog.all.filter(lab.labTitle)
     const rows = labResults(lab, entries, catalog)

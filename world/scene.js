@@ -1,5 +1,17 @@
+import { floorPlan, standHeight, floorHit } from './hall-levels.js'
+import { passageShot } from './passage.js'
+import { landmark } from './town-themes.js'
+import { streetLife } from './street-life.js'
+import { buildStoryNpc } from './story-npc.js'
+import { displayKind, exhibitionRecords } from './display-catalog.js'
+import { lockLocation, lockView, starLock } from './star-lock.js'
+import { buildArtDisplays } from './art-displays.js'
+import { buildMediaDisplays } from './media-displays.js'
 import { buildInterior } from './interior.js'
 import { buildIndoorItems } from './indoor-items.js'
+import { mainScale, shopScale } from './hall-plan.js'
+import { distantHall } from './hall-models.js'
+import { butterflies, meadowActive, updateOutdoorLight } from './outdoor-light.js'
 import { buildTown, townStyle } from './rank-towns.js'
 import { buildValley, valleyHeight, riverX } from './town-valleys.js'
 import { createResidents } from './residents.js'
@@ -719,26 +731,36 @@ function landscape(model, miniature = false) {
   }
 }
 function environment(scene, renderer) {
-  const horizon = { value: new T.Color() },
+  const clouds = { value: 0 },
+    golden = { value: 0 },
+    dusk = { value: 0 },
+    horizon = { value: new T.Color() },
     zenith = { value: new T.Color() },
     ocean = { value: new T.Color() }
   const sky = new T.Mesh(
     new T.SphereGeometry(820, 40, 24),
     new T.ShaderMaterial({
-      uniforms: { horizon, zenith, grit: { value: noiseMap() }, time: wind },
+      uniforms: { clouds, golden, dusk, horizon, zenith, grit: { value: noiseMap() }, time: wind },
       side: T.BackSide,
       depthWrite: false,
       vertexShader:
         'varying vec3 dir; void main(){dir=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:
         cloudShader +
-        `uniform vec3 horizon,zenith; varying vec3 dir; void main(){
+        `uniform float dusk,clouds,golden; uniform vec3 horizon,zenith; varying vec3 dir; void main(){
       float h=clamp(normalize(dir).y*2.35,0.,1.);
       vec3 c=mix(horizon,zenith,pow(h,.58));
       vec3 ray=normalize(dir);
       c=skyClouds(c,ray);
       float glow=max(dot(ray,normalize(vec3(-.52,.37,-1.))),0.);
       c+=vec3(1.,.78,.46)*(.28*pow(glow,12.)+.52*pow(glow,104.)+.7*smoothstep(.9975,.998,glow));
+      vec2 stars=ray.xz/max(.04,ray.y+.16)*133.;
+      float sparkle=step(.993,fract(sin(dot(floor(stars),vec2(77.3,292.2)))*19487.))*(1.-smoothstep(.015,.2,length(fract(stars)-.5)));
+      float moon=distance(ray,normalize(vec3(.34,.32,1.)));
+      vec3 night=mix(vec3(.25,.21,.42),vec3(.026,.052,.178),pow(h,.58))+vec3(.9,.83,.57)*(1.-smoothstep(.045,.049,moon)+.24*exp(-10.*moon))+sparkle;
+      c=mix(c,vec3(1.,.59,.35),golden*pow(1.-h,2.)*.64);
+      c=mix(c,night,dusk);
+      c=mix(c,mix(vec3(.72,.77,.82),vec3(.12,.16,.25),dusk),clouds*(.76-.26*h));
       gl_FragColor=vec4(c,1.);
     }`,
     }),
@@ -766,7 +788,10 @@ function environment(scene, renderer) {
     birds.push(b)
   }
   // These custom shaders write display-space RGB directly.
+  const dayFog = new T.Color(),
+    blueHour = new T.Color(0x292454)
   function setClimate(theme) {
+    dayFog.setHex(theme.horizon)
     horizon.value.setHex(theme.horizon, T.LinearSRGBColorSpace)
     zenith.value.setHex(theme.sky, T.LinearSRGBColorSpace)
     ocean.value.setHex(theme.sea, T.LinearSRGBColorSpace)
@@ -775,14 +800,21 @@ function environment(scene, renderer) {
   }
   return {
     setClimate,
+    sunset(amount, cover, twilight) {
+      clouds.value = cover
+      golden.value = twilight
+      dusk.value = amount
+      scene.fog.color.copy(dayFog).lerp(blueHour, amount)
+    },
     update(t, p, camera, region) {
       sky.position.copy(camera.position)
       clock.value = wind.value = t
+      const hoverGround=region&&p.z>=38?campusHeight(region,p.x,p.z):0
       for (let i = 0; i < motes.count; i++) {
         const u = i * 2.41
         motion.position.set(
           p.x + Math.sin(u) * 12 + Math.sin(t * 0.81 + u) * 2,
-          (((i * 7.3 - t * 0.46) % 9) + 9) % 9,
+          hoverGround + (((i * 7.3 - t * 0.46) % 9) + 9) % 9,
           p.z + Math.cos(u) * 11 + Math.cos(t * 0.72 + u) * 1.7,
         )
         motion.rotation.set(t + u, 2 * u, t * 1.3 + u)
@@ -793,7 +825,7 @@ function environment(scene, renderer) {
       motes.instanceMatrix.needsUpdate = true
       birds.forEach((b, i) => {
         const a = t * 0.077 + i * 4.73
-        b.position.set(p.x + 24 * Math.sin(a), 7.9 + (i % 4) + Math.sin(t * 0.6 + i), p.z + 22 * Math.cos(a))
+        b.position.set(p.x + 24 * Math.sin(a), hoverGround + (p.z>28?12.8:7.9) + (i % 4) + Math.sin(t * 0.6 + i), p.z + 22 * Math.cos(a))
         b.children.forEach(
           (wing, j) => (wing.rotation.z = (j ? 1 : -1) * (0.22 + 0.28 * Math.sin(t * 4 + i))),
         )
@@ -841,7 +873,12 @@ export function createScene(canvas) {
   sun.shadow.mapSize.set(2048, 2048)
   sun.shadow.normalBias = 0.027
   sun.shadow.bias = -0.00025
-  scene.add(sun, new T.HemisphereLight(0xe2f2ff, 0xc6a389, 1.39))
+  const ambient = new T.HemisphereLight(0xe2f2ff, 0xc6a389, 1.39)
+  const lamp = new T.PointLight(0xff943f, 0, 11, 1.65)
+  const daySky = new T.Color(0xe2f2ff),
+    nightSky = new T.Color(0x87a3ff)
+  scene.add(sun, ambient, lamp)
+  const atmosphere = { night: 0, weather: 'clear', hour: 9, overcast: 0 }
   const flight = flightController(),
     weather = environment(scene, renderer),
     { player, animate } = explorer(scene)
@@ -893,7 +930,7 @@ export function createScene(canvas) {
   }
   resize()
   window.addEventListener('resize', resize)
-  let region, style, lastX, lastZ
+  let region, islandId, style, lastX, lastZ
   const loaded = new Map()
   const surveyCamera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 1200)
   let overviewMode = false,
@@ -914,7 +951,8 @@ export function createScene(canvas) {
       mesh.instanceMatrix.needsUpdate = true
     }
   }
-  function release({ ground, gate, buildings, valley, locals }) {
+  function release({ ground, gate, buildings, valley, locals, festival }) {
+    festival?.dispose()
     buildings.dispose()
     valley.dispose()
     locals?.dispose()
@@ -963,13 +1001,65 @@ export function createScene(canvas) {
     town.group.visible = terrain.visible = p.z < 132 && Math.abs(p.x) < 105
     const elevation = campusHeight(region, p.x, p.z)
     sun.target.position.set(p.x, elevation, p.z)
-    sun.position.set(p.x - 18, elevation + 25, p.z + 12)
+
   }
-  scene.add(sun.target)
+  const swarm=butterflies(), swarmOffset=new T.Matrix4(), sunsetColor=new T.Color(0xff9353), moonColor=new T.Color(0x91bcff)
+  scene.add(sun.target,swarm)
   let room = null
+  let race
+  const workshops = new Map()
+  let lockState = { rings: [0, 0, 0], opened: false }
+  function focusLock(enabled) {
+    if (!room?.lock) return
+    room.focused = !!enabled
+    player.visible = !room.focused
+    if (room.focused) {
+      travel = null
+      route = []
+    }
+  }
+  let gilded = []
+  function gild(works) {
+    gilded = works
+    if (!room) return
+    const targets = works.filter((e) => e.court === room.c)
+    if (room.dust) {
+      room.dust.removeFromParent()
+      room.dust.geometry.dispose()
+      room.dust.material.dispose()
+      room.dust = null
+    }
+    if (!targets.length) return
+    const geo = new T.BufferGeometry()
+    const vertices = []
+    for (const e of targets)
+      for (let j = 0; j < 36; j++) {
+        const a = j * 2.4
+        vertices.push(e.x + Math.cos(a) * 0.88, standHeight(e) + 1.9 + Math.sin(a) * 0.94, e.z + 0.28 * Math.sin(a * 3))
+      }
+    geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3))
+    room.dust = new T.Points(
+      geo,
+      new T.PointsMaterial({
+        color: 0xffde72,
+        size: 0.05,
+        transparent: true,
+        depthWrite: false,
+        blending: T.AdditiveBlending,
+      }),
+    )
+    room.inside.add(room.dust)
+  }
   function closeRoom() {
     if (!room) return
+    focusLock(false)
+    room.restorer?.dispose()
+    room.lock?.dispose()
     scene.add(player, marker)
+    room.dust?.geometry.dispose()
+    room.dust?.material.dispose()
+    room.art?.dispose()
+    room.media?.dispose()
     room.shell.dispose()
     room.details.dispose()
     room.pieces.children.forEach((m) => m.dispose())
@@ -1004,9 +1094,38 @@ export function createScene(canvas) {
       new T.HemisphereLight(0xfff4df, 0xe2c9ab, 1.85),
     )
     residents.length = 0
-    room = { c, inside, shell, details, pieces, light }
+    room = { c, plan: floorPlan(c), inside, shell, details, pieces, light }
+    room.workshop = workshops.get(c)
+    const lockPoint = room.workshop ? { x: c.x, z: c.z } : lockLocation(c)
+    if (lockPoint) {
+      room.restorer = buildStoryNpc(c, room.workshop?.quest)
+      inside.add(room.restorer.group)
+      room.lock = room.workshop ? room.workshop.quest.build(lockPoint) : starLock(lockPoint, lockState)
+      room.lockPoint = lockPoint
+      room.lock.group.position.y += room.plan.level(0, 0)
+      inside.add(room.lock.group)
+    }
+    gild(gilded)
+    const current = room
+    // A later hall can be open by the time its predecessor's cover index resolves.
+    exhibitionRecords(c)
+      .then((records) => {
+        if (room !== current) return
+        const framed = records.filter((r) => r.kind === 'portrait' || r.kind === 'painting')
+        const media = records.filter((r) => r.kind === 'book' || r.kind === 'record')
+        if (framed.length) {
+          current.art = buildArtDisplays(framed, style)
+          inside.add(current.art.group)
+        }
+        if (media.length) {
+          current.media = buildMediaDisplays(media, style)
+          inside.add(current.media.group)
+        }
+      })
+      .catch((error) => console.warn('展品加载失败', error))
   }
-  function enter(model, district) {
+  function enter(model, district, id = district?.id) {
+    islandId = id
     closeRoom()
     for (const obj of loaded.values()) release(obj)
     loaded.clear()
@@ -1114,11 +1233,18 @@ export function createScene(canvas) {
           for (const u of [-1, 1])
             for (const v of [-1, 1]) {
               for (const d of [5.5, 10.5, 16.4]) {
-                const h = d === 5.5 ? 3.2 : 4.3 + random() * 1.5
+                if (u === -1 && v === -1 && d === 5.5 && c.hall != null) {
+                  distantHall(c, style.accent, (geo, color, x, y, z, w, h, d, ax, az) => {
+                    const m = shape(root, geo, color, x, y, z, w, h, d)
+                    m.rotation.set(ax, PI / 2, az, 'YXZ')
+                  })
+                  continue
+                }
+                const h = (d === 5.5 ? 3.2 : 4.3 + random() * 1.5) * shopScale
                 const a = x + u * d,
                   b = z + v * (d === 16.4 ? d : 10.5)
-                box(root, style.walls[0], a, h / 2 - 0.1, b, 2.65, h, 2.65)
-                box(root, style.roof, a, h, b, 3.25, 0.66, 3.25)
+                box(root, style.walls[0], a, h / 2 - 0.1, b, 2.65 * shopScale, h, 2.65 * shopScale)
+                box(root, style.roof, a, h, b, 3.25 * shopScale, 0.66 * shopScale, 3.25 * shopScale)
               }
             }
       }
@@ -1141,11 +1267,16 @@ export function createScene(canvas) {
     stream(player.position)
   }
   function elevationAt(x, z) {
-    if (room) return 0
-    return z < 18 ? groundHeight(style, x, z) : campusHeight(region, x, z) + valleyHeight(x, z)
+    if (room) return room.plan.at(x, z)
+    return z < 18 ? groundHeight(style, x, z) : campusHeight(region, x, z) + valleyHeight(x, z, region.id)
   }
   function allowed(x, z) {
-    if (room) return inGallery(room.c, x, z)
+    if (room)
+      return (
+        inGallery(room.c, x, z) &&
+        (!room.restorer || Math.hypot(x - room.restorer.x, z - room.restorer.z) > 0.58) &&
+        (!room.lock || Math.hypot(x - room.c.x, z - room.c.z) > 1.36)
+      )
     if (z >= 18 && onCampus(region, x, z)) return true
     return (
       (Math.hypot(x, z + 4) < 14.35 || Math.hypot(x, z - 8) < 7.12 || Math.hypot(x, z - 14) < 6.04) &&
@@ -1172,17 +1303,25 @@ export function createScene(canvas) {
       height = Math.max(height, overlap * Math.atan2(h, Math.max(0.4, along - r * 0.56)))
     }
     if (room) {
-      for (const e of room.c.items) avoid(e.x, e.z, 0.67, 2.32)
+      for (const post of room.plan.columns) avoid(post.x, post.z, 0.52, post.y + 4.8 - p.y)
+      if (room.lock) avoid(room.c.x, room.c.z, 1, 2.9 + room.plan.level(0,0) - p.y)
+      for (const e of room.c.items) avoid(e.x, e.z, 0.67, 2.38 + standHeight(e) - p.y)
       return height
     }
     if (p.z > 28 && region) {
       for (const c of region.near(p.x, p.z, 12)) {
+        if (c.group) {
+          const station = landmark(c)
+          avoid(station.x, station.z, 1.18, 5)
+          avoid(station.x, c.z - 4.55, 1.1, 2.38)
+        }
         for (const s of [-1, 1]) {
-          for (const t of [-1, 1]) avoid(c.x + s * 16.4, c.z + t * 16.4, 1.68, 6.6)
+          for (const t of [-1, 1]) avoid(c.x + s * 16.4, c.z + t * 16.4, 1.68 * shopScale, 6.6 * shopScale)
           avoid(c.x + s * 2.2, c.z - 16, 0.55, 4)
           for (const t of [-1, 1]) {
-            avoid(c.x + s * 5.5, c.z + t * 10.5, 1.48, 5.2)
-            avoid(c.x + s * 10.5, c.z + t * 10.5, 1.54, 6.4)
+            const mainHall = s === -1 && t === -1 && c.group
+            avoid(c.x + s * 5.5, c.z + t * 10.5, mainHall ? 1.85 * mainScale : 1.48 * shopScale, mainHall ? 7.95 * mainScale : 5.2 * shopScale)
+            avoid(c.x + s * 10.5, c.z + t * 10.5, 1.54 * shopScale, 6.4 * shopScale)
           }
         }
       }
@@ -1196,6 +1335,7 @@ export function createScene(canvas) {
     return height
   }
   function update(time, dt, move) {
+    if (room?.focused) move = { x: 0, y: 0, run: false, fly: false }
     const p = player.position
     let dx = move.x * Math.cos(heading) + move.y * Math.sin(heading),
       dz = move.y * Math.cos(heading) - move.x * Math.sin(heading)
@@ -1223,7 +1363,9 @@ export function createScene(canvas) {
     if (dx || dz) travel = null
     const speed = h
       ? dt * (overviewMode ? 45 : move.run ? 31 : 15)
-      : dt * (p.z > 18 ? (move.run || travel ? 12 : 6.2) : move.run ? 7.7 : 4.55)
+      : dt *
+        (room ? 1 : move.stride || 1) *
+        (p.z > 18 ? (move.run || travel ? 12 : 6.2) : move.run ? 7.7 : 4.55)
     if (travel) {
       dx = travel.x - p.x
       dz = travel.z - p.z
@@ -1277,13 +1419,26 @@ export function createScene(canvas) {
       const reach = dist * Math.cos(angle)
       camera.position.set(
         p.x + Math.sin(heading) * reach,
-        Math.min(8.3, 1.4 + dist * Math.sin(angle + 0.12)),
+        Math.min(8.3, p.y + 1.336 + dist * Math.sin(angle + 0.12)),
         p.z + Math.cos(heading) * reach,
       )
-      camera.lookAt(p.x, 1.38, p.z)
+      camera.position.y = Math.max(camera.position.y, elevationAt(camera.position.x,camera.position.z) + 0.84)
+      camera.lookAt(p.x, p.y + 1.316, p.z)
+      room.restorer?.update(time, p)
+      room.lock?.update(time, dt, room.workshop?.state() ?? lockState)
+      if (room.focused) {
+        if (room.workshop) room.lock.view(camera, canvas.clientHeight)
+        else lockView(camera, room.lockPoint, canvas.clientHeight)
+        camera.position.y += room.plan.level(0,0)
+      }
       camera.updateMatrixWorld()
       room.shell.update(p, camera)
       room.details.update(p, camera)
+      if (room.dust) {
+        room.dust.position.y = 0.065 * Math.sin(time * 2)
+        room.dust.material.opacity = 0.72 + 0.25 * Math.sin(time * 3)
+      }
+      room.media?.update(time)
       renderer.render(room.inside, camera)
       return
     }
@@ -1293,16 +1448,49 @@ export function createScene(canvas) {
       for (const [c, obj] of loaded) {
         obj.buildings.update(p)
         const active = c.group && h < 12 && Math.hypot(c.x - p.x, c.z - p.z) < 32
+        if (active && !obj.festival) {
+          obj.festival = streetLife(c, style)
+          obj.ground.add(obj.festival.group)
+        }
+        if (obj.festival) {
+          obj.festival.group.visible = !!active
+          if (active) obj.festival.update(time, p, race?.court === c ? race.index : -1)
+        }
         if (active) {
           if (!obj.locals) {
             obj.locals = createResidents(c, style)
             obj.ground.add(obj.locals.group)
           }
-          obj.locals.update(time, p, valleyHeight)
+          obj.locals.update(time, p, (x, z) => valleyHeight(x, z, c.island))
           residents.push(...obj.locals.people)
         }
         if (obj.locals) obj.locals.group.visible = !!active
       }
+    const marketNight = !atmosphere.manualTime && style === 'palace' ? T.MathUtils.smoothstep(p.z, 23, 40) : 0
+    const night = overviewMode ? 0 : Math.max(marketNight, atmosphere.night)
+    const cover = overviewMode ? 0 : atmosphere.overcast
+    const twilight = 4 * night * (1 - night)
+    weather.sunset(night, cover, twilight)
+    updateOutdoorLight(night,cover)
+    const centerCourt = meadowActive(atmosphere, h, overviewMode) && region?.at(p.x, p.z)
+    swarm.visible = !!centerCourt?.group
+    if(swarm.visible && swarm.userData.court!==centerCourt) {
+      swarm.userData.court=centerCourt
+      swarm.matrix.copy(courtPlane(centerCourt))
+      swarm.matrixAutoUpdate=false
+      swarm.matrix.multiply(swarmOffset.makeTranslation(centerCourt.x,0,centerCourt.z))
+      swarm.matrixWorldNeedsUpdate=true
+    }
+    // Keep the directional shadow centred on the streamed patch rather than the horizon.
+    const arc=(atmosphere.hour-12)*Math.PI/12
+    const focus=sun.target.position
+    sun.position.set(focus.x+23*Math.sin(arc),focus.y+15+11*Math.abs(Math.cos(arc)),focus.z+13)
+    sun.color.setHex(climates[style].sun).lerp(sunsetColor,.64*twilight).lerp(moonColor,night)
+    sun.intensity = (2.51 - night * 2.18) * (1 - cover * 0.6)
+    ambient.color.copy(daySky).lerp(nightSky, night)
+    ambient.intensity = 1.39 - 0.51 * night
+    lamp.intensity = night * 16
+    if (night) lamp.position.set(p.x + 1.4, p.y + 3, p.z + 1.3)
     hills.visible = !overviewMode && p.z < 120
     beacon.visible = overviewMode
     if (overviewMode && region) {
@@ -1328,7 +1516,9 @@ export function createScene(canvas) {
       }
       return
     }
-    scene.fog.density = T.MathUtils.lerp(p.z > 27 ? 0.029 : 0.016, 0.008, view)
+    scene.fog.density =
+      T.MathUtils.lerp(p.z > 27 ? 0.029 : 0.016, 0.008, view) +
+      (atmosphere.weather === 'mist' ? 0.028 : 0.007) * cover * (1 - view)
     const dist = (camera.aspect < 1 ? 8.2 : 6.65) * zoom + air * (camera.aspect < 1 ? 9 : 6.4)
     const nearWall = Math.max(0, -Math.cos(heading)) * Math.max(0, 1 - p.z / 8)
     const framing = T.MathUtils.lerp(camera.aspect < 1 ? 0.339 : 0.291, 0.2, view)
@@ -1362,7 +1552,36 @@ export function createScene(canvas) {
     renderer.render(scene, camera)
   }
   return {
+    scene,
+    atmosphere,
+    elevationAt,
+    currentIsland: () => islandId,
+    courtAt: (x, z) => region?.at(x, z) ?? null,
+    passageShot(id) {
+      return passageShot({ player, camera, scene, renderer, animate, weather, region, step }, id)
+    },
     residents,
+    gild,
+    get restorer() {
+      return room?.restorer
+    },
+    workshops,
+    trigger(c) {
+      loaded.get(c)?.festival?.trigger()
+    },
+    race(value) {
+      race = value
+    },
+    get apparatus() {
+      return room?.lock
+    },
+    get lock() {
+      return room?.lockPoint
+    },
+    setLock({ rings, opened }) {
+      lockState = { rings: [...rings], opened: !!opened }
+    },
+    focusLock,
     overview(islands, current) {
       chart ??= overview(renderer, islands, miniature)
       return chart(current)
@@ -1388,7 +1607,7 @@ export function createScene(canvas) {
       player.position.set(x, 0.064 + elevationAt(x, z), z)
       player.rotation.y = angle
       heading = angle
-      pitch = z > 20 ? 0.18 : 0.084
+      pitch = room ? ({ science: -0.12, art: 0.02, history: 0.32, book: 0.035 }[room.plan.id] ?? 0.18) : z > 20 ? 0.18 : 0.084
       zoom = 1
       lift = 0
       if (!room) stream(player.position)
@@ -1423,7 +1642,7 @@ export function createScene(canvas) {
         aerialPitch = T.MathUtils.clamp(aerialPitch + dy * 0.004, -1.6, 0.3)
         return
       }
-      pitch = T.MathUtils.clamp(pitch + dy * 0.003, -0.025, 0.8)
+      pitch = T.MathUtils.clamp(pitch + dy * 0.003, room && room.plan.id === 'science' ? -0.24 : -0.025, 0.8)
     },
     zoomBy(d) {
       zoom = T.MathUtils.clamp(zoom + d, 0.68, 1.45)
@@ -1443,7 +1662,7 @@ export function createScene(canvas) {
         for (const e of c.items) {
           const floor = elevationAt(e.x, e.z)
           bounds.min.set(e.x - 0.71, floor, e.z - 0.71)
-          bounds.max.set(e.x + 0.71, floor + 2.36, e.z + 0.71)
+          bounds.max.set(e.x + 0.71, floor + 2.68, e.z + 0.71)
           if (!ray.ray.intersectBox(bounds, hit)) continue
           const distance = hit.distanceTo(camera.position)
           if (distance < best) {
@@ -1457,6 +1676,11 @@ export function createScene(canvas) {
     click(x, y) {
       route = []
       ray.setFromCamera({ x: (x / innerWidth) * 2 - 1, y: 1 - (y / innerHeight) * 2 }, camera)
+      if (room) {
+        const hit = floorHit(room.c, ray.ray)
+        if (hit && allowed(hit.x, hit.z)) navigate(hit.x, hit.z)
+        return
+      }
       // Refine the hit against the local surface as the ray crosses sloping courts.
       let p = player.position.clone()
       for (let i = 0; i < 7 && p; i++) {
@@ -1512,8 +1736,30 @@ const inks = {
   literature: 0x3c529c,
   sports: 0x25836d,
 }
+function arcadeCabinet(g, rank) {
+  const trim = [0xff528c, 0x38e3ed, 0xffb43e, 0xbb85ff][rank % 4]
+  const body = 0x282148
+  box(g, body, 0, 1.66, -0.12, 1.02, 1.32, 0.68)
+  box(g, 0x0a112a, 0, 1.86, 0.23, 0.88, 0.61, 0.04)
+  for (const s of [-1, 1]) {
+    box(g, trim, 0.5 * s, 1.68, -0.08, 0.055, 1.36, 0.79)
+    box(g, body, 0.53 * s, 1.76, -0.08, 0.02, 0.47, 0.47, Math.PI / 4)
+  }
+  box(g, trim, 0, 2.29, 0.04, 1.09, 0.16, 0.68)
+  box(g, body, 0, 1.31, 0.3, 1.04, 0.38, 0.42)
+  box(g, trim, 0, 1.49, 0.38, 1.08, 0.06, 0.41)
+  cyl(g, ivory, -0.28, 1.6, 0.43, 0.019, 0.025, 0.18)
+  rock(g, 0xf42d50, -0.28, 1.7, 0.43, 0.075, 0.075, 0.075)
+  for (const i of [0, 1, 2]) cyl(g, [gold, ivory, 0xf42d50][i], 0.09 + i * 0.13, 1.54, 0.42, 0.05, 0.05, 0.04)
+  // Small pixel mosaics share the hall's instanced geometry.
+  const pixels = [[10, 31, 21, 14, 17], [10, 31, 31, 14, 4], [4, 14, 14, 31, 10], [14, 17, 21, 17, 14]]
+  pixels[rank % 4].forEach((bits, row) => {
+    for (let i = 0; i < 5; i++)
+      if (bits & (1 << i)) box(g, row === 2 ? ivory : trim, (i - 2) * 0.1, 2.06 - row * 0.1, 0.26, 0.094, 0.094, 0.02)
+  })
+}
 function displayPiece(e) {
-  const g = group(e.x, 0.045, e.z)
+  const g = group(e.x, 0.045 + standHeight(e), e.z)
   const ink = inks[e.cat] || blue
   g.rotation.y = e.x > e.court.x ? -2.8 : 2.8
   const accent = [gold, 0xebd9aa, 0x65c5bc, 0xff9957][e.rank % 4]
@@ -1521,6 +1767,61 @@ function displayPiece(e) {
   box(g, ivory, 0, 0.49, 0, 1.14, 0.69, 1.14)
   box(g, ink, 0, 0.77, 0, 1.19, 0.14, 1.19)
   box(g, stone, 0, 0.92, 0, 1.38, 0.16, 1.38)
+  if (/游戏/.test(e.subName)) return arcadeCabinet(g, e.rank)
+  if (displayKind(e) !== 'other') return
+  if (/著名王朝/.test(e.subName)) {
+    const enamel = [0x235b74, 0x8f2930, 0x266151, 0x493770][e.rank % 4]
+    cyl(g, 0x472b21, 0, 1.1, 0, 0.51, 0.58, 0.19, 8)
+    cyl(g, gold, 0, 1.21, 0, 0.49, 0.51, 0.045, 8)
+    if (e.rank % 2) {
+      rock(g, enamel, 0, 1.55, 0, 0.435, 0.41, 0.435)
+      cyl(g, gold, 0, 1.41, 0, 0.49, 0.4, 0.32, 16)
+      for (let n = 0; n < 8; n++) {
+        const a = n * Math.PI / 4, x = 0.46 * Math.sin(a), z = 0.46 * Math.cos(a)
+        cyl(g, gold, x, 1.7, z, 0.02, 0.14, 0.34, 5)
+        rock(g, ivory, x, 1.88, z, 0.06, 0.06, 0.06)
+        rock(g, enamel, x, 1.45, z, 0.069, 0.094, 0.069)
+      }
+      rock(g, gold, 0, 1.97, 0, 0.108, 0.108, 0.108)
+    } else {
+      cyl(g, gold, 0, 1.31, 0, 0.16, 0.34, 0.16)
+      cyl(g, enamel, 0, 1.67, 0, 0.44, 0.16, 0.64, 16)
+      for (const y of [1.56, 1.87, 2.01]) {
+        const r = 0.19 + (y - 1.35) * 0.44
+        cyl(g, gold, 0, y, 0, r, r, 0.053, 16)
+      }
+      for (const s of [-1, 1]) {
+        rock(g, gold, s * 0.405, 1.77, 0, 0.19, 0.27, 0.068)
+        rock(g, enamel, s * 0.405, 1.77, 0, 0.135, 0.19, 0.075)
+      }
+      cyl(g, 0x301c24, 0, 2.04, 0, 0.38, 0.38, 0.018)
+    }
+    return
+  }
+  if (/航空航天/.test(e.subName)) {
+    const panel = 0x245394
+    if (/空间站|卫星|望远镜|探测器|旅行者|空间实验室|天宫|哈勃/.test(e.name)) {
+      cyl(g, gold, 0, 1.34, 0, 0.035, 0.065, 0.68)
+      cyl(g, ivory, 0, 1.72, 0, 0.22, 0.22, 0.77, 12, Math.PI / 2)
+      cyl(g, panel, 0, 1.72, 0.4, 0.15, 0.15, 0.04, 12, Math.PI / 2)
+      box(g, gold, 0, 1.72, 0, 1.56, 0.06, 0.06)
+      for (const s of [-1, 1]) {
+        box(g, gold, s * 0.55, 1.72, 0, 0.5, 0.82, 0.05, -0.35)
+        for (let j = -1; j <= 1; j++)
+          box(g, panel, s * 0.55, 1.72 + j * 0.24, 0.035 - j * 0.088, 0.46, 0.23, 0.04, -0.35)
+      }
+    } else {
+      cyl(g, panel, 0, 1.08, 0, 0.34, 0.45, 0.16)
+      cyl(g, ivory, 0, 1.69, 0, 0.18, 0.18, 1.08)
+      cyl(g, 0xd65935, 0, 2.4, 0, 0.01, 0.18, 0.36)
+      for (const y of [1.36, 1.94, 2.17]) cyl(g, panel, 0, y, 0, 0.187, 0.187, 0.065)
+      for (const s of [-1, 1]) {
+        cyl(g, ivory, s * 0.27, 1.46, 0, 0.093, 0.093, 0.62)
+        cyl(g, accent, s * 0.27, 1.88, 0, 0.01, 0.093, 0.22)
+      }
+    }
+    return
+  }
   const type = ['science', 'technology', 'economy'].includes(e.cat)
     ? 0
     : ['art', 'education', 'literature', 'culture'].includes(e.cat)
@@ -1611,11 +1912,11 @@ function addSign(gate, c) {
   ctx.font = 'bold 40px Microsoft YaHei, sans-serif'
   ctx.textAlign = 'center'
   ctx.fillStyle = '#ffedbc'
-  ctx.fillText(c.group.subName, 256, c.street ? 48 : 62, 460)
-  if (c.street) {
-    ctx.font = 'bold 23px Microsoft YaHei, sans-serif'
+  ctx.fillText(c.group.subName, 256, 45, 460)
+  if (c.districtTitle) {
+    ctx.font = 'bold 25px Microsoft YaHei, sans-serif'
     ctx.fillStyle = '#e8bd70'
-    ctx.fillText(c.street, 256, 79, 460)
+    ctx.fillText(c.range + ' · ' + c.address, 256, 79, 460)
   }
   const texture = new T.CanvasTexture(canvas)
   texture.colorSpace = T.SRGBColorSpace

@@ -1,3 +1,4 @@
+import { standHeight } from './hall-levels.js'
 import * as T from '../vendor/three.module.min.js'
 
 // One tile per catalogue entry. Both faces of the frame sample the same tile.
@@ -183,7 +184,7 @@ export function buildArtDisplays(records, model) {
       ctx.restore()
     }
     anchor.makeRotationY(e.x > (e.court?.x ?? 0) ? -2.8 : 2.8)
-    anchor.setPosition(e.x, 0, e.z)
+    anchor.setPosition(e.x, standHeight(e), e.z)
     let n = stride * i
     function box(color, x, y, z, sx, sy, sz, rz = 0) {
       transform.position.set(x, y, z)

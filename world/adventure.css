@@ -1,0 +1,139 @@
+#adventure {
+  position: absolute;
+  right: var(--edge);
+  top: calc(var(--edge) + 64px);
+  padding: 9px 17px;
+  border-radius: 25px;
+  color: #ffdf93;
+  border: 1px solid #efce85a6;
+  z-index: 3;
+  font-weight: bold;
+}
+body.surveying #adventure {
+  display: none;
+}
+@media (max-width: 800px) {
+  #adventure {
+    top: 124px;
+    right: 12px;
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+}
+@media (max-width: 440px) {
+  #adventure {
+    top: 94px;
+    right: 8px;
+  }
+}
+.lostTriptych {
+  display: flex;
+  gap: 4px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #93754a;
+}
+.lostTriptych span {
+  flex: 1;
+  height: clamp(76px, 17vh, 150px);
+  background-size: cover;
+  background-position: 50% 40%;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  color: #ffebbe;
+  font:
+    bold 16px Georgia,
+    serif;
+  box-shadow: inset 0 -52px 37px -22px #071d30;
+}
+.lostNote {
+  padding: 15px 17px;
+  background: #efe4cb;
+  border-left: 3px solid #af8034;
+  line-height: 1.85;
+  margin: 15px 0;
+  color: #55381b;
+}
+.lostHelp {
+  margin: 15px 0;
+  color: #83541b;
+}
+.lostHelp summary {
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+#panel .lostCheck {
+  background: #f9e5b7;
+  color: #694316;
+  margin-bottom: 9px;
+}
+.lostImage {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto;
+  cursor: crosshair;
+}
+.lostImage img {
+  display: block;
+  max-width: 100%;
+  max-height: 47vh;
+  box-shadow: 0 0 0 3px #aa8043;
+}
+.lostImage i {
+  position: absolute;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 5px #123;
+}
+.lostImage i.found {
+  background: #ffde70;
+  box-shadow: 0 0 20px 9px #ffcd39;
+}
+#lostGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  aspect-ratio: 1.26;
+  max-width: 59vh;
+  margin: auto;
+  background: #102e42;
+  gap: 2px;
+  border: 4px solid #886029;
+}
+#panel #lostGrid button {
+  background-image: url(plates/gallery-0.jpg);
+  background-size: 300% 300%;
+  border-radius: 0;
+  padding: 0;
+  border: 0;
+}
+#lostGrid [aria-pressed='true'] {
+  box-shadow: inset 0 0 0 4px #ffdc76;
+  filter: brightness(1.25);
+}
+.lostPrize {
+  background: center/cover url(plates/gallery-0.jpg);
+  border: 3px double #b88841;
+  border-radius: 12px;
+  height: 30vh;
+  display: grid;
+  place-items: center;
+  color: #ffdf7c;
+  font-size: 76px;
+  text-shadow: 0 3px 12px #0b2145;
+}
+.lostTriptych span.fragment {
+  background-size: 425% auto;
+  background-position: 9% 43%;
+}
+.lostTriptych span.fragment:nth-child(2) {
+  background-position: 78% 24%;
+}
+.lostTriptych span.fragment:nth-child(3) {
+  background-position: 48% 86%;
+}

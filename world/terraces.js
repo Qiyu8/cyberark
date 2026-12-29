@@ -7,15 +7,17 @@ function bank(x) {
   const u = Math.max(0, Math.abs(x) - SIZE / 2)
   return (1 - Math.cos(u * 0.024)) * 2.65 + (1 - Math.cos(u * 0.051)) * 1.1
 }
-function rise(z) {
+function rise(z, id) {
   const u = z - SHORE
+  if (id === 'giza') return 5.8 * (1 - Math.cos(u * 0.038)) + 2.7 * (1 - Math.cos(u * 0.017))
+  if (id === 'paris' || id === 'beijing') return 0.45 * (1 - Math.cos(u * 0.033))
   return (1 - Math.cos(u * 0.036)) * 2.4 + (1 - Math.cos(u * 0.018)) * 2.3
 }
-export function courtPlane({ x, z }) {
+export function courtPlane({ x, z, island }) {
   const west = bank(x - SIZE / 2),
     east = bank(x + SIZE / 2),
-    north = rise(z - SIZE / 2),
-    south = rise(z + SIZE / 2)
+    north = rise(z - SIZE / 2, island),
+    south = rise(z + SIZE / 2, island)
   const dx = (east - west) / SIZE,
     dz = (south - north) / SIZE
   return new T.Matrix4().set(
@@ -46,8 +48,8 @@ export function campusHeight(region, x, z) {
   return (
     bank(a) +
     ((bank(a + SIZE) - bank(a)) * (x - a)) / SIZE +
-    rise(b) +
-    ((rise(b + SIZE) - rise(b)) * (z - b)) / SIZE
+    rise(b, region.id) +
+    ((rise(b + SIZE, region.id) - rise(b, region.id)) * (z - b)) / SIZE
   )
 }
 

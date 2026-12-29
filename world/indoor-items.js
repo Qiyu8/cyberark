@@ -1,3 +1,4 @@
+import { floorPlan, standHeight } from './hall-levels.js'
 import * as T from '../vendor/three.module.min.js'
 import { climates } from './island-climates.js'
 
@@ -141,7 +142,7 @@ export function buildIndoorItems(c, model) {
     aisle.ranks.push(rank)
     aisle.sides.add(Math.sign(x - c.x))
     const yaw = x > c.x ? -2.8 : 2.8
-    const base = frame(x, 0, z, yaw, 1, 1)
+    const base = frame(x, standHeight(item), z, yaw, 1, 1)
     function box(color, u, y, v, w, h, d) {
       fittings.push([color, frame(u, y, v, 0, w, h, d).premultiply(base)])
     }
@@ -163,7 +164,7 @@ export function buildIndoorItems(c, model) {
       last = Math.max(...ranks)
     const num = (rank) => String(rank).padStart(2, '0')
     const range = first === last ? num(first) : num(first) + '–' + num(last)
-    records.push({ range, sides, frames: [frame(c.x, 0.052, z, Math.PI, 1.83, 0.7, 1, -Math.PI / 2)] })
+    records.push({ range, sides, frames: [frame(c.x, 0.052 + floorPlan(c).at(c.x,z), z, Math.PI, 1.83, 0.7, 1, -Math.PI / 2)] })
   }
   if (fittings.length) {
     const bases = new T.InstancedMesh(
@@ -198,7 +199,7 @@ export function buildIndoorItems(c, model) {
         }
       }
       focus.visible = !!closest
-      if (closest) focus.position.set(closest.x, 0.037, closest.z)
+      if (closest) focus.position.set(closest.x, 0.037 + standHeight(closest), closest.z)
     },
     dispose() {
       group.removeFromParent()

@@ -1,4 +1,5 @@
 import * as T from '../vendor/three.module.min.js'
+import { passingClouds } from './outdoor-light.js'
 import { climates } from './island-climates.js'
 import { noiseMap, stoneFinish } from './surfaces.js'
 
@@ -170,9 +171,11 @@ export function buildLandscape(scene, model) {
   `,
       )
   }
+  passingClouds(land)
   ground(group, model, land)
   const town = new T.MeshLambertMaterial()
   stoneFinish(town)
+  passingClouds(town)
   const block = new T.BoxGeometry(),
     dome = new T.SphereGeometry(1, 12, 6, 0, 2 * PI, 0, PI / 2)
   const taper = new T.CylinderGeometry(0.24, 1, 1, 4).rotateY(PI * 0.25)

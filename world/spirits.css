@@ -1,0 +1,317 @@
+#spiritMeet {
+  position: fixed;
+  z-index: 3;
+  transform: translate(-50%, -100%);
+  font-size: 13px;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 18px;
+  border: 1px solid #fff3bc;
+  color: #153f3e;
+  background: linear-gradient(#e5ffdf, #90edc6);
+  box-shadow: 0 3px 15px #12353944;
+  white-space: nowrap;
+}
+#spiritMeet:after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 6px);
+  border: 6px solid transparent;
+  border-top-color: #90edc6;
+}
+#spiritBook {
+  color: #f9f6ea;
+  background: #102840;
+  border: 1px solid #ffda8966;
+  padding: 0;
+  border-radius: 24px;
+  max-width: 96vw;
+  max-height: 94dvh;
+  width: 760px;
+  overscroll-behavior: contain;
+  box-shadow: 0 18px 60px #031427aa;
+}
+#spiritBook::backdrop {
+  background: #04182fab;
+  backdrop-filter: blur(6px);
+}
+#spiritBook.spCapture {
+  width: 444px;
+}
+.spHead {
+  display: flex;
+  align-items: center;
+  padding: 14px 19px 14px 23px;
+  justify-content: space-between;
+  color: #ffde9a;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.spHead button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #fff4;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 20px;
+}
+.spBody {
+  display: grid;
+  grid-template-columns: 242px minmax(0, 1fr);
+  padding: 0 16px 16px;
+  gap: 14px;
+}
+.spCapture .spBody {
+  display: block;
+}
+.spCapture .spIndex {
+  display: none;
+}
+.spIndex {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  height: clamp(360px, 69dvh, 520px);
+  scrollbar-color: #6e92ab transparent;
+  scrollbar-width: thin;
+  gap: 5px;
+  padding: 3px;
+}
+.spIndex button {
+  display: flex;
+  align-items: center;
+  background: #ffffff0d;
+  border-radius: 10px;
+  padding: 10px 9px;
+  gap: 8px;
+  font-size: 14px;
+  text-align: left;
+  flex: none;
+  border: 1px solid transparent;
+}
+.spIndex button[aria-pressed='true'] {
+  border-color: var(--color);
+  background: #fff2;
+}
+.spIndex i {
+  font: 700 12px/29px Georgia;
+  color: #fff;
+  display: block;
+  background: color-mix(in srgb, var(--color), #123343 26%);
+  width: 29px;
+  text-align: center;
+  border-radius: 50%;
+}
+.spIndex small {
+  margin-left: auto;
+  color: #fbd593;
+  font-size: 11px;
+}
+.spProfile {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff6e4;
+  color: #16344a;
+  display: flex;
+  flex-direction: column;
+}
+.spField {
+  position: relative;
+  height: clamp(164px, 34dvh, 270px);
+  background:
+    radial-gradient(ellipse at center, var(--sp), transparent 83%), linear-gradient(#0c243f, #18515d);
+  isolation: isolate;
+  overflow: hidden;
+}
+.spField canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+}
+.spField i {
+  display: block;
+  position: absolute;
+  bottom: 3%;
+  left: 25%;
+  width: 50%;
+  height: 13%;
+  border-radius: 50%;
+  background: radial-gradient(#092133aa, #83fbef33);
+  border: 1px solid #e8fbff83;
+  box-shadow:
+    0 0 16px #abf2ff99,
+    0 0 0 6px #ecfbff22;
+}
+.spField:before,
+.spField:after {
+  content: '✧';
+  position: absolute;
+  left: 18%;
+  top: 25%;
+  font-size: 25px;
+  color: #ffebc2;
+  text-shadow:
+    -14px 56px 0 #ffefaf55,
+    32px -40px 0 #ffefaf44;
+}
+.spField:after {
+  left: 81%;
+  top: 57%;
+  font-size: 19px;
+  pointer-events: none;
+}
+.spField b {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffe0a2;
+  background: #09263dce;
+  padding: 4px 10px;
+  border-radius: 32px;
+  pointer-events: none;
+}
+.spInfo {
+  padding: 17px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.spInfo h2 {
+  font:
+    bold 24px/1.3 SimSun,
+    serif;
+  margin: 0;
+}
+.spInfo p {
+  margin: 7px 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.spAbility {
+  color: #29645d;
+  font-weight: bold;
+  font-size: 14px;
+  padding-bottom: 9px;
+}
+.spActions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid #ddc59b;
+  padding-top: 10px;
+}
+.spActions div {
+  font-size: 13px;
+  color: #75502a;
+  flex-basis: 100%;
+}
+.spActions button {
+  font-size: 14px;
+  font-weight: 700;
+  background: #eedcbd;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+.spActions .spPrimary {
+  color: #112f45;
+  background: linear-gradient(#ffdb89, #ffb94a);
+  flex: 1;
+}
+.spActions .spPrimary:disabled {
+  background: #33576b;
+  color: white;
+  cursor: default;
+}
+.spTrack {
+  position: relative;
+  margin: 10px 4px;
+  background: #163349;
+  border-radius: 16px;
+  height: 13px;
+}
+.spTrack:before {
+  content: '';
+  display: block;
+  margin: auto;
+  width: var(--zone);
+  height: 100%;
+  background: #ffb534;
+  border-radius: 6px;
+}
+.spPin {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 23px;
+  box-shadow: 0 1px 5px #1115;
+  background: #fffcf4;
+  border: 2px solid #184962;
+  border-radius: 8px;
+}
+@media (max-width: 660px) {
+  .spBody {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 10px 10px;
+  }
+  .spHead {
+    padding: 9px 12px;
+  }
+  .spIndex {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    height: auto;
+    padding-bottom: 8px;
+  }
+  .spIndex button {
+    padding: 7px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .spIndex small {
+    display: none;
+  }
+  .spInfo {
+    padding: 12px 15px;
+  }
+  .spField {
+    height: clamp(156px, 31dvh, 240px);
+  }
+  .spInfo h2 {
+    font-size: 22px;
+  }
+  .spInfo p {
+    font-size: 13px;
+  }
+  #spiritMeet {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+}
+@media (max-height: 520px) and (min-width: 620px) {
+  #spiritBook.spCapture {
+    width: 720px;
+  }
+  .spCapture .spProfile {
+    display: grid;
+    grid-template-columns: 40% 60%;
+  }
+  .spCapture .spField {
+    height: 100%;
+  }
+  .spInfo {
+    padding: 10px 13px;
+  }
+}

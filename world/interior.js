@@ -1,20 +1,16 @@
+import { floorPlan } from './hall-levels.js'
+import { steppedHall, libraryFloor, bookSpiral, observatory } from './hall-architecture.js'
+import { hallTheme } from './hall-themes.js'
+import { hallDecor } from './hall-decor.js'
 import * as T from '../vendor/three.module.min.js'
 import { townStyle } from './rank-towns.js'
 import { stoneFinish } from './surfaces.js'
 
 const pi = Math.PI
-const gold = 0xe1aa55,
-  brass = 0x976539,
+const brass = 0x976539,
   coal = 0x172332,
   wood = 0x57372d,
   cream = 0xffedc6
-const styles = {
-  temple: [0x203d64, 0xe9d6b0, 0x76343b],
-  palace: [0x174347, 0xdfb684, 0x96332e],
-  tower: [0x21404c, 0xeed7b8, 0x285c62],
-  pyramid: [0x12525e, 0xeec183, 0x9d4320],
-  arena: [0x532435, 0xe0b690, 0x612b49],
-}
 const hex = (c) => '#' + c.toString(16).padStart(6, '0')
 
 // All four walls carry the same enamel and gilt crest, but its engraving follows the ranking.
@@ -58,6 +54,7 @@ function crest(canvas, theme, title, style) {
     book: 'M0 -22Q-14 -36 -44 -31V26Q-12 20 0 34Q12 20 44 26V-31Q14 -36 0 -22V34M-35 -17L-13 -13M-35 -5L-13 -1M35 -17L13 -13M35 -5L13 -1',
     music:
       'M-16 25V-22L33 -34V13M-16 -9L33 -21M-16 25A13 10 0 1 1 -42 25A13 10 0 1 1 -16 25M33 13A13 10 0 1 1 7 13A13 10 0 1 1 33 13',
+    portrait: 'M0 -40A19 19 0 1 1 0 -2A19 19 0 1 1 0 -40M-39 35Q-38 -3 0 3Q38 -3 39 35Z',
     film: 'M-40 -32H40V32H-40ZM-12 -17L17 0L-12 17ZM-40 -22H40M-40 22H40',
     art: 'M-46 -32H46V32H-46ZM-44 25L-15 -9L4 14L17 0L45 30M32 -14A6 6 0 1 1 20 -14A6 6 0 1 1 32 -14',
     nature: 'M-24 31Q-58 -32 37 -42Q50 32 -24 31L-37 45M-24 31L20 -21M-7 10V-16M-7 10H18',
@@ -136,8 +133,11 @@ export function buildInterior(c, model) {
   const title = c.group?.subName || '方舟典藏'
   group.name = title
   const theme = townStyle(c, model) || { type: 'book', seed: 0, accent: 0x884233 }
-  const style = styles[model] || styles.temple
-  const [ink, stone, carpet] = style
+  const h = hallTheme(c)
+  group.userData.theme = h.id
+  const { ink, stone, carpet, trim: gold } = h
+  const style = [ink, stone, carpet]
+  const emblem = { type: h.id }
   const materials = [],
     geometries = [],
     textures = [],
@@ -159,6 +159,7 @@ export function buildInterior(c, model) {
   const sphere = geometry(new T.SphereGeometry(0.5, 12, 8))
   const hoop = geometry(new T.TorusGeometry(1, 0.028, 6, 48))
   const plane = geometry(new T.PlaneGeometry())
+  const decor = hallDecor(h, { sphere, hoop, pillar, luminous, gilt, cube })
   function panel(w, h, paint) {
     if (!globalThis.document) return luminous
     const canvas = document.createElement('canvas')
@@ -171,7 +172,7 @@ export function buildInterior(c, model) {
     textures.push(tex)
     return material(new T.MeshBasicMaterial({ map: tex }))
   }
-  const plaque = panel(1536, 480, (canvas) => crest(canvas, theme, title, style))
+  const plaque = panel(1536, 480, (canvas) => crest(canvas, emblem, title, style))
   const exit = panel(512, 112, (canvas) => {
     const ctx = canvas.getContext('2d')
     ctx.fillStyle = '#13534f'
@@ -190,10 +191,10 @@ export function buildInterior(c, model) {
   // Batch independently by wall to cut away only the side crossed by the camera.
   function layer(parent, draw) {
     const sets = new Map()
-    function put(geo, mat, tint, x, y, z, w, h, d, rx = 0, ry = 0, rz = 0) {
+    function put(geo, mat, tint, x, y, z, w, h, d, rx = 0, ry = 0, rz = 0, order = 'XYZ') {
       tr.position.set(x, y, z)
       tr.scale.set(w, h, d)
-      tr.rotation.set(rx, ry, rz)
+      tr.rotation.set(rx, ry, rz, order)
       tr.updateMatrix()
       const id = geo.id + '-' + mat.id
       if (!sets.has(id)) sets.set(id, { geo, mat, items: [] })
@@ -222,31 +223,56 @@ export function buildInterior(c, model) {
     ),
   )
   layer(group, (box, put) => {
-    // The continuous plinth continues below the camera when the near wall is cut away.
-    box(0x302634, 0, -0.25, 0, 64, 0.2, 64)
-    box(wood, 0, -0.13, 0, 36.4, 0.18, 36.4)
-    for (let j = -9; j < 9; j++)
-      for (let i = -9; i < 9; i++)
-        box((i + j) % 2 ? stone : cream, i * 2 + 1, -0.049, j * 2 + 1, 1.99, 0.094, 1.99)
-    for (const d of [-1, 1]) {
-      box(ink, d * 17.44, 0.004, 0, 1.12, 0.012, 36)
-      box(ink, 0, 0.005, d * 17.44, 36, 0.014, 1.12)
-      for (const a of [16.97, 17.39, 17.82]) {
-        box(gold, d * a, 0.016, 0, 0.041, 0.004, 36)
-        box(gold, 0, 0.018, d * a, 36, 0.004, 0.041)
-      }
+    const tools = {
+      box,
+      put,
+      pillar,
+      sphere,
+      plaster,
+      gilt,
+      luminous,
+      cube,
+      hoop,
+      group,
+      geometry,
+      material,
+      panel,
     }
-    for (const a of [-15.6, -10.6, -5.55, 5.55, 10.6, 15.6]) {
-      box(brass, a, 0.001, 0, 0.064, 0.005, 34)
-      box(brass, 0, 0.001, a, 34, 0.005, 0.064)
+    const steps = h.id === 'art' || h.id === 'history'
+    if (steps) steppedHall(h, tools)
+    else if (h.id === 'book') {
+      libraryFloor(tools)
+      bookSpiral(tools)
+    } else {
+      if (h.id === 'science') observatory(tools)
+      // The continuous plinth continues below the camera when the near wall is cut away.
+      box(0x302634, 0, -0.25, 0, 64, 0.2, 64)
+      box(wood, 0, -0.13, 0, 36.4, 0.18, 36.4)
+      for (let j = -9; j < 9; j++)
+        for (let i = -9; i < 9; i++)
+          box((i + j) % 2 ? stone : h.tile, i * 2 + 1, -0.049, j * 2 + 1, 1.99, 0.094, 1.99)
+      for (const d of [-1, 1]) {
+        box(ink, d * 17.44, 0.004, 0, 1.12, 0.012, 36)
+        box(ink, 0, 0.005, d * 17.44, 36, 0.014, 1.12)
+        for (const a of [16.97, 17.39, 17.82]) {
+          box(gold, d * a, 0.016, 0, 0.041, 0.004, 36)
+          box(gold, 0, 0.018, d * a, 36, 0.004, 0.041)
+        }
+      }
+      for (const a of [-15.6, -10.6, -5.55, 5.55, 10.6, 15.6]) {
+        box(brass, a, 0.001, 0, 0.064, 0.005, 34)
+        box(brass, 0, 0.001, a, 34, 0.005, 0.064)
+      }
     }
     for (const e of c.items) {
       const x = e.x - c.x,
         z = e.z - c.z
-      box(ink, x, 0.005, z, 2.06, 0.012, 2.06)
-      box(gold, x, 0.013, z, 1.92, 0.01, 1.92)
-      box(wood, x, 0.019, z, 1.84, 0.01, 1.84)
+      const y = floorPlan(c).level(x, z)
+      box(ink, x, y + 0.005, z, 2.06, 0.012, 2.06)
+      box(gold, x, y + 0.013, z, 1.92, 0.01, 1.92)
+      box(wood, x, y + 0.019, z, 1.84, 0.01, 1.84)
     }
+    if (steps || h.id === 'book') return
     box(carpet, 0, 0.012, 0, 3.36, 0.026, 35)
     for (const s of [-1, 1]) {
       for (const d of [1.42, 1.57]) box(gold, d * s, 0.028, 0, 0.044, 0.008, 35)
@@ -268,13 +294,28 @@ export function buildInterior(c, model) {
     wallGroups.push(wall)
     layer(wall, (box, put) => {
       const back = -18
+      if (h.id === 'history') {
+        box(0x51352c, 0, -1.98, back, 36.25, 4.2, 0.3)
+        for (let row = 0; row < 6; row++)
+          for (let i = -6; i < 6; i++)
+            box(
+              [0x865336, 0x996340, 0x73442d][(i + row + 6) % 3],
+              i * 3 + 1.5 * (row % 2),
+              -0.3 - row * 0.61,
+              -17.69,
+              2.96,
+              0.585,
+              0.56,
+            )
+      }
       box(ink, 0, 5, back, 36.25, 10.3, 0.24)
       box(wood, 0, 0.92, -17.8, 36, 1.84, 0.25)
       for (const y of [0.18, 1.55, 1.78, 7.68, 8.36, 9.7])
         box(y === 0.18 ? brass : gold, 0, y, -17.62, 36, 0.087, 0.18, 0, gilt)
       for (let k = -3; k <= 3; k++) {
         const x = k * 5
-        if (k) {
+        if (k && (Math.abs(k) !== 3 || h.id === 'games' || h.id === 'science')) decor.bay(box, put, x, k)
+        else if (k) {
           box(stone, x, 4.67, -17.82, 4.75, 5.74, 0.2)
           box(wood, x, 4.46, -17.67, 3.69, 5.13, 0.16)
           box(gold, x, 4.46, -17.56, 3.51, 4.92, 0.1, 0, gilt)
@@ -296,11 +337,22 @@ export function buildInterior(c, model) {
           box(y === 0.68 || y === 7.28 ? gold : cream, x, y, -17.48, 0.84, 0.2, 0.81)
         }
         box(brass, x, 3.3, -17.19, 0.34, 0.92, 0.21)
-        put(sphere, luminous, 0xffedac, x, 3.58, -17.09, 0.29, 0.52, 0.29)
+        put(sphere, luminous, h.glow, x, 3.58, -17.09, 0.29, 0.52, 0.29)
       }
       // Only the entrance is operable. The other three walls have archival niches.
       box(wood, 0, 2.63, -17.64, 4.34, 5.26, 0.29)
-      if (j !== 0) {
+      if (j !== 0 && h.id !== 'book') {
+        // A smaller relief fits between the skirting and the main nameplate.
+        const inset = (geo, mat, tint, x, y, z, w, height, d, ...angles) =>
+          put(geo, mat, tint, x * 0.75, y * 0.75 - 0.91, z + 0.22, w * 0.75, height * 0.75, d, ...angles)
+        decor.bay(
+          (color, x, y, z, w, height, d, rz = 0, mat = plaster) =>
+            inset(cube, mat, color, x, y, z, w, height, d, 0, 0, rz),
+          inset,
+          0,
+          j,
+        )
+      } else if (j !== 0) {
         const bindings = [ink, theme.accent, 0x774137, 0x367469, 0xb76935, 0xd6c29a]
         for (let row = 0; row < 6; row++) {
           const y = 0.25 + row * 0.72
@@ -345,6 +397,7 @@ export function buildInterior(c, model) {
   const roof = new T.Group()
   group.add(roof)
   layer(roof, (box, put) => {
+    if (h.id === 'science') return
     box(wood, 0, 10.22, 0, 36.5, 0.45, 36.5)
     for (let i = -3; i <= 3; i++) {
       const u = i * 5
@@ -353,29 +406,38 @@ export function buildInterior(c, model) {
       box(gold, u, 9.24, 0, 0.112, 0.03, 36)
       box(gold, 0, 9.22, u, 36, 0.03, 0.112)
     }
-    for (const x of [-7.5, 7.5])
-      for (const z of [-7.5, 7.5]) {
-        box(cream, x, 9.925, z, 4.36, 0.12, 4.36, 0, luminous)
-        put(pillar, gilt, gold, x, 8.77, z, 0.082, 2.42, 0.082)
-        for (const r of [1.41, 1.25]) put(hoop, gilt, gold, x, 7.5, z, r, r, 2.5, pi / 2)
-        for (let i = 0; i < 12; i++) {
-          const a = (i * pi) / 6
-          put(
-            sphere,
-            luminous,
-            0xffe499,
-            x + 1.34 * Math.cos(a),
-            7.7,
-            z + 1.34 * Math.sin(a),
-            0.19,
-            0.46,
-            0.19,
-          )
+    decor.ceiling(box, put)
+    if (['portrait', 'music'].includes(h.id))
+      for (const x of [-7.5, 7.5])
+        for (const z of [-7.5, 7.5]) {
+          box(cream, x, 9.925, z, 4.36, 0.12, 4.36, 0, luminous)
+          put(pillar, gilt, gold, x, 8.77, z, 0.082, 2.42, 0.082)
+          for (const r of [1.41, 1.25]) put(hoop, gilt, gold, x, 7.5, z, r, r, 2.5, pi / 2)
+          for (let i = 0; i < 12; i++) {
+            const a = (i * pi) / 6
+            put(
+              sphere,
+              luminous,
+              0xffe499,
+              x + 1.34 * Math.cos(a),
+              7.7,
+              z + 1.34 * Math.sin(a),
+              0.19,
+              0.46,
+              0.19,
+            )
+          }
         }
-      }
   })
+  const mobile = new T.Group()
+  mobile.name = h.name
+  mobile.position.y = 6.83
+  roof.add(mobile)
+  layer(mobile, decor.mobile)
+  let last = 0,
+    response = 0
   for (const z of [-10, 10]) {
-    const light = new T.PointLight(0xffd09d, 34, 18, 1.45)
+    const light = new T.PointLight(h.glow, 34, 18, 1.45)
     light.position.set(0, 6.4, z)
     group.add(light)
   }
@@ -388,6 +450,17 @@ export function buildInterior(c, model) {
       wallGroups[1].visible = x > -17.02
       wallGroups[2].visible = z < 17.02
       wallGroups[3].visible = x < 17.02
+      const time = performance.now() * 0.001
+      const dt = Math.min(0.08, time - last)
+      last = time
+      const proximity = 1 - T.MathUtils.smoothstep(Math.hypot(p.x - c.x, p.z - c.z), 1.6, 9)
+      response += (proximity - response) * (1 - Math.exp(-dt * 4))
+      mobile.rotation.y += dt * (0.11 + 0.77 * response)
+      mobile.position.y =
+        (h.id === 'science' ? 5.24 : h.id === 'history' ? 2.81 : 6.81) +
+        Math.sin(time * 1.4) * 0.16 -
+        response * 0.5
+      mobile.scale.setScalar(0.85 + 0.24 * response)
       roof.visible = camera.position.y < 8.89
     },
     dispose() {

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="book.css" />
+  <title>思考，快与慢 · 十五场思维实验</title>
+  <main>
+    <header>
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M16 9Q10 5 2 6V25Q10 24 16 28Q22 24 30 25V6Q22 5 16 9V28M6 2Q12 2 16 5Q20 2 26 2" /></svg
+      >思考，快与慢<small>丹尼尔·卡尼曼 著</small><button id="contents">目录</button
+      ><button id="listen">▶　听旁白</button><button id="exit" aria-label="关闭绘本" hidden>×</button>
+    </header>
+    <canvas aria-label="立体棒球场，木质球棒与红线棒球"></canvas>
+    <article>
+      <section>
+        <label></label>
+        <h1></h1>
+        <p></p>
+        <p></p>
+        <div id="choices" role="group" aria-label="你的选择"></div>
+      </section>
+      <section hidden>
+        <label></label>
+        <h1></h1>
+        <p></p>
+        <p></p>
+        <p></p>
+      </section>
+    </article>
+    <footer>
+      <button id="prev"></button><span id="progress"></span><output aria-live="polite"></output
+      ><button id="flip"></button>
+    </footer>
+    <aside hidden role="dialog" aria-modal="true" aria-label="绘本目录">
+      <div>
+        <h2>思考，快与慢</h2>
+        <span>互动改编　／　五部十五场实验</span><button id="resume">继续阅读　×</button>
+      </div>
+      <nav></nav>
+      <div id="summary"></div>
+    </aside>
+    <audio preload="auto"></audio>
+  </main>
+  <script type="module" src="reader.js"></script>
+</html>

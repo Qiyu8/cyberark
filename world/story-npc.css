@@ -1,0 +1,53 @@
+.restorerAside {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 15px;
+  background: linear-gradient(110deg, #102e3d, #145855);
+  border-radius: 13px;
+  color: #ffe9ba;
+}
+.restorerAside svg {
+  flex: none;
+}
+.restorerAside em {
+  font-size: 14px;
+  line-height: 1.75;
+  font-style: normal;
+}
+#panel .restorerStory p {
+  font-size: 16px;
+  color: #173649;
+  margin: 17px 3px;
+}
+.restorerStory .btn {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+.restorerStory .btn span {
+  font-size: 13px;
+  color: #996229;
+}
+.restorerStory .btn:first-of-type {
+  background: #ffe5a7;
+  border-color: #e2b767;
+}
+@media (max-height: 540px) {
+  .restorerAside {
+    padding: 5px 10px;
+  }
+  .restorerAside svg {
+    width: 40px;
+    height: 40px;
+  }
+  #panel .restorerStory p {
+    margin: 8px 2px;
+    font-size: 14px;
+  }
+  .restorerStory .btn {
+    padding: 6px 10px;
+    margin-top: 5px;
+  }
+}

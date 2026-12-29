@@ -1,0 +1,440 @@
+#sanctuaryClock,
+#sanctuaryEnter {
+  position: absolute;
+  z-index: 3;
+  background: #112e42e8;
+  color: #ffdfa0;
+  border: 1px solid #d5b87b;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 12px;
+  box-shadow: 0 4px 14px #19253533;
+}
+#sanctuaryClock {
+  right: var(--edge);
+  bottom: calc(var(--edge) + 150px);
+}
+#sanctuaryEnter {
+  bottom: 94px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #174b4b;
+  color: #ffe799;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+#sanctuaryClock:hover,
+#sanctuaryEnter:hover {
+  background: #23716c;
+}
+body:is(.surveying, .indoors) :is(#sanctuaryEnter, #sanctuaryClock) {
+  display: none;
+}
+#sanctuaries {
+  padding: 20px 22px 22px;
+  border-radius: 23px;
+  border: 1px solid #ccb57d;
+  background: radial-gradient(ellipse at 95% 0%, #315d64, #112f43 48%, #0b2134);
+  box-shadow: 0 25px 75px #07182677;
+  color: #fff5dc;
+  width: min(96vw, 534px);
+  max-width: 96vw;
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+}
+#sanctuaries::backdrop {
+  background: #061a30a1;
+  backdrop-filter: blur(6px);
+}
+#sanctuaries header {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  pointer-events: auto;
+}
+#sanctuaries h2 {
+  margin: 2px 0 0;
+  font:
+    bold 26px/1.4 SimSun,
+    serif;
+  letter-spacing: 0.1em;
+}
+#sanctuaries small {
+  display: block;
+  color: #c3dedb;
+  font-size: 12px;
+}
+#sanctuaries header small,
+.scStats b,
+#sanctuaries .scLegend b {
+  color: #ffdb8d;
+}
+#sanctuaries button {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #e6fffb0d;
+  color: #ffecbf;
+  border: 1px solid #ffebbd40;
+}
+#sanctuaries button:hover {
+  background: #30858088;
+}
+#sanctuaries button.scClose {
+  padding: 0;
+  border-radius: 100%;
+  width: 36px;
+  height: 36px;
+  font-size: 23px;
+}
+#sanctuaries .scTime,
+.scStats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+#sanctuaries .scTime button {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+#sanctuaries p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #dae6e9;
+  margin: 12px 0;
+}
+.scList {
+  display: grid;
+  gap: 8px;
+}
+#sanctuaries .scList button {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+}
+#sanctuaries .scList button span:last-child {
+  font-size: 13px;
+  color: var(--sc-glow);
+}
+#sanctuaries .scList b small {
+  display: inline-block;
+  font-weight: 400;
+}
+#sanctuaries .scEmblem {
+  font: 28px/1 Georgia;
+  text-align: center;
+  color: var(--sc-glow);
+  text-shadow: 0 0 16px var(--sc-glow);
+}
+.scLegend {
+  padding: 16px;
+  background: #65899f2b;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+#sanctuaries button.scGo,
+#sanctuaries button.scBack {
+  width: 100%;
+  margin-top: 9px;
+}
+#sanctuaries button.scGo,
+#sanctuaries .scKeys button:last-child {
+  background: linear-gradient(160deg, #ffedb1, #f4b95c);
+  color: #193442;
+  font-weight: bold;
+}
+#sanctuaries button.scGo:hover,
+#sanctuaries .scKeys button:last-child:hover {
+  filter: brightness(1.11);
+}
+.scStage {
+  margin: 12px 0 0;
+  width: 100%;
+  height: clamp(205px, calc(93dvh - 266px), 408px);
+  background: radial-gradient(ellipse, #276070, #061c32);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.scStage canvas {
+  height: 100%;
+  width: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+#sanctuaries .scKeys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 1.8fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+#sanctuaries .scKeys button {
+  font-size: 18px;
+  font-weight: 700;
+  min-height: 45px;
+  padding: 5px;
+}
+#sanctuaries .scKeys button:last-child {
+  font-size: 14px;
+}
+@media (max-width: 1100px), (max-height: 720px) {
+  #sanctuaryClock {
+    bottom: calc(var(--edge) + 120px);
+  }
+}
+@media (max-width: 760px), (pointer: coarse) {
+  #sanctuaryClock {
+    right: 13px;
+    bottom: 106px;
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  #sanctuaryEnter {
+    bottom: 101px;
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+@media (max-width: 740px) {
+  #sanctuaryClock {
+    bottom: 114px;
+  }
+  #sanctuaryEnter {
+    bottom: 68px;
+    max-width: calc(100vw - 190px);
+    white-space: normal;
+  }
+}
+@media (max-width: 490px) {
+  #sanctuaries {
+    padding: 16px 12px;
+  }
+  #sanctuaries .scList button {
+    grid-template-columns: 27px 1fr auto;
+    padding: 10px 6px;
+    gap: 5px;
+  }
+  #sanctuaries .scList small {
+    font-size: 11px;
+  }
+  #sanctuaries .scList b {
+    font-size: 14px;
+  }
+  #sanctuaries .scList button span:last-child {
+    font-size: 12px;
+    max-width: 63px;
+  }
+  #sanctuaries .scTime,
+  #sanctuaries .scStats {
+    font-size: 12px;
+  }
+  .scStage {
+    height: min(91vw, calc(94dvh - 265px));
+  }
+  #sanctuaries p {
+    font-size: 13px;
+  }
+}
+@media (max-height: 530px) {
+  #sanctuaryClock {
+    bottom: 151px;
+  }
+  #sanctuaryEnter {
+    bottom: 60px;
+  }
+  #sanctuaries[open]:has(.scStage) {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 6px 13px;
+    width: min(92vw, 720px);
+    padding: 10px;
+  }
+  #sanctuaries[open]:has(.scStage) header {
+    margin: 0;
+  }
+  #sanctuaries[open]:has(.scStage) h2 {
+    font-size: 19px;
+  }
+  .scStage {
+    grid-row: 1/6;
+    grid-column: 1;
+    height: min(83dvh, 335px);
+    margin: 0;
+  }
+  #sanctuaries .scKeys {
+    gap: 3px;
+    margin: 0;
+  }
+  #sanctuaries .scKeys button {
+    padding: 4px;
+    min-height: 38px;
+  }
+  #sanctuaries .scHint {
+    margin: 0;
+  }
+}
+.scAssist:not([hidden]) {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+#sanctuaries .scAssist button {
+  font-size: 12px;
+  color: #a4f1ff;
+  padding: 6px;
+  flex: 1;
+  white-space: nowrap;
+}
+#sanctuaries:has(.scAssist:not([hidden])) .scStage {
+  max-height: calc(94dvh - 305px);
+}
+@media (max-height: 530px) {
+  #sanctuaries:has(.scAssist:not([hidden])) .scStage {
+    grid-row: 1/7;
+    max-height: 83dvh;
+  }
+}
+#weatherPanel {
+  position: fixed;
+  inset: auto var(--edge) calc(var(--edge) + 193px) auto;
+  box-sizing: border-box;
+  margin: 0;
+  width: min(324px, 94vw);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 14px 17px;
+  color: #fff5dc;
+  background: linear-gradient(145deg, #1a4453f7, #0b2036fa);
+  border: 1px solid #deb977;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px #07182666;
+  font:
+    14px 'Microsoft YaHei',
+    sans-serif;
+}
+#weatherPanel button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  padding: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+#weatherPanel button:hover {
+  background: #ffffff19;
+}
+#weatherPanel button:focus-visible {
+  outline: 2px solid #ffe199;
+}
+#weatherPanel .wcTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#weatherPanel b {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+#weatherPanel [data-close] {
+  font-size: 23px;
+  line-height: 1;
+  padding: 2px 6px;
+}
+#weatherPanel .wcModes,
+#weatherPanel .wcPresets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 13px 0;
+}
+#weatherPanel .wcModes button,
+#weatherPanel .wcPresets button {
+  background: #ffffff0c;
+  border: 1px solid #c1e8ff30;
+  padding: 8px 2px;
+}
+#weatherPanel .wcModes span {
+  margin-right: 5px;
+  color: #ffda85;
+}
+#weatherPanel button[aria-pressed='true'],
+#weatherPanel .wcModes button:hover,
+#weatherPanel .wcPresets button:hover {
+  background: #ffda8d;
+  color: #142f41;
+}
+#weatherPanel button[aria-pressed='true'] span,
+#weatherPanel button:hover span {
+  color: inherit;
+}
+#weatherPanel output {
+  font: 700 23px Georgia;
+  color: #ffdd97;
+  font-variant-numeric: tabular-nums;
+}
+#weatherPanel [data-clock] {
+  color: #b1f5e1;
+  font-size: 13px;
+}
+#weatherPanel input {
+  appearance: auto;
+  width: 100%;
+  margin: 11px 0 0;
+  accent-color: #ffce77;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+#weatherPanel .wcPresets {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 8px;
+  font-size: 13px;
+}
+#weatherPanel .wcFooter {
+  padding-top: 8px;
+  border-top: 1px solid #fff2;
+  font-size: 13px;
+  color: #ffdf9c;
+}
+@media (max-height: 720px), (max-width: 760px) {
+  #weatherPanel {
+    inset: auto 12px 150px auto;
+  }
+}
+@media (max-height: 510px) {
+  #weatherPanel {
+    bottom: 12px;
+  }
+}
+#weatherPanel button:not(:disabled) {
+  transition: none;
+}
+@media (max-width: 760px) and (min-height: 521px), (pointer: coarse) and (min-height: 521px) {
+  body:has(#realmGate:not([hidden])) #sanctuaryClock {
+    bottom: 192px;
+  }
+}
+@media (max-width: 490px) {
+  #realmGate {
+    bottom: 61px;
+    font-size: 11px;
+    padding: 7px;
+  }
+  body:has(#realmGate:not([hidden])) #survey {
+    bottom: 100px;
+  }
+}
+@media (max-width: 380px) {
+  body:has(#realmGate:not([hidden])) #survey {
+    bottom: 109px;
+  }
+}

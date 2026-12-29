@@ -2,7 +2,7 @@ import { museumTitle, museumSection } from './museum.js?v=2'
 import * as history from './history-lab.js?v=2'
 import * as painting from './painting-lab.js'
 import * as listening from './listening-lab.js'
-import * as literature from './literature-lab.js?v=2'
+import * as literature from './literature-lab.js?v=4'
 import * as games from './arcade-lab.js'
 
 export const labs = [
