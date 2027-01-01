@@ -79,3 +79,23 @@ test('earnings can be exchanged across worlds, spent on equipment and retained a
   assert.equal(restored.market.stock.sea, 0)
   assert.equal(restored.market.stock.sky, 0)
 })
+
+test('all four outer town coasts allow continued outward movement, not inland rivers or the bridge', () => {
+  const region = { width: 180, end: 218 }
+  for (const [x, z, dx, dz] of [
+    [89, 82, 1, 0],
+    [-89, 128, -1, 0],
+    [24, 39, 0, -1],
+    [0, 217, 0, 1],
+    [4, 18.4, 0, 1],
+  ]) {
+    assert.equal(crossingIntent({ x, z }, 0, 0, { x: dx, y: dz }, region), 'dive')
+    assert.equal(crossingIntent({ x, z }, 0, 0, { x: -dx, y: -dz }, region), null)
+  }
+  for (const [x, z] of [
+    [0, 39],
+    [2, 23],
+    [12, 70],
+  ])
+    assert.ok(coastDistance(x, z, region) > 2.2)
+})

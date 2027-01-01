@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 // ========== 加载导航树数据 ==========
 async function loadNavTree() {
     try {
-        const response = await fetch('data/nav-tree.json');
+        const response = await fetch('data/nav-tree.json', { cache: 'no-cache' });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         navTree = await response.json();
         window.navTree = navTree;
@@ -44,7 +44,7 @@ async function loadNavTree() {
 // ========== 加载搜索索引（首次聚焦搜索框时才下载） ==========
 function loadSearchIndex() {
     if (!searchIndexPromise) {
-        searchIndexPromise = fetch('data/search-index.json')
+        searchIndexPromise = fetch('data/search-index.json', { cache: 'no-cache' })
             .then(r => r.ok ? r.json() : [])
             .then(data => { searchIndex = data; return data; })
             .catch(() => { searchIndex = []; return []; });
@@ -249,7 +249,14 @@ function closeModal(modalId) {
 // ========== 搜索功能 ==========
 function performSearch() {
     const input = document.getElementById('globalSearch');
-    if (input) input.focus();
+    if (!input) return;
+    input.focus();
+    if (input.value.trim()) input.dispatchEvent(new Event('input'));
+}
+
+function searchTerm(text) {
+    const q = text.trim().toLowerCase().replace(/[\s_’'-]+/g, '');
+    return q.replace(/的?(介绍|简介|资料)$/, '').replace(/最贵的/g, '最贵') || q;
 }
 
 function initSearch() {
@@ -290,20 +297,28 @@ function initSearch() {
 
     function fuzzySearch(query) {
         if (!query || !searchIndex.length) return [];
-        const q = query.toLowerCase();
+        const q = searchTerm(query);
         const scored = [];
         for (const item of searchIndex) {
-            const name = item.name.toLowerCase();
-            const en = (item.en || '').toLowerCase();
+            const name = searchTerm(item.name);
+            const en = searchTerm(item.en || '');
             // 精确前缀 > 包含匹配（name 含中英文，en 纯英文）
             let score = 0;
-            if (name.startsWith(q) || en.startsWith(q)) score = 3;
+            if (name === q || en === q) score = 4;
+            else if (name.startsWith(q) || en.startsWith(q)) score = 3;
             else if (name.includes(q) || en.includes(q)) score = 2;
-            else if (item.catName.includes(query) || item.subName.includes(query)) score = 1;
+            else if (item.intro && searchTerm(item.intro).includes(q)) score = 1.5;
+            else if (searchTerm(item.catName).includes(q) || searchTerm(item.subName).includes(q)) score = 1;
             if (score > 0) scored.push({ item, score });
         }
         scored.sort((a, b) => b.score - a.score);
-        return scored.slice(0, 10).map(s => s.item);
+        const results = scored.slice(0, 10).map(s => s.item);
+        // A matching list should be reachable even when it has more than ten entries.
+        const list = scored.find(s => s.score === 1 && searchTerm(s.item.subName).includes(q));
+        if (list && q.length > 1 && scored[0].score === 1) {
+            results.unshift({...list.item, name: list.item.subName, subName: '查看完整榜单', isList: true, alts: 0});
+        }
+        return results.slice(0, 10);
     }
 
     function highlight(text, query) {
@@ -323,7 +338,8 @@ function initSearch() {
             return;
         }
         const items = results.map((item, i) => {
-            const url = buildEntityPageUrl(item.cat, item.sub, item.file);
+            const url = item.isList ? buildEntityListUrl(item.cat, item.sub)
+                : buildEntityPageUrl(item.cat, item.sub, item.file);
             const displayName = highlight(item.name, query);
             const parentLabel = [item.catName, item.subName].filter(Boolean).join(' / ');
             const alts = item.alts ? `<span class="item-alts">· ${item.alts} 处收录</span>` : '';
@@ -337,6 +353,7 @@ function initSearch() {
     }
 
     function closeDropdown() {
+        dropdown.replaceChildren();
         dropdown.style.cssText = 'display: none !important;';
         activeIndex = -1;
     }
@@ -345,12 +362,13 @@ function initSearch() {
         const q = this.value.trim();
         if (!q) { closeDropdown(); return; }
         if (!searchIndex.length) await loadSearchIndex();
-        renderDropdown(fuzzySearch(q), q);
+        if (this.value.trim() === q && document.activeElement === this) renderDropdown(fuzzySearch(q), q);
     });
 
     // 键盘导航
     input.addEventListener('keydown', function(e) {
         const items = dropdown.querySelectorAll('.search-dropdown-item');
+        if (e.isComposing) return;
         if (e.key === 'ArrowDown') {
             e.preventDefault();
             if (!items.length) return;
@@ -423,13 +441,6 @@ document.addEventListener('keydown', function(e) {
         e.preventDefault();
         const searchInput = document.getElementById('globalSearch');
         if (searchInput) searchInput.focus();
-    }
-});
-
-// ========== 搜索框回车键支持 ==========
-document.addEventListener('keypress', function(e) {
-    if (e.target.id === 'globalSearch' && e.key === 'Enter') {
-        performSearch();
     }
 });
 

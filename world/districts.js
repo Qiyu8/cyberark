@@ -3,7 +3,7 @@ import { assignHalls, mainScale, shopScale } from './hall-plan.js'
 import { themes, landmark, bankSide, hasStalls } from './town-themes.js'
 import { valleyBlocked } from './town-valleys.js'
 import { challenge } from './challenge.js'
-import { rankings } from './rankings.js'
+import { rankings } from './rankings.js?v=collections1'
 // Each court holds at most six rows of six exhibits. Aisles join across court boundaries.
 export const SIZE = 36
 export const SHORE = 38
@@ -84,7 +84,8 @@ export function createCatalog(raw) {
   )
   const all = [],
     byKey = new Map()
-  for (const [cat, catName, sub, subName, entries, topic] of rankings(raw)) {
+  for (const list of rankings(raw)) {
+    const { cat, catName, sub, subName, entries, sources } = list
     const island = destination(cat, sub)
     if (!island) throw Error('未分配分类 ' + cat)
     const region = regions[island]
@@ -92,7 +93,9 @@ export function createCatalog(raw) {
     region.groups.push(group)
     const parts = Math.ceil(entries.length / 36)
     const per = Math.ceil(entries.length / parts)
-    entries.forEach(([name, file, id, fact, extra = []], i) => {
+    entries.forEach((row, i) => {
+      const [name, file, id, fact, extra = []] = row
+      const { cat, catName, sub, subName: sourceName, topic } = sources?.get(row) ?? list
       if (i % per === 0) {
         const part = 1 + Math.floor(i / per)
         const section = parts > 1 ? '第 ' + part + ' 厅 / 共 ' + parts + ' 厅' : ''
@@ -116,7 +119,7 @@ export function createCatalog(raw) {
         title: name,
         rank: i + 1,
         court,
-        search: [name, file.replace(/[-_]/g, ' '), catName, topic, subName].join(' ').toLowerCase(),
+        search: [name, file.replace(/[-_]/g, ' '), catName, topic, sources && sourceName, subName].join(' ').toLowerCase(),
       }
       group.items.push(item)
       court.items.push(item)

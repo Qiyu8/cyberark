@@ -40,7 +40,9 @@ def build_lookups(nav_tree):
     for cat in nav_tree:
         cat_lookup[cat['slug']] = cat['name']
         for sub in cat.get('subcategories', []):
-            sub_lookup[sub['slug']] = (cat['slug'], cat['name'], sub['name'])
+            sub_lookup[cat['slug'], sub['slug']] = (cat['slug'], cat['name'], sub['name'])
+        for slug, name in cat.get('archivedTopics', {}).items():
+            sub_lookup[cat['slug'], slug] = (cat['slug'], cat['name'], name)
     return cat_lookup, sub_lookup
 
 
@@ -70,8 +72,8 @@ def main():
                 sub_slug = '/'.join(parts[1:])[:-5]
 
             parent_sub_slug = sub_slug.split('/')[0]
-            if parent_sub_slug in sub_lookup:
-                real_cat_slug, cat_name, sub_name = sub_lookup[parent_sub_slug]
+            if (dir_slug, parent_sub_slug) in sub_lookup:
+                real_cat_slug, cat_name, sub_name = sub_lookup[dir_slug, parent_sub_slug]
             elif dir_slug in cat_lookup:
                 real_cat_slug = dir_slug
                 cat_name = cat_lookup[dir_slug]

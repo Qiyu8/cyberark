@@ -180,11 +180,11 @@ const lists = {
   'technology/inventions': { 'best-inventionsTop100': '伟大发明 Top100' },
 }
 
-export function* rankings(raw) {
+function* sourceLists(raw) {
   for (const [cat, catName, sub, topic, entries] of raw) {
     const labels = lists[cat + '/' + sub]
     if (!labels) {
-      yield [cat, catName, sub, topic, entries, topic]
+      yield { cat, catName, sub, subName: topic, entries, topic }
       continue
     }
     const buckets = new Map()
@@ -199,7 +199,88 @@ export function* rankings(raw) {
     }
     for (const [folder, items] of buckets) {
       const name = labels[folder] ?? topic + '选集'
-      yield [cat, catName, sub, name, items, topic]
+      yield { cat, catName, sub, subName: name, entries: items, topic }
     }
   }
+}
+
+// Only combine short, unranked archives. Never use unrelated articles to fill
+// a numbered Top list. A source that grows to ten gets its own town again.
+const collections = [
+  ['culture', 'ideas', '思想、教育与出版', [
+    'culture/academics', 'culture/classical-philosophy', 'culture/modern-philosophy',
+    'culture/philosophy', 'culture/thought', 'culture/law', 'culture/education',
+    'education/primary-education', 'culture/media', 'culture/traditional-culture',
+    'literature/classical-poetry',
+  ]],
+  ['literature', 'writers', '中外作家与戏剧家', [
+    'literature/classical-literature', 'literature/drama-theater', 'literature/modern-literature',
+    'literature/prose', 'literature/sci-fi', 'art/design', 'milton',
+  ]],
+  ['history', 'history-faith', '历史人物、事件与信仰', [
+    'history/ancient-history', 'history/medieval-history', 'history/age-of-exploration',
+    'history/napoleonic-era', 'history/cultural-history', 'history/disasters', 'history/wwii-history',
+    'religion/religion-culture', 'religion/religion-politics', 'religion/religious-organizations',
+  ]],
+  ['science', 'science-discoveries', '自然观察与科学发现', [
+    'science/geography', 'science/life-sciences', 'science/basic-medicine',
+    'science/medicine', 'science/physics', 'leonardo-inventions',
+  ]],
+  ['science', 'space-pioneers', '天文与航天探索', [
+    'science/astronomy', 'science/cutting-edge-tech', 'science/aerospace', 'science/space-exploration',
+  ]],
+  ['economy', 'cities-industry', '城市建设与经济发展', [
+    'economy/construction', 'science/architectural-engineering', 'art/architectural-art',
+    'economy/infrastructure', 'economy/industry', 'economy/emerging-markets',
+    'economy/global-financial', 'economy/economists',
+  ]],
+  ['politics', 'world-affairs', '战争、外交与社会变迁', [
+    'military/air-forces', 'military/army-forces', 'military/naval-forces', 'military/nuclear-strategy',
+    'politics/geopolitics', 'politics/europe', 'politics/cross-strait', 'politics/diplomatic-relations',
+    'politics/international-organizations', 'politics/international-relations',
+    'politics/labor-movements', 'politics/social-movements',
+  ]],
+  ['sports', 'sport-pioneers', '体坛人物与奥运史', [
+    'entertainment/sports', 'sports/basketball', 'sports/football-soccer', 'entertainment/martial-arts',
+  ]],
+  ['art', 'stage-arts', '艺术、戏曲与音乐纪事', [
+    'art/classical-art', 'art/painting-calligraphy', 'art/music', 'entertainment/traditional-opera',
+    'entertainment/music',
+  ]],
+  ['entertainment', 'screen-pioneers', '影视与传媒纪事', [
+    'entertainment/film-tv', 'entertainment/variety-shows',
+  ]],
+]
+
+// The classical art archive also contains a poet and a second Leonardo
+// article on engineering. Keep the painter and inventor in separate halls.
+const placements = new Map([
+  ['2b72f86ac24110d7', 'milton'],
+  ['4daadd2f10068111', 'leonardo-inventions'],
+])
+
+export function* rankings(raw) {
+  const pending = new Map()
+  for (const list of sourceLists(raw)) {
+    const { cat, sub, subName, entries } = list
+    if (entries.length >= 10 || /Top\s*\d+/i.test(subName)) {
+      yield list
+      continue
+    }
+    for (const row of entries) {
+      const key = placements.get(row[2]) ?? cat + '/' + sub
+      if (!pending.has(key)) pending.set(key, new Map())
+      pending.get(key).set(row, list)
+    }
+  }
+  for (const [cat, sub, subName, keys] of collections) {
+    const sources = new Map()
+    for (const key of keys) {
+      for (const [row, list] of pending.get(key) || []) sources.set(row, list)
+      pending.delete(key)
+    }
+    if (sources.size) yield { cat, catName: '专题', sub, subName, entries: [...sources.keys()], sources }
+  }
+  // Keep new sources visible to validation until they have an editorial home.
+  for (const sources of pending.values()) yield* new Set(sources.values())
 }

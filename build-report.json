@@ -1,18 +1,19 @@
 {
   "stats": {
-    "entities": 12191,
+    "entities": 12287,
     "categories": 14,
-    "rankings": 189,
-    "search_entries": 11530,
-    "search_duplicates_merged": 661,
+    "source_lists": 190,
+    "search_entries": 11625,
+    "search_duplicates_merged": 662,
     "featured": 6,
-    "sitemap_urls": 204,
-    "md_files": 12468,
-    "md_unreferenced": 277
+    "rankings": 139,
+    "sitemap_urls": 154,
+    "md_files": 12519,
+    "md_unreferenced": 232
   },
   "errors": [],
   "warnings": [
-    "277 个 md 未被任何榜单引用（多为 INDEX.md 或素材页）"
+    "232 个 md 未被任何榜单引用（多为 INDEX.md 或素材页）"
   ],
   "removed": {},
   "stale": []

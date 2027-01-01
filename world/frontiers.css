@@ -292,15 +292,100 @@ body:has(#frontiers.realm[open]) > :not(dialog, #world) {
   border: 1px solid #d5ffff88;
   animation: passageRise 1.45s linear infinite;
 }
+
 .passageVeil.skies {
-  background: linear-gradient(155deg, #e7f7ff, #fff4eb 70%, #ffdacc);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 44%, #439eb5, #204979 54%, #101d45);
+}
+.passageVeil.skies::before,
+.passageVeil.skies::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 32% 39% at -3% 72%, #80cbecbb, transparent),
+    radial-gradient(ellipse 49% 48% at 94% 105%, #98e5faba, transparent),
+    radial-gradient(ellipse 32% 34% at 8% 102%, #ffe0bc88, transparent),
+    radial-gradient(ellipse 33% 48% at 110% 55%, #71bdff77, transparent);
+}
+.passageVeil.skies::after {
+  transform: rotate(180deg);
+  opacity: 0.45;
+}
+.skySeal {
+  display: grid;
+  justify-items: center;
+  z-index: 1;
+  color: #fff3cd;
+  text-shadow: 0 2px 12px #0a264a;
+}
+.skySeal svg {
+  width: min(72vw, 51vh, 420px);
+  filter: drop-shadow(0 4px 16px #123e5855);
+}
+.skySeal strong {
+  font: bold clamp(24px, 5vh, 46px) serif;
+  letter-spacing: 0.25em;
+  text-indent: 0.25em;
+}
+.skySeal span {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  letter-spacing: 0.32em;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #ffe09c;
+}
+.skySeal span::before,
+.skySeal span::after {
+  content: '';
+  width: 52px;
+  height: 1px;
+  background: currentColor;
 }
 .passageVeil.skies i {
   position: absolute;
-  background: radial-gradient(ellipse, #fff 12%, #fff0 68%);
-  width: 55vw;
-  height: 50vh;
-  animation: passageMist 1.8s linear infinite;
+  background: linear-gradient(transparent, #ffedad);
+  height: calc(var(--d) * 2);
+  width: 2px;
+  border-radius: 50%;
+  animation: skyStreak 1.28s linear infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skyOrbit {
+    animation: skyTurn 9s linear infinite;
+  }
+  .skyCitadel {
+    animation: skyLift 1.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes skyLift {
+  from {
+    transform: translateY(5px);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+@keyframes skyTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes skyStreak {
+  from {
+    transform: translateY(-62vh);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  to {
+    transform: translateY(70vh);
+    opacity: 0;
+  }
 }
 @keyframes passageRise {
   from {
@@ -308,14 +393,6 @@ body:has(#frontiers.realm[open]) > :not(dialog, #world) {
   }
   to {
     transform: translateY(-85vh);
-  }
-}
-@keyframes passageMist {
-  from {
-    transform: translate(-45%, -50%) scale(0.45);
-  }
-  to {
-    transform: translate(-55%, 10%) scale(2);
   }
 }
 #realmGate {

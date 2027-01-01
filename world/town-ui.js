@@ -5,7 +5,7 @@ export function townGuide({ open, icon, catalog, islands, here, arrive, met, sea
     catalog.regions[island.id].groups.map((g) => {
       const streets = [...new Set(g.items.map((e) => e.court))]
 
-      const names = g.items.map((e) => e.name).join(' ')
+      const names = g.items.map((e) => e.name + ' ' + e.topic).join(' ')
       return {
         island,
         g,

@@ -7,6 +7,7 @@
     <title>实体详情 - 赛博方舟</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="world/works.css">
+    <link rel="stylesheet" href="world/arcade-lab.css?v=cave2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <script src="vendor/marked.min.js"></script>
@@ -251,7 +252,7 @@
     </footer>
     
     <script src="pathUtils.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=collections1"></script>
     <script>
     // 实体详情页 - 加载并渲染 Markdown 内容
     let entityData = null; // 当前榜单的实体列表
@@ -309,18 +310,22 @@
             const rankingEl = document.getElementById('breadcrumbRanking');
             if (isSubSub) {
                 // 三级面包屑
-                rankingEl.innerHTML = `<a href="${buildEntityListUrl(catSlug, parentSubSlug)}" style="color:#00d4ff;text-decoration:none;">${subcategory.name}</a> › <a href="${buildEntityListUrl(catSlug, subSlug)}" style="color:#00d4ff;text-decoration:none;">${childSlug.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}</a>`;
+                rankingEl.innerHTML = `<a href="${buildEntityListUrl(catSlug, parentSubSlug)}" style="color:#00d4ff;text-decoration:none;">${subcategory.name}</a> › <a href="${buildEntityListUrl(catSlug, subSlug)}" style="color:#00d4ff;text-decoration:none;">${subcategory.subcategories?.find(child => child.slug === childSlug)?.name || childSlug.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}</a>`;
             } else {
                 rankingEl.textContent = subcategory.name;
                 rankingEl.href = buildEntityListUrl(catSlug, subSlug);
             }
+        } else {
+            const rankingEl = document.getElementById('breadcrumbRanking');
+            rankingEl.textContent = category?.archivedTopics?.[parentSubSlug] || '方舟典藏';
+            rankingEl.removeAttribute('href');
         }
         
         // 加载实体列表（用于上下导航）
         try {
-            let idxResp = await fetch(buildEntitiesJsonPath(catSlug, subSlug, entityFile));
+            let idxResp = await fetch(buildEntitiesJsonPath(catSlug, subSlug, entityFile), { cache: 'no-cache' });
             if (!idxResp.ok && isSubSub) {
-                idxResp = await fetch(buildEntitiesJsonPath(catSlug, parentSubSlug));
+                idxResp = await fetch(buildEntitiesJsonPath(catSlug, parentSubSlug), { cache: 'no-cache' });
             }
             if (idxResp.ok) {
                 entityData = await idxResp.json();
@@ -330,6 +335,11 @@
         
         // entityFile 可能包含子目录前缀，buildMdPath 统一处理
         const mdUrl = buildMdPath(catSlug, subSlug, entityFile);
+        import('./world/arcade-lab.js?v=vibe1').then(({ labSection }) => {
+            const file = mdUrl.slice(('data/md/' + catSlug + '/' + parentSubSlug + '/').length);
+            const card = labSection({ cat: catSlug, sub: parentSubSlug, file });
+            if (card) document.getElementById('entityDetail').before(card);
+        });
         async function insertWorks(container, text) {
             if (!container) return;
             try {

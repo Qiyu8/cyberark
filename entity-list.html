@@ -389,7 +389,7 @@
     </footer>
     
     <script src="pathUtils.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=collections1"></script>
     <script>
     // ===== 实体列表页 - 画廊模式 =====
     const PAGE_SIZE = 24;
@@ -443,7 +443,7 @@
     
     // 生成卡片 HTML
     function buildCard(entity, index) {
-        const rank = index + 1;
+        const rank = entity.rank || index + 1;
         const delay = Math.min(index * 0.06, 1.2);
 
         // 封面处理：支持 http/https 外链和相对路径本地图
@@ -475,7 +475,7 @@
         if (entity.year) tags.push(`<span class="card-tag blue">${entity.year}</span>`);
         if (entity.extra) tags.push(`<span class="card-tag">${entity.extra}</span>`);
         
-        const subParam = fullSubSlug;
+        const subParam = entity.sub || fullSubSlug;
 
         // 专属 HTML 页面由 entity.html 按同名规则自动跳转
         const entityPageUrl = buildEntityPageUrl(catSlug, subParam, entity.file);
@@ -502,8 +502,12 @@
         `;
     }
     
+    function entryKey(entity) {
+        return (entity.sub || fullSubSlug) + '/' + entity.file;
+    }
+
     function mergeEnriched(entity) {
-        const cached = enrichCache.get(entity.file);
+        const cached = enrichCache.get(entryKey(entity));
         if (!cached) return entity;
         return {
             ...entity,
@@ -511,7 +515,7 @@
             imageUrl: cached.imageUrl,
             artist: cached.artist,
             year: cached.year,
-            desc: cached.desc,
+            desc: entity.intro || cached.desc,
             extra: cached.extra,
             _mdDir: cached._mdDir,
         };
@@ -596,10 +600,10 @@
         for (let i = 0; i < pageItems.length; i += concurrency) {
             const batch = pageItems.slice(i, i + concurrency);
             await Promise.all(batch.map(async (e, bi) => {
-                if (enrichCache.has(e.file)) return;
+                if (enrichCache.has(entryKey(e))) return;
                 if (e.file === 'index.md' || e.file === 'INDEX.md') return;
                 try {
-                    const mdPath = buildMdPath(catSlug, childDirSlug ? `${subSlug}/${childDirSlug}` : subSlug, e.file);
+                    const mdPath = buildMdPath(catSlug, e.sub || fullSubSlug, e.file);
                     const mdDir = mdPath.substring(0, mdPath.lastIndexOf('/'));
 
                     // 优先尝试读取 _media.json 获取 avatar 作为缩略图
@@ -629,7 +633,7 @@
                         extracted = { ...fromMd, _mdDir: mdDir };
                     }
 
-                    enrichCache.set(e.file, extracted);
+                    enrichCache.set(entryKey(e), extracted);
                     const cardIndex = startIndex + i + bi;
                     updateCard(e, cardIndex);
                 } catch { /* 静默 */ }
@@ -642,7 +646,7 @@
         const grid = document.getElementById('entityGrid');
         const cards = grid.querySelectorAll('.gallery-card');
         const relIndex = index - (currentPage - 1) * PAGE_SIZE;
-        if (relIndex < 0 || relIndex >= cards.length) return;
+        if (relIndex < 0 || relIndex >= cards.length || filteredEntities[index] !== entity) return;
         const merged = mergeEnriched(entity);
         cards[relIndex].outerHTML = buildCard(merged, index);
     }
@@ -709,7 +713,7 @@
                 : (childDirSlug ? childDirSlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : '');
             titleEl.textContent = childDirSlug ? childName : subcategory.name;
             descEl.textContent = childDirSlug 
-                ? `${subcategory.name} 的子榜单`
+                ? childEntry?.description || `${subcategory.name} 的子榜单`
                 : (subcategory.description || `收录 ${subcategory.entityCount || 0} 件珍贵典藏`);
             
             // 面包屑（三级）
@@ -734,7 +738,7 @@
             // 子子分类模式：尝试加载 data/entities/{cat}/{parentSub}/{childDir}.json
             try {
                 const nestedSubSlug = `${parentSubSlug}/${childDirSlug}`;
-                let r = await fetch(buildEntitiesJsonPath(catSlug, nestedSubSlug));
+                let r = await fetch(buildEntitiesJsonPath(catSlug, nestedSubSlug), { cache: 'no-cache' });
                 if (r.ok) { entities = await r.json(); }
                 else {
                     r = await fetch(`data/entities/${catSlug}/${childDirSlug}.json`);
@@ -744,7 +748,7 @@
             // 如果还是空，尝试从父级 JSON 中按前缀过滤
             if (entities.length === 0) {
                 try {
-                    const r = await fetch(buildEntitiesJsonPath(catSlug, parentSubSlug));
+                    const r = await fetch(buildEntitiesJsonPath(catSlug, parentSubSlug), { cache: 'no-cache' });
                     if (r.ok) {
                         const parent = await r.json();
                         const prefix = childDirSlug + '/';
@@ -754,12 +758,13 @@
             }
         } else {
             try {
-                const r = await fetch(buildEntitiesJsonPath(catSlug, subSlug));
+                const r = await fetch(buildEntitiesJsonPath(catSlug, subSlug), { cache: 'no-cache' });
                 if (r.ok) entities = await r.json();
             } catch(e) { /* 忽略 */ }
         }
         
-        filteredEntities = entities.filter(e => e.file && !e.file.endsWith('index.md') && !e.file.endsWith('INDEX.md'));
+        filteredEntities = entities.filter(e => e.file && !/index\.md$/i.test(e.file))
+            .map((e, i) => ({ ...e, rank: i + 1, desc: e.intro }));
         allEntities = [...filteredEntities];
         document.getElementById('totalCount').textContent = filteredEntities.length;
         document.getElementById('filteredCount').textContent = filteredEntities.length;
@@ -788,7 +793,7 @@
         });
         // 来源2: 文件子目录
         fileSubDirMap.forEach((ents, slug) => {
-            if (!allSubRankings.find(r => r.slug === slug)) {
+            if (ents.length >= 10 && !allSubRankings.find(r => r.slug === slug)) {
                 const dirTitle = slug
                     .replace(/Top\d+/i, m => ' Top' + m.replace(/[^0-9]/g, ''))
                     .replace(/-/g, ' ')
@@ -798,6 +803,13 @@
         });
         
         // 当前已在子榜单视图（childDirSlug 非空），直接渲染实体列表，不再显示子榜单卡片
+        const searchInput = document.getElementById('localSearch');
+        if (allEntities.some(e => e.intro)) searchInput.placeholder = '搜索中文名、英文名或介绍关键词';
+        const search = (entries, q) => entries.filter(e => {
+            const cached = enrichCache.get(entryKey(e));
+            return [e.name, e.en, e.file, e.intro, e.listName, cached?.title, cached?.artist]
+                .some(value => value && searchTerm(value).includes(q));
+        });
         if (!childDirSlug && allSubRankings.length > 0) {
             // 有子榜单且当前不在子榜单视图 → 显示子榜单卡片列表
             document.getElementById('skeletonGrid').style.display = 'none';
@@ -831,36 +843,63 @@
                 `;
             }).join('');
             
-            document.querySelector('.search-area').style.display = 'none';
+            const listCards = grid.innerHTML;
             const subTotal = allSubRankings.reduce((sum, sr) => sum + sr.count, 0);
             descEl.textContent = `包含 ${allSubRankings.length} 个子榜单，共 ${subTotal} 个实体`;
+            const total = subTotal + allEntities.filter(e => !allSubRankings.some(sr =>
+                e.file.startsWith(sr.slug + '/'))).length;
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('filteredCount').textContent = total;
+            searchInput.placeholder = '搜索本分类及子榜单中的名称、英文名或介绍';
+            let combined;
+            async function collectEntries() {
+                const children = await Promise.all(navSubSubs.map(async child => {
+                    const sub = subSlug + '/' + child.slug;
+                    const response = await fetch(buildEntitiesJsonPath(catSlug, sub), { cache: 'no-cache' });
+                    if (!response.ok) throw Error(child.name);
+                    return (await response.json()).map((e, i) => ({
+                        ...e, sub, listName: child.name, desc: e.intro, rank: i + 1,
+                    }));
+                }));
+                const entries = new Map(allEntities.map(e => [entryKey(e), e]));
+                for (const e of children.flat()) entries.set(entryKey(e), e);
+                return [...entries.values()];
+            }
+            searchInput.oninput = async () => {
+                const q = searchTerm(searchInput.value);
+                currentPage = 1;
+                if (!q) {
+                    filteredEntities = [];
+                    document.getElementById('emptyState').style.display = 'none';
+                    document.getElementById('filteredCount').textContent = total;
+                    grid.style.display = 'grid';
+                    grid.innerHTML = listCards;
+                    renderPagination(0);
+                    return;
+                }
+                try {
+                    combined ??= collectEntries();
+                    const entries = await combined;
+                    if (q !== searchTerm(searchInput.value)) return;
+                    filteredEntities = search(entries, q);
+                    renderGrid(filteredEntities);
+                } catch {
+                    combined = null;
+                    if (q === searchTerm(searchInput.value)) grid.textContent = '子榜单加载失败，请重新搜索';
+                }
+            };
+            if (searchInput.value) searchInput.oninput();
             return;
         }
-        
-        // ===== 无子目录或只有一个子目录：正常渲染实体列表 =====
-        // 直接渲染第一页（不等待 MD 加载）
-        currentPage = 1;
-        renderGrid(filteredEntities);
 
-        // 本地搜索
-        const searchInput = document.getElementById('localSearch');
-        searchInput.addEventListener('input', function() {
-            const q = this.value.toLowerCase().trim();
+        function applySearch() {
+            const q = searchTerm(searchInput.value);
             currentPage = 1;
-            if (!q) {
-                filteredEntities = [...allEntities];
-            } else {
-                filteredEntities = allEntities.filter(e => {
-                    const cached = enrichCache.get(e.file);
-                    const title = (cached && cached.title) || e.name || '';
-                    const artist = (cached && cached.artist) || '';
-                    return title.toLowerCase().includes(q) ||
-                           artist.toLowerCase().includes(q) ||
-                           (e.file || '').toLowerCase().includes(q);
-                });
-            }
+            filteredEntities = q ? search(allEntities, q) : allEntities;
             renderGrid(filteredEntities);
-        });
+        }
+        searchInput.addEventListener('input', applySearch);
+        applySearch();
     });
     </script>
 

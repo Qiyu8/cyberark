@@ -1,3 +1,6 @@
+import { palace, ground, court, dock, covered } from './sky-palace.js'
+import { creatures, weather } from './sky-life.js'
+import { createAtmosphere } from './sky-atmosphere.js'
 import { buildCitadels, skyFragment, waterfalls } from './sky-city.js'
 import * as T from '../vendor/three.module.min.js'
 
@@ -53,7 +56,7 @@ const gold = 0xffc451,
   navy = 0x162950,
   aqua = 0x31dfd8,
   rose = 0xfc5953
-function createKit() {
+function createKit(hd) {
   const geometries = new Set()
   const materials = new Set()
   const geom = (g) => {
@@ -71,7 +74,7 @@ function createKit() {
     cone = geom(new T.ConeGeometry(1, 1, 9)),
     rod = geom(new T.CylinderGeometry(1, 1, 1, 12)),
     ring = geom(new T.TorusGeometry(1, 0.035, 8, 52))
-  const lit = mat(new T.MeshBasicMaterial()),
+  const lit = mat(new T.MeshBasicMaterial({ color: new T.Color().setScalar(hd ? 4 : 1) })),
     paint = mat(new T.MeshStandardMaterial({ roughness: 0.75 })),
     tmp = new T.Object3D(),
     up = V(0, 1, 0)
@@ -277,18 +280,18 @@ function wyvern(scene, k, wild = false) {
     },
   }
 }
-function skyWorld(scene, k) {
+function skyWorld(scene, k, hd) {
   const { node, batch, ball, stone, cone, gem, rod, ring, box, mat, geom } = k
   const scenery = batch(scene)
   const { shape: f, flush } = scenery
   const tower = buildCitadels(k, scenery)
-  const updateStreams = waterfalls(scene, k, sites)
+  const updateStreams = hd ? null : waterfalls(scene, k, sites)
   const eye = V()
   const dome = new T.Mesh(
     geom(new T.SphereGeometry(260, 40, 30)),
     mat(
       new T.ShaderMaterial({
-        uniforms: { eye: { value: eye } },
+        uniforms: { eye: { value: eye }, weather: { value: V() } },
         side: T.BackSide,
         depthWrite: false,
         fog: false,
@@ -298,12 +301,12 @@ function skyWorld(scene, k) {
       }),
     ),
   )
-  scene.add(dome)
+  if (!hd) scene.add(dome)
   let seed = 1979
   const rand = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296
   const clouds = node(scene)
   const mist = batch(clouds)
-  for (let i = 0; i < 75; i++) {
+  for (let i = 0; i < (hd ? 0 : 75); i++) {
     const a = rand() * TAU,
       r = rand() * 85 + 75,
       x = Math.cos(a) * r,
@@ -391,9 +394,10 @@ function skyWorld(scene, k) {
       }
       return
     }
-    island(x, y - 5, z, 9, i)
+    if (!hd) island(x, y - 5, z, 9, i)
     const roofColor = [0xb74762, 0x107879, 0x6344aa][i]
     for (const side of [-1, 1]) {
+      if (hd) f(rod, navy, x + side * 4.25, y - 5.67, z - 5.9, 1.22, 2.1, 1.22)
       tower(x + side * 4.25, y - 4.7, z - 5.9, 1.07, side === 1 ? 7 : 5, roofColor)
     }
     for (let j = 0; j < 32; j++) {
@@ -412,7 +416,7 @@ function skyWorld(scene, k) {
         true,
         [0, -a, 0],
       )
-      if (j % 2) {
+      if (!hd && j % 2) {
         const height = 0.45 + 0.35 * Math.sin(j * 7)
         f(stone, 0x218779, x + u * 7.6, y - 4.44, z + v * 7.6, 1.12, height, 0.88)
         for (let n = 0; n < 4; n++) {
@@ -512,8 +516,8 @@ function skyWorld(scene, k) {
     moving.push({ alien, x, y, z })
   }
   visitor(...sites[3].xyz, 1.8)
-  visitor(-6, 21, 38, 0.91)
-  visitor(8, 20, 17, 1.1)
+  visitor(-6, 21, 38, 0.55)
+  visitor(8, 20, 17, 0.76)
   visitor(-24, 23, -15, 0.85)
   visitor(30, 19, -13, 0.8)
   flush()
@@ -526,8 +530,9 @@ function skyWorld(scene, k) {
   dust.setAttribute('position', new T.Float32BufferAttribute(points, 3))
   const dustCloud = new T.Points(dust, mat(new T.PointsMaterial({ color: 0xfff8c1, size: 0.103 })))
   scene.add(dustCloud)
-  return (time, camera, state) => {
-    updateStreams(time)
+  return (time, camera, state, w) => {
+    dome.material.uniforms.weather.value.set(w.night, w.noon, w.rain)
+    updateStreams?.(time)
     eye.copy(camera.position)
     eye.x += time * 0.38
     dome.position.copy(camera.position)
@@ -593,7 +598,7 @@ function cloudBank(scene, k) {
   const mist = k.batch(group)
   for (let i = 0; i < 68; i++) {
     const a = i * 2.39996,
-      r = 7 + ((i * 11) % 17)
+      r = 14 + ((i * 11) % 17)
     const w = 2 + (i % 5) * 0.61
     mist.shape(
       k.ball,
@@ -686,9 +691,19 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
   const sun = new T.DirectionalLight(0xffdeb0, 2.48)
   sun.position.set(-11, 9, 4)
   scene.add(sun)
-  const kit = createKit(),
-    world = skyWorld(scene, kit),
+  const atmosphere = createAtmosphere(renderer, scene, camera, sites)
+  if (atmosphere) {
+    sun.position.set(-0.35, 0.08, -0.94)
+    sun.intensity = 9
+    scene.add(new T.HemisphereLight(0xffe6cf, 0x96a9eb, 2.85))
+    scene.fog.color.set(0xc1937b)
+  }
+  const kit = createKit(!!atmosphere),
+    world = skyWorld(scene, kit, !!atmosphere),
     dragon = wyvern(scene, kit)
+  const animatePalace = palace(scene, kit),
+    animateLife = creatures(scene, kit),
+    skyWeather = weather(scene, kit, sun, !!atmosphere)
   const clouds = cloudBank(scene, kit)
   const rings = starRings(scene, kit, state)
   const ember = wyvern(scene, kit, true)
@@ -699,6 +714,10 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
   ui.innerHTML = `
  <div class="sky-caption"><small>天空之城　/　驭龙</small><b></b><div class="sky-seals"></div></div>
  <button class="sky-exit">返回群岛　×</button>
+ <div class="sky-travel"><button class="sky-palace">G　凌霄宫</button><button class="sky-land" hidden>F　降落</button></div>
+ <button class="sky-orbit" hidden>C　环绕</button>
+ <button class="sky-mount" title="切换御剑与驭龙（J）">御剑飞行</button>
+ <button class="sky-view" aria-pressed="false">第一视角</button>
  <div class="sky-loot" aria-live="polite" hidden></div>
  <div class="sky-descent" hidden><span>继续下降返回群岛 · 松开取消</span><i></i></div>
  <div class="sky-sight"></div>
@@ -710,7 +729,7 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
  </div>
  <div class="sky-controls">
  <button class="sky-nav"></button>
- <span>W S 进退　 A D 转向　 空格上升　 X 下降穿云返航　 Shift 加速</span>
+ <span>W S 进退　 A D 转向　 空格上升　 X 下降穿云返航　 Shift 加速　 V 视角　 J 换乘</span>
  </div>
  <div class="sky-pad"><button data-key="KeyW">↑</button><button data-key="KeyA">↶</button><button data-key="KeyS">↓</button><button data-key="KeyD">↷</button></div>
  <div class="sky-rise"><button data-key="Space">升</button><button data-key="KeyX">降</button></div>`
@@ -833,6 +852,14 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
         site.code.length
   }
   function approach() {
+    if (journey) return
+    if (walking && inHall()) {
+      skipTime = 100
+      tone(3)
+      announce('星仪转动 · 昼夜流转')
+      return
+    }
+    if (walking && pos.distanceTo(target) > 10.5) return
     const site = quest.goal()
     if (!site || !questPanel.hidden || crossing.phase !== 'free') return
     if (pos.distanceTo(target) > 10.5) {
@@ -863,6 +890,7 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
     on(b, 'pointerdown', (e) => {
       e.preventDefault()
       b.setPointerCapture(e.pointerId)
+      journey = null
       held.add(b.dataset.key)
       auto = false
     })
@@ -882,16 +910,187 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
     'ArrowLeft',
     'ArrowRight',
   ]
+  const viewButton = $('.sky-view')
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let firstPerson = false
+  const mountButton = $('.sky-mount')
+  const dragonLabel = $('.sky-caption small').textContent
+  let walking = false,
+    journey = null,
+    skipTime = 0,
+    velocity = 0,
+    dive = 0,
+    footCamera = 0,
+    lifting = false,
+    cameraBank = 0
+  const orbitButton = $('.sky-orbit')
+  let orbitStart = null
+  const orbitEye = V()
+  function orbit() {
+    if (orbitButton.hidden || !questPanel.hidden) return
+    orbitStart = orbitStart === null ? t : null
+  }
+  on(orbitButton, 'click', orbit)
+  const palaceButton = $('.sky-palace'),
+    landButton = $('.sky-land'),
+    help = $('.sky-controls span')
+  const flyingHelp = help.textContent
+  const inHall = () => Math.hypot(pos.x - court.x, pos.z - court.z) < 3.8
+  function walk(value) {
+    walking = value
+    held.clear()
+    auto = false
+    velocity = dive = bank = pitch = 0
+    mountButton.hidden = value
+    palaceButton.hidden = value
+    $('.sky-rise').hidden = value
+    ui.classList.toggle('sky-walking', value)
+    help.textContent = value ? 'W S 行走　 A D 转身　 V 视角　 F 起飞' : flyingHelp
+    $('.sky-caption small').textContent = value ? '天空之城　/　步行' : '天空之城　/　御剑'
+    lifting = !value
+    const atPalace = Math.hypot(pos.x - court.x, pos.z - court.z) < 16
+    if (value) {
+      $('.sky-caption b').textContent = atPalace ? '凌霄宫' : '灯塔露台'
+    } else refresh()
+    announce(
+      value ? (atPalace ? '凌霄宫 · 沿石阶走向星仪，按 E 流转昼夜' : '已落地 · 按 F 御剑起飞') : '御剑起飞',
+    )
+  }
+  async function travel(toPalace) {
+    if (crossing.phase !== 'free' || !questPanel.hidden || mountButton.disabled) return
+    if (journey) {
+      journey = null
+      return
+    }
+    if (walking) {
+      if (covered(pos.x, pos.z)) {
+        const end = V(pos.x, court.y, court.z + (pos.z >= court.z ? 8 : -8))
+        journey = { start: pos.clone(), end, elapsed: 0, duration: pos.distanceTo(end) / 5, launch: true }
+        heading = pos.z >= court.z ? Math.PI : 0
+        held.clear()
+        announce('走出殿门 · 御剑起飞')
+      } else walk(false)
+      return
+    }
+    if (!toPalace && covered(pos.x, pos.z)) toPalace = true
+    if (!toPalace && ground(pos.x, pos.z, sites) === null) {
+      announce('在凌霄宫广场或灯塔圆台上方降落')
+      return
+    }
+    if (!ridingSword) await toggleMount()
+    if (!ridingSword || clean.signal.aborted || crossing.phase !== 'free' || !questPanel.hidden) return
+    const y = ground(pos.x, pos.z, sites)
+    if (!toPalace && y === null) return
+    held.clear()
+    auto = false
+    lifting = false
+    const end = toPalace ? V(dock.x, dock.y, dock.z) : V(pos.x, y, pos.z)
+    const duration = clamp(pos.distanceTo(end) / 14, 1, 8)
+    journey = { start: pos.clone(), end, elapsed: 0, duration, toPalace, heading }
+    announce(toPalace ? '前往凌霄宫 · 按方向键取消' : '收剑降落')
+  }
+  on(palaceButton, 'click', () => travel(true))
+  on(landButton, 'click', () => travel(false))
+  let sword = null,
+    ridingSword = false,
+    blend = 0
+  function syncMount() {
+    dragon.body.visible = !firstPerson && !ridingSword
+    if (sword) sword.body.visible = !firstPerson && ridingSword
+  }
+  async function toggleMount() {
+    if (walking || journey || mountButton.disabled || crossing.phase !== 'free' || !questPanel.hidden) return
+    if (!sword) {
+      mountButton.disabled = true
+      mountButton.textContent = '召剑中…'
+      try {
+        const { summonSword } = await import('./sky-sword.js')
+        sword = await summonSword(clean.signal)
+        if (clean.signal.aborted) {
+          sword.dispose()
+          return
+        }
+        scene.add(sword.body)
+        sword.body.visible = false
+      } catch (e) {
+        if (!clean.signal.aborted) {
+          console.error(e)
+          announce('飞剑未能召回，仍可骑龙 · 点击重试')
+          mountButton.textContent = '御剑飞行'
+        }
+        return
+      } finally {
+        mountButton.disabled = false
+      }
+    }
+    if (crossing.phase !== 'free' || !questPanel.hidden) {
+      mountButton.textContent = '御剑飞行'
+      return
+    }
+    ridingSword = !ridingSword
+    mountButton.textContent = ridingSword ? '召回飞龙' : '御剑飞行'
+    $('.sky-caption small').textContent = ridingSword ? '天空之城　/　御剑' : dragonLabel
+    syncMount()
+    tone(ridingSword ? 2 : 0)
+    announce(ridingSword ? '御剑乘风 · 转向更灵巧，冲刺更快' : '飞龙归来 · 继续探索云海')
+  }
+  on(mountButton, 'click', toggleMount)
+  let drag = null,
+    pitch = 0
+  const canvas = renderer.domElement
+  on(canvas, 'pointerdown', (e) => {
+    if (journey || !firstPerson || !questPanel.hidden || crossing.phase !== 'free') return
+    canvas.setPointerCapture(e.pointerId)
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY }
+    auto = false
+  })
+  on(canvas, 'pointermove', (e) => {
+    if (drag?.id !== e.pointerId || !firstPerson || !questPanel.hidden) return
+    heading += (e.clientX - drag.x) * 0.004
+    pitch = clamp(pitch - (e.clientY - drag.y) * 0.004, -1.18, 1.18)
+    drag.x = e.clientX
+    drag.y = e.clientY
+  })
+  on(canvas, 'lostpointercapture', () => {
+    drag = null
+  })
+  function toggleView() {
+    if (!questPanel.hidden || crossing.phase !== 'free') return
+    pitch = 0
+    firstPerson = !firstPerson
+    viewButton.setAttribute('aria-pressed', String(firstPerson))
+    viewButton.textContent = firstPerson ? '跟随视角' : '第一视角'
+    ui.classList.toggle('sky-immersive', firstPerson)
+    if (firstPerson) announce('拖动画面环顾四周 · 自动领航时回正')
+    syncMount()
+  }
+  on(viewButton, 'click', toggleView)
+  const startWind = () => {
+    if (!atmosphere || ac?.state === 'running') return
+    try {
+      ac ??= new AudioContext()
+      ac.resume().catch(() => {})
+      atmosphere.sound(ac)
+    } catch {}
+  }
+  on(ui, 'pointerdown', startWind)
   on(window, 'keydown', (e) => {
+    startWind()
     const c = e.code
     if (e.altKey || e.ctrlKey || e.metaKey) return
     if (keys.includes(c)) {
       e.preventDefault()
       if (questPanel.hidden && crossing.phase === 'free' && !e.repeat) {
+        journey = null
         held.add(c)
         auto = false
       }
     } else if (!e.repeat) {
+      if (c === 'KeyV') toggleView()
+      if (c === 'KeyC') orbit()
+      if (c === 'KeyG' && !walking) travel(true)
+      if (c === 'KeyF') travel(false)
+      if (c === 'KeyJ') toggleMount()
       if (c === 'KeyR' || c === 'KeyE') approach()
       if (/^Digit[1-3]$/.test(c)) play(Number(c.at(-1)) - 1)
     }
@@ -901,8 +1100,11 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
   const resize = () => {
     const w = ui.clientWidth || innerWidth,
       h = ui.clientHeight || innerHeight
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
-    renderer.setSize(w, h, false)
+    if (atmosphere) atmosphere.resize(w, h)
+    else {
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
+      renderer.setSize(w, h, false)
+    }
     camera.aspect = w / h
     camera.updateProjectionMatrix()
   }
@@ -918,7 +1120,7 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
     if (currentPhase === 'free') announce('穿过金色星环收集星砂 · 长按下降穿云返航')
   }
   function frame(now) {
-    const dt = prev ? Math.min((now - prev) * 0.001, 0.1) : 0
+    const dt = prev ? clamp((now - prev) * 0.001, 0, 0.1) : 0
     prev = now
     t += dt
     const goal = quest.goal()
@@ -941,12 +1143,50 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
         announce('已抵达 ' + goal.name + '，按 E 互动')
       }
     }
-    const atFloor = pos.y <= 9.01 && questPanel.hidden && !auto && vy < 0
+    const atFloor = !walking && !journey && pos.y <= 9.01 && questPanel.hidden && !auto && vy < 0
     const { depth, hold } = crossing.advance(dt, atFloor)
     displayPhase()
     desc.hidden = hold === 0
     if (hold) bar.style.transform = 'scaleX(' + hold + ')'
-    if (crossing.phase === 'rise') {
+    if (journey) {
+      const j = journey
+      j.elapsed += dt
+      const u = T.MathUtils.smoothstep(j.elapsed, 0, j.duration)
+      pos.lerpVectors(j.start, j.end, u)
+      if (j.launch) {
+        pos.y = ground(pos.x, pos.z, sites) ?? pos.y
+      }
+      if (j.toPalace) {
+        // Approach along the open southern terrace even when coming from behind the hall.
+        const outside = j.start.z < 2
+        if (outside) {
+          const reach = T.MathUtils.smoothstep(u, 0, 0.84)
+          pos.lerpVectors(j.start, j.end, reach)
+        }
+        pos.y += Math.sin(Math.PI * u) * (outside ? 37 : Math.min(26, j.duration * 3))
+        const turn = Math.atan2(j.end.x - j.start.x, j.start.z - j.end.z)
+        const angle = turn + Math.atan2(Math.sin(j.heading - turn), Math.cos(j.heading - turn))
+        heading =
+          T.MathUtils.lerp(angle, turn, T.MathUtils.smoothstep(u, 0, 0.27)) *
+          (1 - T.MathUtils.smoothstep(u, 0.64, 1))
+      }
+      throttle = Math.sin(u * Math.PI)
+      vy = -u * 0.4
+      if (u === 1) {
+        journey = null
+        walk(!j.launch)
+        vy = throttle = 0
+      }
+    } else if (walking) {
+      vy = 0
+      speed = 4.2
+      heading += yaw * dt * 2.3
+      const x = pos.x + Math.sin(heading) * throttle * dt * speed,
+        z = pos.z - Math.cos(heading) * throttle * dt * speed
+      const y = ground(x, z, sites)
+      if (y !== null && Math.abs(pos.y - y) < 0.47) pos.set(x, y, z)
+      else throttle = 0
+    } else if (crossing.phase === 'rise') {
       pos.y = 19 - 21 * depth
       pos.z = 50 + 14 * depth
       vy = 0.9 * Math.sqrt(depth)
@@ -955,21 +1195,42 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
       vy = -1.65
       yaw = 0
     } else if (questPanel.hidden) {
+      if (ridingSword && !auto && speed === 23) speed = 30
       speed *= boost
-      heading += dt * yaw * 1.86
+      if (ridingSword && !auto) {
+        velocity = T.MathUtils.damp(velocity, throttle * speed, throttle ? 6 : 9, dt)
+        if (Math.abs(velocity) < 0.025) velocity = 0
+        speed = Math.abs(velocity)
+        throttle = Math.sign(velocity)
+      } else velocity = 0
+      heading += dt * yaw * (ridingSword && !auto ? 2.45 : 1.86)
       pos.x = clamp(pos.x + Math.sin(heading) * dt * throttle * speed, -78, 78)
       pos.z = clamp(pos.z - Math.cos(heading) * dt * throttle * speed, -88, 65)
+      // Clear the five-tier hall and its four flanking towers.
+      const dx = Math.abs(pos.x - court.x),
+        dz = pos.z - court.z
+      const clearance = Math.max(
+        17,
+        42 - 4 * Math.max(0, Math.max(dx, Math.abs(dz)) - 5),
+        32 - 3 * Math.max(0, Math.hypot(dx - 10, dz + 6) - 3),
+        25 - 3 * Math.max(0, Math.hypot(dx - 10, dz - 5) - 3),
+      )
       const floor = sites.reduce(
         (y, s) =>
           Math.max(
             y,
             s.xyz[1] - 1.8 - Math.max(0, Math.hypot(s.xyz[0] - pos.x, s.xyz[2] - pos.z) - 11) * 0.65,
           ),
-        9,
+        Math.max(9, clearance - Math.max(0, Math.hypot(pos.x - court.x, pos.z - court.z) - 16)),
       )
-      pos.y = clamp(pos.y + vy * dt * 9 * boost, floor, 49)
+      if (lifting) {
+        pos.y = Math.min(floor, pos.y + dt * Math.max(6, (floor - pos.y) * 3))
+        lifting = pos.y < floor
+      } else pos.y = clamp(pos.y + vy * dt * 9 * boost, floor, 49)
       if (vy < 0 && !auto && floor > 9.01 && pos.y <= floor + 0.01 && t > until)
-        announce('飞离浮岛，在开阔云层上方长按下降返航')
+        announce(
+          ground(pos.x, pos.z, sites) !== null ? '按 F 降落步行' : '飞离浮岛，在开阔云层上方长按下降返航',
+        )
     }
     const sn = Math.sin(heading),
       cs = Math.cos(heading)
@@ -977,27 +1238,118 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
     dragon.body.position.y += Math.sin(t * 3.45 + 0.9) * 0.14
     bank += (yaw * 0.35 - bank) * (1 - Math.exp(-5 * dt))
     dragon.body.rotation.set(vy * 0.12, -heading, -bank, 'YXZ')
-    dragon.animate(t)
+    blend = reduced ? Number(ridingSword) : T.MathUtils.damp(blend, Number(ridingSword), 6, dt)
+    if (ridingSword) {
+      sword.body.position.copy(pos)
+      dive = T.MathUtils.damp(dive, -vy, 6, dt)
+      sword.body.position.y += walking
+        ? -0.05 + 0.04 * Math.abs(throttle * Math.sin(t * 9))
+        : 0.1 * Math.sin(t * 2.4)
+      sword.body.rotation.set(walking ? 0 : -dive * 0.22, -heading, walking ? 0 : -bank * 1.35, 'YXZ')
+      sword.update(
+        dt,
+        t,
+        walking ? Math.abs(throttle) : Math.min(1, (Math.abs(throttle) * speed) / 22),
+        walking ? 0 : bank,
+        reduced,
+        walking,
+        dive,
+      )
+    } else dragon.animate(t)
     const arc = t * 0.36 - 0.63
     ember.body.position.set(23 * Math.cos(arc), 28 + 2.1 * Math.sin(arc * 3), 3 + 23 * Math.sin(arc))
     ember.body.rotation.set(0.13 * Math.cos(arc * 3), Math.PI - arc, 0.32, 'YXZ')
     ember.animate(t * 0.81)
-    const distance = clamp(11.1 / camera.aspect, 11.8, 21)
+    cameraBank = T.MathUtils.damp(cameraBank, !reduced && ridingSword && !walking ? bank : 0, 3.9, dt)
+    const distance = clamp(11.1 / camera.aspect, 11.8, 21) * (1 - 0.3 * blend)
     camera.position.set(pos.x - sn * distance, pos.y + distance * 0.34, pos.z + cs * distance)
-    camera.lookAt(look.set(pos.x + sn * 6, pos.y + 1.72, pos.z - cs * 6))
+    const offset = (blend * 3.85 - cameraBank * 3.4) * Math.min(camera.aspect, 1) * (1 - depth)
+    camera.position.x += cs * offset
+    camera.position.z += sn * offset
+    camera.position.y += blend * (0.8 + (reduced ? 0 : dive * 1.25))
+    if (depth && !reduced) {
+      // Sweep around the rider, settling behind the saddle at the cloud line.
+      const arc = heading + depth * 1.08
+      camera.position.set(
+        pos.x - Math.sin(arc) * distance,
+        pos.y + distance * (0.34 - depth * 0.46),
+        pos.z + Math.cos(arc) * distance,
+      )
+    }
+    camera.lookAt(look.set(pos.x + sn * 6, pos.y + 1.72 - blend * 0.77, pos.z - cs * 6))
+    const footTarget = walking
+      ? 1
+      : journey
+        ? T.MathUtils.smoothstep(journey.elapsed / journey.duration, 0.64, 1)
+        : 0
+    footCamera = reduced ? footTarget : T.MathUtils.damp(footCamera, footTarget, 9, dt)
+    if (footCamera > 0.001) {
+      camera.position.lerp(orbitEye.set(pos.x - sn * 5.8, pos.y + 3.45, pos.z + cs * 5.8), footCamera)
+      camera.lookAt(look.lerp(orbitEye.set(pos.x + sn * 2, pos.y + 1.83, pos.z - cs * 2), footCamera))
+    }
+    camera.rotateZ(-cameraBank * 0.17)
+    if (firstPerson) {
+      camera.position.copy(pos)
+      camera.position.y += 0.62 + blend * 1.98 + (reduced ? 0 : 0.055 * Math.sin(t * 3.45))
+      camera.lookAt(look.set(pos.x + sn * 6, pos.y + 0.23 + blend * 1.98 + vy * 0.88, pos.z - cs * 6))
+      if (auto) pitch *= Math.exp(-dt * 6)
+      camera.rotateX(pitch)
+      if (!reduced) camera.rotateZ(-bank * 0.34)
+    }
+    orbitButton.hidden =
+      !ridingSword || walking || !!journey || firstPerson || reduced || depth > 0 || !questPanel.hidden
+    if (orbitButton.hidden || (orbitStart !== null && t - orbitStart >= 8)) orbitStart = null
+    if (orbitStart !== null) {
+      const u = (t - orbitStart) / 8
+      const sweep = heading + TAU * T.MathUtils.smoothstep(u, 0, 1)
+      const ease = T.MathUtils.smoothstep(Math.min(u, 1 - u), 0, 0.18)
+      const radius = distance * (0.89 + 0.12 * Math.cos(TAU * u))
+      orbitEye.set(
+        pos.x - Math.sin(sweep) * radius,
+        pos.y + 2.3 + Math.sin(TAU * u) * 1.21,
+        pos.z + Math.cos(sweep) * radius,
+      )
+      camera.position.lerp(orbitEye, ease)
+      camera.lookAt(look.lerp(orbitEye.set(pos.x, pos.y + 1.5, pos.z), ease))
+    }
+    const fov = (firstPerson ? 71 : 56) + (reduced ? 0 : Math.max(0, speed - 15) * 0.57 * Math.abs(throttle))
+    camera.fov += (fov - camera.fov) * (1 - Math.exp(-dt * 5))
+    camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
     clouds.visible = depth > 0
     if (clouds.visible) clouds.position.set(pos.x, -10 * (1 - T.MathUtils.smoothstep(depth, 0, 0.31)), pos.z)
-    scene.fog.density = 0.0066 + 0.145 * depth
+    scene.fog.density = 0.0066 + 0.022 * depth
     if (depth || ui.style.getPropertyValue('--cloud-cover') !== '0') {
       ui.style.setProperty('--cloud-cover', String(T.MathUtils.smoothstep(depth, 0.12, 0.93)))
     }
-    world(t, camera, state)
-    rings(t, pos, camera, questPanel.hidden && crossing.phase === 'free' && !!(vy || throttle), () =>
-      reward(1),
+    const skip = Math.min(skipTime, dt * 28)
+    skipTime -= skip
+    const w = skyWeather(t, camera, reduced, skip, walking && covered(pos.x, pos.z))
+    scene.fog.density += w.rain * 0.003
+    animateLife(t)
+    animatePalace(t)
+    world(t, camera, state, w)
+    const buttonLabel = (button, label) => {
+      if (button.textContent !== label) button.textContent = label
+    }
+    buttonLabel(orbitButton, orbitStart === null ? 'C　环绕' : '结束环绕')
+    buttonLabel(palaceButton, journey ? '取消领航' : 'G　凌霄宫')
+    landButton.hidden = !!journey || (!walking && ground(pos.x, pos.z, sites) === null)
+    buttonLabel(landButton, walking ? 'F　起飞' : 'F　降落')
+    marker.hidden = !goal || walking || !!journey || orbitStart !== null
+    nav.hidden =
+      !!journey ||
+      (!goal && !(walking && inHall())) ||
+      (walking && !inHall() && pos.distanceTo(target) > 10.5)
+    rings(
+      t,
+      pos,
+      camera,
+      !walking && questPanel.hidden && crossing.phase === 'free' && !!(vy || throttle),
+      () => reward(1),
     )
     loot.hidden = t >= showLootUntil
-    if (goal) {
+    if (goal && !(walking && inHall())) {
       const dist = pos.distanceTo(target)
       const next =
         dist < 10.5 ? (goal.code ? 'E　聆听星灵' : 'E　交换星冠') : auto ? 'R　取消领航' : 'R　自动领航'
@@ -1038,8 +1390,10 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
         }
       }
     }
+    if (walking && inHall()) buttonLabel(nav, 'E　转动星仪')
     $('.sky-note').hidden = t >= until || hold > 0 || !questPanel.hidden
-    renderer.render(scene, camera)
+    if (atmosphere) atmosphere.draw(dt, Math.abs(throttle) * speed, w)
+    else renderer.render(scene, camera)
     if (crossing.phase === 'arrived') {
       exit('descent')
       return
@@ -1051,6 +1405,8 @@ export function startSkies({ root, exit, state, save, passage = false, equipment
     cancelAnimationFrame(animation)
     clean.abort()
     ac?.close()
+    sword?.dispose()
+    atmosphere?.dispose()
     kit.dispose(scene)
     renderer.dispose()
     renderer.forceContextLoss()

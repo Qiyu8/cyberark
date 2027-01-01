@@ -1,3 +1,4 @@
+import { journalMenu, linkReefArticles } from './reef-life.js'
 // Positions use the same cross-section and metre scale as the diver.
 const courses = [
   [
@@ -64,7 +65,7 @@ const finds = [
   '远古龙骨',
 ]
 const sites = [-12, -8, -4, 1, 5, 9, 12, 15, 18, 21, 24, 28]
-const distance = (p, [x, y]) => Math.hypot(p.x - x, p.y - y)
+const distance = (p, [x, y]) => Math.hypot(p.x - x, p.y - y, p.z ?? 0)
 const rank = (book) => Math.min(5, 1 + Math.floor(book.xp / 10))
 const arrow = (p, [x, y]) => '→↗↑↖←↙↓↘'[(8 + Math.round((Math.atan2(y - p.y, x - p.x) * 4) / Math.PI)) % 8]
 
@@ -176,7 +177,7 @@ export function trialEngine(book, floor, random = Math.random) {
       let hit = false
       for (const h of r.hazards) {
         h.y = h.base + 1.24 * Math.sin(r.elapsed * 2 + h.phase)
-        if (!r.shield && Math.hypot(p.x - h.x, p.y - h.y) < 0.85) {
+        if (!r.shield && Math.hypot(p.x - h.x, p.y - h.y, p.z ?? 0) < 0.85) {
           r.left -= 4
           r.shield = 1.3
           hit = true
@@ -219,25 +220,25 @@ export function trialEngine(book, floor, random = Math.random) {
 function drawTrial(engine, add, p, t) {
   const r = engine.run
   if (engine.boost) {
-    add('halo', 0x51faff, p.x, p.y, 0.2, 2.2, 0.92, 1)
+    add('halo', 0x51faff, p.x, p.y, p.z, 2.2, 0.92, 1)
     for (let j = -1; j <= 1; j++)
-      add('glow', 0xbaffff, p.x - p.dir * (1.4 + j * 0.15), p.y + 0.16 * j, 0.1, 0.54, 0.016, 0.02)
+      add('glow', 0xbaffff, p.x - p.dir * (1.4 + j * 0.15), p.y + 0.16 * j, p.z, 0.54, 0.016, 0.02)
   }
   if (!r) return
   const [x, y] = r.goal
   if (r.mode === 'race') {
     const c = r.count ? 0x59ffec : 0xffdc76
-    for (const radius of [0.93, 1.06]) add('wave', c, x, y, 0.12, radius, radius, 0.2)
+    for (const radius of [0.93, 1.06]) add('wave', c, x, y, 0, radius, radius, 0.2, 0, Math.PI / 2)
     for (let j = 0; j < 8; j++) {
       const a = t + (j * Math.PI) / 4
-      add('halo', c, x + Math.cos(a), y + Math.sin(a), 0.24, 0.56, 0.56, 1)
+      add('halo', c, x, y + Math.sin(a), Math.cos(a), 0.56, 0.56, 1)
     }
     const next = courses[r.course][2][r.count + 1]
-    if (next) add('wave', 0x66bbcb, ...next, -0.4, 0.62, 0.62, 0.15)
+    if (next) add('wave', 0x66bbcb, ...next, 0, 0.62, 0.62, 0.15, 0, Math.PI / 2)
   } else if (r.mode === 'hunt') {
     if (engine.ping > 2) {
       const size = (3 - engine.ping) * 7
-      add('wave', 0x6bf9ff, engine.pulse.x, engine.pulse.y, 0.52, size, size, 0.08)
+      add('wave', 0x6bf9ff, engine.pulse.x, engine.pulse.y, engine.pulse.z, size, size, 0.08)
     }
     if (engine.ping || distance(p, r.goal) <= 2.4) {
       for (let j = -3; j <= 3; j++)
@@ -271,7 +272,7 @@ function drawTrial(engine, add, p, t) {
   }
 }
 
-export function mountTrials({ ui, state, p, floor, save, earn, tell, resume, ready }) {
+export function mountTrials({ tracking, ui, state, p, floor, save, earn, tell, resume, ready, bearingTo }) {
   const book = (state.trials = logbook(state.trials))
   const engine = trialEngine(book, floor)
   ui.insertAdjacentHTML(
@@ -312,6 +313,7 @@ export function mountTrials({ ui, state, p, floor, save, earn, tell, resume, rea
       <h2>潜水挑战</h2></div><button data-close>继续游泳 ×</button></header>
       ${result ? '<strong class="trialResult">' + result + '</strong>' : ''}
       ${engine.run ? '<div class="trialResult">挑战已暂停　<button data-end>结束本轮</button></div>' : ''}
+      ${tracking && !engine.run ? journalMenu(state.species, tracking.current()) : ''}
       <div class="trialModes">
       <div><b>逐浪穿环</b><p>游进金环开始计时，沿箭头穿过青环。每过一环，冲刺立刻恢复。</p>
       <button class="trialCourse" data-course>路线 ${course + 1} / 3 · ${courses[course][0]}　›</button>
@@ -325,9 +327,27 @@ export function mountTrials({ ui, state, p, floor, save, earn, tell, resume, rea
       <button data-play="rush">挑战连收</button></div>
       </div>
       <details><summary>海藏图鉴　${book.finds.length} / 12</summary><div>${finds.map((f) => (book.finds.includes(f) ? '<b>✦ ' + f + '</b>' : '<span>◇ 未发现</span>')).join('')}</div></details>
-      <footer>方向键或按住画面游动 · F 使用技能 · Q 暂停或继续<br>挑战奖励自动存入三界集市，升级可缩短冲刺冷却。</footer>
+      <a class="marineRanking" target="_blank" rel="noopener" href="entity-list.html?cat=science&amp;sub=biology%2Fmost-expensive-marine-lifeTop50">世界最贵海洋生物 Top50 · 查看介绍与价格 ↗</a>
+      <footer>拖动转向 · WASD 游泳 · 空格上浮 · Shift 下潜 · F 使用技能 · Q 暂停或继续<br>挑战奖励自动存入三界集市，升级可缩短冲刺冷却。</footer>
     </article>`
     get('[data-close]').onclick = close
+    const journal = panel.querySelector('.reefBook')
+    if (journal) linkReefArticles(journal)
+    const missing = panel.querySelector('[data-missing]')
+    if (missing) {
+      missing.onchange = () => {
+        for (const button of panel.querySelectorAll('.reefBook .found')) button.parentElement.hidden = missing.checked
+      }
+      get('[data-auto]').onclick = () => {
+        tracking.select('auto')
+        close()
+      }
+    }
+    for (const button of panel.querySelectorAll('[data-track]'))
+      button.onclick = () => {
+        tracking.select(Number(button.dataset.track))
+        close()
+      }
     get('[data-course]').onclick = () => {
       course = (course + 1) % courses.length
       menu()
@@ -386,12 +406,14 @@ export function mountTrials({ ui, state, p, floor, save, earn, tell, resume, rea
     if (!bearing.hidden) {
       const [x, y] = r.goal
       bearing.style.transform =
-        'translate(-50%,-50%) rotate(' + Math.atan2(p.y - y, x - p.x) + 'rad) translateX(min(19vmin,128px))'
+        'translate(-50%,-50%) rotate(' +
+        (bearingTo?.(r.goal).angle ?? Math.atan2(p.y - y, x - p.x)) +
+        'rad) translateX(min(19vmin,128px))'
     }
     drawTrial(engine, add, p, t)
     if (!r) return
     const d = Math.ceil(distance(p, r.goal))
-    const dir = arrow(p, r.goal) + ' ' + d + 'm'
+    const dir = bearingTo?.(r.goal).text ?? arrow(p, r.goal) + ' ' + d + 'm'
     let status
     if (hunt) status = near ? '金区按打捞' : engine.ping || d <= 3 ? '回波 ' + dir : '声呐寻珍 · ' + d + 'm'
     if (r.mode === 'race') {

@@ -702,6 +702,11 @@
             {
               "slug": "endangered-animalsTop50",
               "name": "濒危动物 Top50"
+            },
+            {
+              "slug": "most-expensive-marine-lifeTop50",
+              "name": "世界最贵海洋生物 Top50",
+              "description": "单体公开价格样本 · 按美元降序，含成交、出价与标价。观赏鱼样本较多，非全球成交纪录排名。"
             }
           ]
         },

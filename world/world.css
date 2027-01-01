@@ -916,6 +916,17 @@ kbd {
   width: 34px;
   height: 34px;
 }
+#records .playable-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+#records .playable-row .btn {
+  padding: 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
 @media (max-width: 1100px), (max-height: 720px) {
   #district {
     width: 186px;

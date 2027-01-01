@@ -30,8 +30,13 @@ test('Amy Adams has a credited local portrait and stills matching the roles in h
 
 test('music gates, ranks and seals belong to individual lists, not the parent topic', () => {
   const music = catalog.regions.paris.groups.filter((g) => g.cat === 'entertainment' && g.sub === 'music')
-  assert.equal(music.length, 13)
-  assert.equal(music.flatMap((g) => g.items).length, 1065)
+  assert.equal(music.length, 12)
+  assert.equal(music.flatMap((g) => g.items).length, 1060)
+  const artists = catalog.regions.paris.items.filter(
+    e => e.cat === 'entertainment' && e.sub === 'music' && e.file.startsWith('entities/'),
+  )
+  assert.equal(artists.length, 5)
+  assert.ok(artists.every(e => e.court.group.sub === 'stage-arts'))
   for (const g of music) {
     assert.notEqual(g.subName, '音乐')
     assert.equal(new Set(g.items.map((e) => e.file.split('/')[0])).size, 1)
@@ -50,12 +55,37 @@ test('music gates, ranks and seals belong to individual lists, not the parent to
   assert.equal(catalog.all.find((e) => e.name === '可惜没如果').subName, '华语流行音乐 Top100')
 })
 
-test('Every membership has an independent address and resolves to a local article', () => {
+test('every published ranking and town has at least ten distinct exhibits', () => {
+  const nav = JSON.parse(read('data/nav-tree.json'))
+  const published = nav.flatMap(c => c.subcategories.flatMap(s => [s, ...(s.subcategories || [])]))
+  assert.equal(published.length, stats.rankings)
+  for (const list of published) assert.ok(list.entityCount >= 10, list.name)
   const ranks = Object.values(catalog.regions).flatMap((r) => r.groups)
+  for (const group of ranks) {
+    assert.ok(new Set(group.items.map(item => item.name)).size >= 10, group.subName)
+    group.items.forEach((item, index) => {
+      assert.equal(item.rank, index + 1)
+      assert.equal(item.court.group, group)
+    })
+  }
+  const resorts = ranks.find(g => g.subName === '滑雪胜地 Top50')
+  assert.equal(resorts.items.length, 50)
+  assert.equal(resorts.items[0].name, '惠斯勒黑梳山')
+  assert.equal(resorts.items.at(-1).name, '努克')
+  resorts.items.forEach((e, i) => assert.equal(e.file, 'World-Top-Ski-Resorts-Top50/' + String(i+1).padStart(2, '0') + '_.md'))
+})
+
+test('Every membership has an independent address and resolves to a local article', () => {
   assert.equal(catalog.all.length, stats.entities)
   assert.equal(catalog.byKey.size, stats.entities)
-  assert.equal(new Set(ranks.map((g) => g.cat + '/' + g.sub)).size, stats.rankings)
-  assert.equal(new Set(ranks.map((g) => g.cat)).size, stats.categories)
+  assert.equal(new Set(catalog.all.map((e) => e.cat + '/' + e.sub)).size, stats.source_lists)
+  assert.equal(new Set(catalog.all.map((e) => e.cat)).size, stats.categories)
+  for (const [cat, , sub, , rows] of JSON.parse(read('data/world-catalog.json'))) {
+    for (const [name, file, id] of rows) {
+      const item = catalog.byKey.get('item-' + id)
+      assert.deepEqual([item.cat, item.sub, item.name, item.file], [cat, sub, name, file])
+    }
+  }
   assert.equal(new Set(catalog.all.map((e) => e.name)).size, stats.search_entries)
   const addresses = new Set()
   for (const e of catalog.all) {

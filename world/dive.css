@@ -526,3 +526,261 @@
     0 1px 3px #001d38,
     0 0 12px #ffb637;
 }
+.diveStick,
+.diveVertical {
+  display: none;
+}
+@media (max-width: 850px), (pointer: coarse) {
+  .diveWorld:not([data-passage]) .diveStick {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    left: 16px;
+    bottom: 86px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 1px solid #cefdff88;
+    background: #001a304d;
+    touch-action: none;
+  }
+  .diveStick i {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #e3feff88;
+    border: 1px solid white;
+    pointer-events: none;
+  }
+  .diveWorld:not([data-passage]) .diveVertical {
+    display: grid;
+    gap: 10px;
+    position: absolute;
+    right: 16px;
+    bottom: 86px;
+  }
+  .diveWorld .diveVertical button {
+    touch-action: none;
+    padding: 10px 14px;
+  }
+  .diveWorld .diveNotice {
+    bottom: 195px;
+    max-width: 90vw;
+  }
+}
+@media (max-height: 500px) {
+  .diveWorld .diveNotice {
+    bottom: 60px;
+    max-width: 50vw;
+  }
+  .diveWorld:not([data-passage]) :is(.diveStick, .diveVertical) {
+    bottom: 58px;
+  }
+}
+
+.trialPanel .marineRanking {
+  display: inline-block;
+  padding: 9px 0;
+  color: #86f5ec;
+  text-underline-offset: 4px;
+}
+
+.trialPanel .reefBook p {
+  margin: 4px 0 10px;
+  color: #c2edf1;
+  font-weight: 400;
+}
+.trialPanel .reefBook div {
+  max-height: min(42vh, 360px);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+.trialPanel .reefBook button {
+  text-align: left;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.trialPanel .reefBook button.found {
+  color: #ffe198;
+  border-color: #dbbb65;
+}
+.trialPanel .reefBook button:hover {
+  background: #176479;
+}
+
+.trialPanel .reefBook button.reefAuto {
+  color: #002b38;
+  background: #80f5db;
+  font-weight: 700;
+}
+.trialPanel .reefBook label {
+  display: inline-block;
+  padding: 9px 6px;
+  cursor: pointer;
+}
+.trialPanel .reefBook input {
+  accent-color: #80f5db;
+}
+.diveWorld .diveLock[data-tracked] b {
+  background: #003240ef;
+  border: 1px solid #80f5db;
+}
+
+.trialPanel .reefBook section {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+}
+.trialPanel .reefBook section button {
+  flex: 1;
+  padding-bottom: 29px;
+}
+.trialPanel .reefBook section a {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 4px 10px;
+  color: #90f5eb;
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+.trialPanel .reefBook section[hidden] {
+  display: none;
+}
+
+.diveWorld .tankOpen {
+  position: absolute;
+  right: var(--pad);
+  top: calc(var(--pad) + 100px);
+  color: #9efff1;
+  border-color: #77e7e5;
+}
+.diveWorld:is([data-passage], [data-trial]) .tankOpen,
+.diveWorld[data-tank] > :not(.tankRoom) {
+  display: none !important;
+}
+.diveWorld .tankRoom {
+  position: absolute;
+  inset: 0;
+  padding: var(--pad);
+  background: radial-gradient(ellipse at 25% 0%, #125774, #041a34 50%, #020e20);
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+.tankRoom article {
+  max-width: 1080px;
+  margin: auto;
+}
+.tankRoom header,
+.tankRoom .tankTools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tankRoom header {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.tankRoom h2 {
+  margin: 0;
+  font-size: clamp(21px, 3vw, 30px);
+  letter-spacing: 2px;
+}
+.tankRoom header small {
+  color: #7deada;
+  letter-spacing: 5px;
+}
+.tankRoom .tankView {
+  position: relative;
+  height: clamp(220px, min(45vh, 39vw), 450px);
+  overflow: hidden;
+  border-radius: 22px;
+  background: #083957;
+  border: 1px solid #81fff69e;
+  box-shadow: 0 12px 32px #000b2399;
+  cursor: crosshair;
+}
+.tankRoom .tankView canvas {
+  pointer-events: none;
+}
+.tankView::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 2px 2px #cfffffb0,
+    inset 0 -12px 42px #0312336b;
+  background: linear-gradient(113deg, #ffffff0d 15%, transparent 15% 18%, #fff1 18% 19%, transparent 19%);
+}
+.tankRoom .tankTools {
+  margin-top: 16px;
+}
+.tankTools strong {
+  margin-left: auto;
+  color: #ffdf96;
+  font-variant-numeric: tabular-nums;
+}
+.diveWorld .tankTools [data-feed] {
+  background: #82f0d8;
+  color: #002b39;
+  min-width: 84px;
+}
+.tankRoom .tankList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 9px;
+}
+.diveWorld .tankList button {
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 12px;
+}
+.diveWorld .tankList button[aria-pressed='true'] {
+  background: #0e515e;
+  border-color: #76e6d1;
+}
+.tankList small {
+  display: block;
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.tankRoom p {
+  font-weight: 400;
+  font-size: 13px;
+  color: #c7e9f6;
+  line-height: 1.7;
+}
+.tankRoom .tankNotes {
+  color: #8fbacb;
+}
+@media (max-width: 500px) {
+  .tankRoom .tankList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tankRoom .tankTools {
+    gap: 6px;
+  }
+  .tankRoom .tankTools strong {
+    width: 100%;
+  }
+  .tankRoom .tankView {
+    height: 60vw;
+  }
+  .diveWorld .tankOpen {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+.tankRoom .tankGrades {
+  margin-top: 16px;
+  color: #ffe29c;
+}
+.tankRoom .tankGrades summary {
+  cursor: pointer;
+}

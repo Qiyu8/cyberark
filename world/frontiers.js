@@ -2,8 +2,8 @@ import { curtain } from './passage.js'
 import { vista } from './vistas.js'
 const routes = {
   trail: ['五岛遗珍', '按线索寻找三道铭文，解开街区宝箱。', '前往寻宝'],
-  dive: ['深海渔猎', '捕鱼寻宝，挑战穿环竞速、声呐寻珍和海胆突围。', '下潜'],
-  skies: ['驭龙云海', '骑龙穿越浮岛，点亮灯塔，寻找来自天外的访客。', '起飞'],
+  dive: ['深海渔猎', '追随蓝鲸和鲸鲨，收集珍稀鱼类，布置私人水族馆。', '下潜'],
+  skies: ['驭龙云海', '驭龙或御剑穿越浮岛，点亮灯塔，寻找来自天外的访客。', '起飞'],
 }
 export function travelRecord(raw) {
   const record = {}
@@ -18,7 +18,7 @@ export function milestones({ trail, dive, skies }) {
   return {
     trail: { score: '遗珍 ' + count(trail.relics) + ' / 5', done: count(trail.relics) >= 5 },
     dive: {
-      score: '鱼种 ' + count(dive.species) + ' / 6　捕获 ' + (Number(dive.total) || 0),
+      score: '鱼种 ' + count(dive.species) + ' / 56　捕获 ' + (Number(dive.total) || 0),
       done: !!dive.relic,
     },
     skies: { score: '灯塔 ' + count(skies.beacons) + ' / 3', done: !!skies.crown },
@@ -55,7 +55,7 @@ export function createFrontiers({
     if (!shot && reason !== 'surface' && reason !== 'descent') return exit()
     returning = true
     const ticket = session
-    const veil = curtain(dialog, active)
+    const veil = curtain(dialog, active, true)
     try {
       if (!(await veil.cover()) || session !== ticket) return
       cleanup?.()
@@ -168,10 +168,10 @@ export function createFrontiers({
     root.className = 'realmRoot'
     try {
       let veil
-      if (passage) {
+      if (passage || id === 'skies') {
         dialog.classList.add('crossing')
         dialog.replaceChildren()
-        shot = passageShot(id)
+        shot = passage ? passageShot(id) : null
         veil = curtain(dialog, id)
       } else {
         dialog.innerHTML = '<button class="realmWait">正在前往' + routes[id][0] + '…　取消</button>'

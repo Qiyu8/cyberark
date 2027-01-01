@@ -9,7 +9,7 @@ const horizontal = [Math.PI / 2, 0, 0]
 // The sky is drawn at infinity. Intersect the view ray with the orbital plane
 // so that the near half of each ring passes in front of the planet.
 export const skyFragment = `
-uniform vec3 eye;
+uniform vec3 eye,weather;
 varying vec3 p;
 float hash(vec2 p){
   vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));
@@ -60,6 +60,9 @@ void main(){
     cloud=mix(cloud,vec3(1.,.88,.78),smoothstep(.96,1.54,m));
     c=mix(c,cloud,smoothstep(.024,.23,-v.y));
   }
+  c=mix(c,c*vec3(.68,1.,1.32),weather.y);
+  c=mix(c,c*vec3(.055,.105,.29)+vec3(.01,.01,.06),weather.x);
+  c=mix(c,vec3(.28,.34,.43),weather.z*.52);
   gl_FragColor=vec4(c,1.);
   #include <colorspace_fragment>
 }`

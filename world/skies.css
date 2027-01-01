@@ -248,7 +248,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 60% 37%, #fffaf2, #e2efff);
+  background: radial-gradient(ellipse, transparent 34%, #a4deff33 65%, #4178ac99);
   opacity: var(--cloud-cover, 0);
 }
 .sky-voyage.sky-crossing > :not(canvas) {
@@ -299,5 +299,105 @@
   }
   .sky-caption small {
     letter-spacing: 0.4px;
+  }
+}
+.sky-view {
+  position: absolute;
+  top: 78px;
+  right: 24px;
+}
+.sky-immersive .sky-caption,
+.sky-immersive .sky-controls span {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .sky-voyage .sky-view {
+    top: 56px;
+    right: 10px;
+    padding: 6px 13px;
+    font-size: 12px;
+  }
+  .sky-loot {
+    top: auto;
+    bottom: 157px;
+  }
+}
+.sky-voyage .sky-mount {
+  position: absolute;
+  top: 134px;
+  right: 24px;
+  background: linear-gradient(125deg, #114353, #17685e);
+  color: #ffebaf;
+  border-color: #ffdc94;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .sky-voyage .sky-mount {
+    top: 96px;
+    right: 10px;
+    padding: 6px 13px;
+    font-size: 12px;
+  }
+  .sky-voyage .sky-note {
+    top: 137px;
+    max-width: 85%;
+  }
+}
+.sky-travel {
+  position: absolute;
+  top: 22px;
+  left: 215px;
+  display: flex;
+  gap: 6px;
+}
+.sky-travel button {
+  font-size: 13px;
+  padding: 8px 13px;
+}
+.sky-voyage .sky-land {
+  color: #ffeca5;
+  border-color: #eebb67;
+}
+.sky-walking .sky-rise {
+  display: none;
+}
+@media (max-width: 1050px) {
+  .sky-travel {
+    top: 140px;
+    left: 24px;
+    flex-direction: column;
+  }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .sky-travel {
+    top: 96px;
+    left: 10px;
+    flex-direction: row;
+  }
+  .sky-travel button {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+.sky-voyage .sky-orbit {
+  position: absolute;
+  top: 190px;
+  right: 24px;
+  font-size: 13px;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .sky-voyage .sky-orbit {
+    top: 56px;
+    right: 112px;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .sky-voyage .sky-note {
+    top: 137px;
+  }
+}
+@media (max-width: 350px) {
+  .sky-voyage .sky-orbit {
+    top: 180px;
+    right: 10px;
   }
 }

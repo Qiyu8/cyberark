@@ -11,15 +11,17 @@ import { streetGuide } from './street-guide.js'
 import { questBook } from './quest-book.js?v=halls1'
 import { adventure } from './adventure.js'
 import { entrances } from './rank-towns.js'
-import { townGuide, chat } from './town-ui.js'
+import { townGuide, chat } from './town-ui.js?v=collections1'
 import { riverX } from './town-valleys.js'
 import { createSound } from './sound.js?v=halls1'
 import { islands, sites } from './atlas.js'
 import { createScene } from './scene.js?v=curator1'
 import { openThinking, title as thinkingTitle } from './thinking/launch.js'
-import { labs, labFor, labResults, labCaption, interactiveExhibit } from './labs.js?v=library2'
+import {
+  labs, allLabs, labFor, browseLabs, matchesEntry, searchPriority, labCaption, interactiveExhibit, isCave, launchCave,
+} from './labs.js?v=catalog3'
 import { relatedSection } from './relations.js'
-import { cartPoint, createCatalog, topics, SHORE, SIZE } from './districts.js?v=landmarks2'
+import { cartPoint, createCatalog, topics, SHORE, SIZE } from './districts.js?v=collections1'
 import { exhibitPage } from './gallery.js?v=works1'
 import { hasPortrait, loadCover } from './covers.js?v=labs1'
 
@@ -66,11 +68,15 @@ try {
   for (const el of document.querySelectorAll('body > :not(dialog,#loading)')) el.inert = true
   console.warn(err)
 }
-let catalog, region, currentCourt
+const catalogUrl = 'data/world-catalog.json'
+let catalog, region, currentCourt, catalogVersion
+let lastCatalogCheck = 0
 try {
-  const res = await fetch('data/world-catalog.json?v=quiz2')
+  const res = await fetch(catalogUrl, { cache: 'no-cache' })
   if (!res.ok) throw Error(res.status)
   catalog = createCatalog(await res.json())
+  catalogVersion = res.headers.get('etag') || res.headers.get('last-modified')
+  lastCatalogCheck = Date.now()
 } catch (err) {
   console.error('展区目录不可用', err)
   $('district').hidden = true
@@ -405,7 +411,7 @@ function help() {
     `
     <h3>文明典藏</h3><p>按 I 打开私人陈列室。收藏或获得印记都能解锁卡牌。集齐同一辑可点亮典藏卡，选三张放入展位，还能下载个人陈列海报。</p>
     <h3>精灵之旅</h3><p>按 C 打开精灵图鉴，找到目标后靠近按 Z，光点进入金色区域时回应。首只精灵会自动同行。按 H 查看秘境地图，靠近石门按 L 调查或扎营。按 Y 进入道馆训练、切换技能或挑战守护者。新收集的印记会给伙伴增加经验，3 级可以进化。</p>
-    <h3>跨越海陆空</h3><p>沿主岛两侧走到岸边，继续朝海面走即可跃入水中。上浮到水面按 X 返回。持续按住空格或触屏飞行键，升到 38 米后自动穿云进入天空之城，松开可取消。骑龙飞到开阔处，持续按 X 降入云底即可返航。也可以点击屏幕上的穿越按钮。</p>
+    <h3>跨越海陆空</h3><p>沿主岛两侧或城镇外海走到岸边，继续朝海面走即可跃入水中。拖动转向，WASD 游泳，空格上浮，Shift 下潜，滚轮调节跟随距离，R 重置视角。到水面按 X 返回。持续按住空格或触屏飞行键，升到 38 米后自动穿云进入天空之城，松开可取消。按 J 或点击右上角按钮切换驭龙与御剑，按 V 切换视角，御剑时按 C 环绕观景。按 G 飞往凌霄宫，按 F 在广场或灯塔露台降落、起飞。步行靠近主殿星仪，按 E 切换时辰。飞到开阔处，持续按 X 降入云底即可返航。也可以点击屏幕上的穿越按钮。</p>
     <h3>三界集市</h3><p>按 U 或在远征菜单里打开集市。破解铭文赚陆晶，捕鱼得海珠，穿过星环得星砂。三种材料可以互换，用来升级疾行靴、深潜气瓶和御风鞍。</p>
     <h3>海陆空远征</h3><p>按 B 选择远征。五岛遗珍中，循罗盘找到铭文后按 Q 解谜。深海用 J 手刀、K 鱼叉、E 进食。云海用 R 领航、E 与星灵互动。按 Esc 退出海底或云海，回到出发地点。</p>
     <h3>冒险手记</h3><p>按 R 打开委托与背包。选择音乐、科学、历史或名画馆任务，和馆员交谈，找展品、解机关、领徽章。进度保存在当前浏览器。</p>
@@ -435,6 +441,8 @@ let reading, currentEntry
 const trail = []
 function readerBar(entry) {
   currentEntry = entry
+  $('readerCave').hidden = !isCave(entry)
+  $('readerCave').onclick = launchCave
   const previous = trail.at(-1)
   $('readerTitle').textContent = previous ? entry.name : '方舟典藏　/　' + entry.subName
   $('readerBack').title = previous ? '回到' + previous.entry.name : '返回展品'
@@ -1068,7 +1076,7 @@ function refreshTreasure() {
   game.treasure(treasure)
 }
 function loadArchive() {
-  entries ??= fetch('data/search-index.json').then((r) => {
+  entries ??= fetch('data/search-index.json', { cache: 'no-cache' }).then((r) => {
     if (!r.ok) throw Error(r.status)
     return r.json()
   })
@@ -1138,7 +1146,32 @@ function daily() {
     content.append(link)
   }
 }
-function directory(mode = 'all', group = null, activeLab = labs[0]) {
+// The scene holds references to the current courts. Offer a reload instead of
+// swapping in a newer search index whose exhibits are not in the running scene.
+async function checkCatalogUpdate(keyword) {
+  if (!catalogVersion || Date.now() - lastCatalogCheck < 60000) return
+  lastCatalogCheck = Date.now()
+  try {
+    const res = await fetch(catalogUrl, { method: 'HEAD', cache: 'no-store' })
+    const version = res.headers.get('etag') || res.headers.get('last-modified')
+    if (!res.ok || !version || version === catalogVersion) return
+    lastCatalogCheck = 0
+    if (!keyword.isConnected) return
+    const refresh = document.createElement('button')
+    refresh.className = 'btn primary across'
+    refresh.textContent = '有新典藏，重新载入并保留搜索词'
+    refresh.onclick = () => {
+      const url = new URL(location.href)
+      url.hash = new URLSearchParams({ search: keyword.value }).toString()
+      history.replaceState(null, '', url)
+      location.reload()
+    }
+    keyword.before(refresh)
+  } catch {
+    // Offline visitors can still search the current scene.
+  }
+}
+function directory(mode = 'all', group = null, activeLab = allLabs, initialQuery = '') {
   if (!catalog) return
   open(
     '群岛典藏',
@@ -1156,14 +1189,16 @@ function directory(mode = 'all', group = null, activeLab = labs[0]) {
     ranking = $('ranking'),
     keyword = $('keyword')
   const per = 10
+  keyword.value = initialQuery
+  checkCatalogUpdate(keyword)
   let page = 0,
     results = []
-  for (const lab of labs) {
+  for (const lab of [allLabs, ...labs]) {
     const button = document.createElement('button')
     button.textContent = lab.name
     button.dataset.lab = lab.id
     button.onclick = () => {
-      if (activeLab !== lab) keyword.value = ''
+      if (lab !== activeLab && keyword.value === 'VibeGamer') keyword.value = ''
       activeLab = lab
       filter()
     }
@@ -1201,6 +1236,8 @@ function directory(mode = 'all', group = null, activeLab = labs[0]) {
     box.scrollTop = 0
     if (!results.length) box.textContent = '暂无匹配展品，换个关键词或筛选条件试试。'
     for (const e of results.slice(page * per, (page + 1) * per)) {
+      const lab = labFor(e)
+      const playable = mode === 'labs' && lab.play
       const button = document.createElement('button')
       button.className = 'place row' + (seals.has(e.key) ? ' complete' : '')
       button.innerHTML =
@@ -1208,21 +1245,35 @@ function directory(mode = 'all', group = null, activeLab = labs[0]) {
         icon(seals.has(e.key) ? 'check' : islandFor(e.island).model) +
         '</i><span></span>' +
         (favorites.has(e.key) ? icon('save', 16, 'currentColor') : '') +
-        (mode === 'labs' ? '<small>体验</small>' : '<small>前往</small>') +
+        (playable ? '<small>词条</small>' : mode === 'labs' ? '<small>体验</small>' : '<small>前往</small>') +
         icon('arrow', 16)
       const name = button.querySelector('span')
-      name.textContent = e.name
+      const feature = mode === 'labs' ? labCaption(lab, e, catalog) : lab?.labTitle(e)
+      name.textContent = playable ? feature : e.name
       const sub = document.createElement('small')
-      const feature = mode === 'labs' ? labCaption(activeLab, e, catalog) : labFor(e)?.labTitle(e)
-      sub.textContent = (feature || islandFor(e.island).name) + ' · ' + e.subName + ' · #' + e.rank
+      sub.textContent = playable
+        ? (isCave(e) ? '本地' : '联网') + ' · ' + e.name
+        : (feature || islandFor(e.island).name) + ' · ' + e.subName + ' · #' + e.rank
       name.append(sub)
       button.onclick = () => choose(e)
-      box.append(button)
+      if (playable) {
+        const row = document.createElement('div')
+        row.className = 'playable-row'
+        const play = document.createElement('button')
+        play.className = 'btn primary'
+        play.textContent = '▶ 试玩'
+        play.setAttribute('aria-label', '试玩 ' + feature)
+        play.onclick = () => lab.play(e)
+        row.append(button, play)
+        box.append(row)
+      } else box.append(button)
     }
   }
   function filter() {
     page = 0
     $('labChoices').hidden = mode !== 'labs'
+    keyword.placeholder = mode === 'labs' ? '搜索词条、体验名或主题，如韩松洞、活字…' : '搜索词条、互动体验或榜单…'
+    keyword.setAttribute('aria-label', mode === 'labs' ? '搜索互动展馆' : '搜索全部展位')
     $('surprise').textContent = mode === 'labs' ? '随机体验' : '随机前往'
     for (const btn of $('labChoices').children)
       btn.setAttribute('aria-pressed', btn.dataset.lab === activeLab.id)
@@ -1231,18 +1282,13 @@ function directory(mode = 'all', group = null, activeLab = labs[0]) {
       ranking.value !== ''
         ? groups[Number(ranking.value)].items
         : catalog.regions[where.value]?.items || catalog.all
-    results = pool.filter(
-      (e) =>
-        (mode === 'all' ||
-          (mode === 'labs' ? activeLab.labTitle(e) : (mode === 'won' ? seals : favorites).has(e.key))) &&
-        (!query || e.search.includes(query)),
-    )
-    if (mode === 'labs') results = labResults(activeLab, results, catalog)
+    results = mode === 'labs'
+      ? browseLabs(catalog, pool, activeLab, query)
+      : pool.filter(e =>
+          (mode === 'all' || (mode === 'won' ? seals : favorites).has(e.key)) &&
+          matchesEntry(e, query, catalog))
     if (query)
-      results.sort(
-        (a, b) =>
-          Number(b.name.toLowerCase().startsWith(query)) - Number(a.name.toLowerCase().startsWith(query)),
-      )
+      results.sort((a, b) => searchPriority(b, query) - searchPriority(a, query))
     for (const btn of content.querySelectorAll('[data-mode]'))
       btn.setAttribute('aria-pressed', btn.dataset.mode === mode)
     show()
@@ -1709,7 +1755,15 @@ function inspect(item) {
       article.querySelector('.arcade-card')?.scrollIntoView({ block: 'start' })
   }
   const experiment = lab?.labTitle(item)
-  if (experiment === thinkingTitle) {
+  if (isCave(item)) {
+    const play = document.createElement('button')
+    play.id = 'playCave'
+    play.className = 'btn primary across'
+    play.textContent = '▶　进入游戏 · 拾光洞天'
+    play.onclick = launchCave
+    $('readItem').before(play)
+    $('readItem').classList.remove('primary')
+  } else if (experiment === thinkingTitle) {
     const playBook = document.createElement('button')
     playBook.className = 'btn primary across'
     playBook.textContent = '翻开 3D 有声绘本'
@@ -1995,7 +2049,7 @@ function updateRoutes(time, dt, move) {
   relicHunt?.update(c?.group ? c : null, p, time, game.heading)
   const id =
     outside &&
-    (game.altitude >= 18 ? 'skies' : !game.altitude && coastDistance(p.x, p.z) < 1.55 ? 'dive' : null)
+    (game.altitude >= 18 ? 'skies' : !game.altitude && coastDistance(p.x, p.z, region) < 2.2 ? 'dive' : null)
   gate.hidden = !id
   if (!id) {
     crossingTime = 0
@@ -2005,9 +2059,9 @@ function updateRoutes(time, dt, move) {
     crossingTime = 0
     gate.dataset.id = id
     frontiers.preload(id)
-    gate.textContent = id === 'dive' ? '向外走入海 · X 跃入' : '长按飞行穿云 · X'
+    gate.textContent = id === 'dive' ? '朝外海长按 · X 潜水' : '长按飞行穿云 · X'
   }
-  const intent = crossingIntent(p, game.heading, game.altitude, move)
+  const intent = crossingIntent(p, game.heading, game.altitude, move, region)
   crossingTime = intent === id ? crossingTime + dt : 0
   const fraction = crossingTime / 0.42
   gate.style.setProperty('--held', Math.round(fraction * 100) + '%')
@@ -2073,12 +2127,17 @@ function start() {
     history.replaceState(null, '', location.pathname + location.search)
     return mystery.journal()
   }
+  if (catalog && key.startsWith('search=')) {
+    history.replaceState(null, '', location.pathname + location.search)
+    return directory('all', null, allLabs, new URLSearchParams(key).get('search'))
+  }
   if (catalog && (key === 'labs' || key.startsWith('labs-'))) {
     history.replaceState(null, '', location.pathname + location.search)
     return directory(
       'labs',
       null,
-      labs.find((lab) => 'labs-' + lab.id === key),
+      labs.find((lab) => 'labs-' + lab.id === (key === 'labs-vibe' ? 'labs-games' : key)),
+      key === 'labs-vibe' ? 'VibeGamer' : '',
     )
   }
   if (e) visit(e, true)

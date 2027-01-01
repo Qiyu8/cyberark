@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><link rel="icon" href="data:," /><title>拾光洞天 · 韩松洞</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #061313;
+      color: #fbf5de;
+      font:
+        15px/1.6 system-ui,
+        sans-serif;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      --gold: #ffd894;
+      --jade: #8fead9;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    button {
+      cursor: pointer;
+      color: inherit;
+      background: #0e2429df;
+      border: 1px solid #ffeac452;
+      border-radius: 30px;
+      padding: 10px 17px;
+      font: inherit;
+      touch-action: manipulation;
+    }
+    button:hover,
+    button.on {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    #view,
+    #overlay,
+    .shade,
+    dialog {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #overlay {
+      pointer-events: none;
+      text-shadow: 0 2px 7px #000;
+    }
+    #overlay button {
+      pointer-events: auto;
+    }
+    .shade {
+      background:
+        radial-gradient(ellipse, #0000 37%, #00111642 75%, #000a),
+        linear-gradient(#00101395, transparent 22%, transparent 76%, #01080ada);
+    }
+    #label,
+    nav,
+    #hint,
+    #target,
+    #compass,
+    #scan,
+    #stick,
+    #instrument,
+    #message,
+    #aim {
+      position: absolute;
+    }
+    #label {
+      left: 3%;
+      top: 4%;
+    }
+    small,
+    em {
+      font: 600 12px/1.6 system-ui;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+    h2,
+    h1 {
+      font-family: Georgia, 'Songti SC', serif;
+      letter-spacing: 2px;
+      margin: 5px 0 12px;
+      line-height: 1.25;
+    }
+    h2 {
+      font-size: clamp(20px, 2.3vw, 34px);
+    }
+    nav {
+      right: 3%;
+      top: 4%;
+      display: flex;
+      gap: 7px;
+    }
+    #compass {
+      left: 50%;
+      transform: translateX(-50%);
+      top: 5%;
+      text-align: center;
+      font: 13px monospace;
+      letter-spacing: 3px;
+    }
+    #target {
+      transform: translate(-50%, -100%);
+      text-align: center;
+      color: #fff5db;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    #target b {
+      background: #031619c9;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid #e5d6a866;
+    }
+    #target i {
+      display: block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--gold);
+      transform: rotate(45deg);
+      margin: 16px auto 0;
+      box-shadow: 0 0 13px #ffca58;
+    }
+    #aim {
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      background: white;
+      box-shadow: 0 0 6px black;
+      border-radius: 100%;
+      transform: translate(-50%, -50%);
+    }
+    #aim:after {
+      content: '';
+      position: absolute;
+      inset: -13px;
+      border-radius: 50%;
+      border: 1px solid #fff9;
+    }
+    #hint,
+    #message {
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 13%;
+      width: max-content;
+      max-width: 88%;
+      border-radius: 9px;
+      padding: 8px 16px;
+      background: #06171ccd;
+      text-align: center;
+    }
+    #message {
+      bottom: auto;
+      top: 19%;
+      color: var(--gold);
+    }
+    #scan {
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #2b887c var(--p, 0%), #0a262c 0);
+      border-color: #9ce9d4;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    #instrument {
+      right: 1%;
+      bottom: -4%;
+      width: min(320px, 26vw);
+      transform: rotate(-8deg);
+      filter: drop-shadow(-7px 8px 7px #000a);
+    }
+    #stick {
+      display: none;
+      bottom: 6%;
+      left: 5%;
+      background: #09232877;
+      border: 1px solid #fff7;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      pointer-events: auto;
+    }
+    #stick i {
+      background: #fff8;
+      border-radius: 50%;
+      position: absolute;
+      inset: 30px;
+    }
+    dialog {
+      background: linear-gradient(90deg, #020d10f5, #04181dbb 38%, #06131800 82%);
+      border: 0;
+      max-width: none;
+      max-height: none;
+      color: inherit;
+      padding: 0;
+      overflow: auto;
+      touch-action: pan-y;
+    }
+    dialog::backdrop {
+      background: #0001;
+    }
+    article {
+      width: min(530px, 92%);
+      margin: 0 0 0 7vw;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 5vh 0;
+      gap: 12px;
+    }
+    h1 {
+      font-size: clamp(46px, 6.5vw, 96px);
+      letter-spacing: 0.12em;
+      text-shadow: 0 4px 36px #031f20;
+    }
+    h1 span {
+      display: block;
+      font-size: 0.4em;
+      color: var(--gold);
+      letter-spacing: 0.45em;
+      margin-top: 14px;
+    }
+    p {
+      margin: 0;
+      color: #dfebe6;
+      max-width: 38ch;
+      line-height: 1.9;
+    }
+    footer {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .primary {
+      color: #142523;
+      background: var(--gold);
+      font-weight: bold;
+      padding: 12px 26px;
+    }
+    .primary:hover {
+      color: #123734;
+      background: #ffeab9;
+    }
+    #journal {
+      margin: 4vh auto;
+      padding: clamp(16px, 3vw, 40px);
+      width: min(940px, 94%);
+      border: 1px solid #bec6a44d;
+      border-radius: 18px;
+      background: #081e22f7;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    #grid button {
+      padding: 10px;
+      border-radius: 12px;
+    }
+    #grid canvas {
+      width: 100%;
+      display: block;
+      height: 88px;
+      object-fit: contain;
+    }
+    #detail {
+      padding: 12px 0;
+      min-height: 78px;
+      max-width: none;
+    }
+    #steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #steps button {
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+    #journal p {
+      max-width: none;
+      font-size: 14px;
+    }
+    #journal a {
+      color: var(--jade);
+    }
+    @media (pointer: coarse), (max-width: 760px) {
+      #stick {
+        display: block;
+      }
+      #instrument {
+        width: 155px;
+        right: -20px;
+      }
+      #compass {
+        display: none;
+      }
+      nav button {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+      #hint {
+        bottom: 24%;
+        font-size: 13px;
+      }
+      #grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      #grid button {
+        font-size: 12px;
+      }
+      article {
+        margin: auto;
+      }
+      dialog {
+        background: #001114a8;
+      }
+      #label {
+        top: 12%;
+      }
+      #label small {
+        font-size: 10px;
+      }
+      #message {
+        top: 31%;
+      }
+      #scan {
+        bottom: 6%;
+      }
+    }
+    @media (max-width: 540px) {
+      #instrument {
+        width: 120px;
+        bottom: 8%;
+      }
+      #stick {
+        width: 86px;
+        height: 86px;
+      }
+      #scan {
+        bottom: 4%;
+        font-size: 13px;
+      }
+      #grid canvas {
+        height: 55px;
+      }
+    }
+    @media (max-height: 520px) {
+      #message {
+        top: 2%;
+        left: 50%;
+        font-size: 12px;
+        max-width: 39%;
+        padding: 5px 8px;
+        pointer-events: none;
+      }
+      #label {
+        top: 3%;
+        max-width: 32%;
+      }
+      #hint {
+        padding: 4px 8px;
+        bottom: 22%;
+        font-size: 12px;
+      }
+      #scan {
+        padding: 6px 12px;
+      }
+      nav {
+        top: 3%;
+      }
+      nav button {
+        padding: 5px 7px;
+      }
+      #stick {
+        height: 76px;
+        width: 76px;
+      }
+      #stick i {
+        inset: 23px;
+      }
+      #instrument {
+        width: 117px;
+        bottom: -5%;
+      }
+    }
+    @media (max-width: 730px) and (max-height: 520px) {
+      #message {
+        top: 25%;
+        max-width: 84%;
+        font-size: 11px;
+        line-height: 1.3;
+      }
+      nav button {
+        font-size: 11px;
+      }
+      #label h2 {
+        font-size: 16px;
+      }
+    }
+  </style>
+  <canvas id="view"></canvas>
+  <div id="overlay" hidden>
+    <div class="shade"></div>
+    <div id="label">
+      <small id="count"></small>
+      <h2 id="zone"></h2>
+    </div>
+    <div id="compass"></div>
+    <nav>
+      <button id="light">头灯 F</button><button id="audio">声景</button><button id="book">图鉴 B</button
+      ><button id="menu">暂停</button>
+    </nav>
+    <canvas id="instrument" width="480" height="490"></canvas>
+    <div id="aim"></div>
+    <div id="target"></div>
+    <div id="message" hidden></div>
+    <div id="hint"></div>
+    <div id="stick"><i></i></div>
+    <button id="scan">长按 E 扫描</button>
+  </div>
+  <dialog id="panel"></dialog>
+  <script type="module" src="./world/cave.js"></script>
+</html>

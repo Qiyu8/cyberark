@@ -167,7 +167,7 @@ class Build:
         pairs = {}
         parts = []
         try:
-            with open(path, encoding='utf-8', errors='replace') as f:
+            with open(path, encoding='utf-8-sig', errors='replace') as f:
                 for line in f:
                     parts.append(line)
                     if not h1 and line.startswith('# '):
@@ -179,7 +179,7 @@ class Build:
                         if key and not set(key) <= set('-: '):
                             pairs[key] = value
         except OSError:
-            return '', (), '', []
+            return '', (), '', [], {}
         identity = tuple(sorted((k, v) for k, v in pairs.items() if k in IDENTITY_KEYS))
         digest = hashlib.md5(''.join(parts).encode('utf-8')).hexdigest()
         facts = []
@@ -194,7 +194,12 @@ class Build:
             if (label in QUIZ_FIELDS and re.fullmatch(r'[^<>\[\]*|]{1,48}', value)
                     and not re.search(r'未知|不详|暂无|待补|待填|N/A|https?://|^无$|^[-—]+$', value)):
                 facts.append((label, value))
-        return h1, identity, digest, facts
+        preview = {}
+        if '榜单位置' in pairs and '英文名' in pairs:
+            intro = next((line.strip() for line in parts if line.strip()
+                          and not line.startswith(('#', '|', '!', '['))), '')
+            preview = {'en': pairs['英文名'], 'intro': intro}
+        return h1, identity, digest, facts, preview
 
     def display_name(self, h1, filename, ranking_name):
         fallback = self.clean_name(filename)
@@ -248,7 +253,7 @@ class Build:
             if resolved is None:
                 continue
             md_path = self._md_path(cat, sub, resolved)
-            h1, identity, digest, facts = self.read_page_info(md_path)
+            h1, identity, digest, facts, preview = self.read_page_info(md_path)
             self._facts[cat, sub, resolved] = facts
             if self._is_overview(resolved, h1):
                 self.removed['overview'].append(f'{key}/{resolved}')
@@ -262,7 +267,7 @@ class Build:
             seen.add(filename)
             seen.add(resolved)
             seen_identity[dedupe] = resolved
-            kept.append({'name': name, 'file': resolved})
+            kept.append({'name': name, 'file': resolved, **preview})
         self.stats['entities'] += len(kept)
         self._write(path, self._dump(kept, indent=2))
         self._cache[key] = kept
@@ -324,6 +329,7 @@ class Build:
                         children.append({
                             'slug': child['slug'],
                             'name': child['name'],
+                            **({'description': child['description']} if child.get('description') else {}),
                             'entityCount': len(child_own),
                             'hasSubDirs': len({e['file'].split('/')[0] for e in child_own if '/' in e['file']}) > 1,
                         })
@@ -344,9 +350,32 @@ class Build:
                 'entityCount': cat_total,
                 'subcategories': subs,
             })
-        self._write(NAV, self._dump(nav, indent=2))
         self.stats['categories'] = len(nav)
+        self.stats['source_lists'] = sum(c['rankingCount'] for c in nav)
+        return nav
+
+    def publish_nav(self, sources):
+        # Retire short lists from navigation and the sitemap, but preserve their
+        # source paths for search, the 3D collections and existing bookmarks.
+        nav = []
+        for cat in sources:
+            topics = {}
+            lists = []
+            for sub in cat['subcategories']:
+                children = [child for child in sub.get('subcategories', [])
+                            if child['entityCount'] >= 10]
+                if sub['entityCount'] < 10 and not children:
+                    topics[sub['slug']] = sub['name']
+                    continue
+                item = dict(sub)
+                if 'subcategories' in item:
+                    item['subcategories'] = children
+                lists.append(item)
+            nav.append({**cat, 'subcategories': lists, 'subcategoryCount': len(lists),
+                        'rankingCount': sum(1 + len(s.get('subcategories', [])) for s in lists),
+                        'archivedTopics': topics})
         self.stats['rankings'] = sum(c['rankingCount'] for c in nav)
+        self._write(NAV, self._dump(nav, indent=2))
         return nav
 
     # ---------- search ----------
@@ -367,7 +396,8 @@ class Build:
                                  options[0] if options else None, options[1:]])
                     groups.setdefault(entry['name'], []).append({
                         'name': entry['name'],
-                        'en': self.clean_name(entry['file']),
+                        'en': entry.get('en') or self.clean_name(entry['file']),
+                        **({'intro': entry['intro']} if entry.get('intro') else {}),
                         'cat': cat['slug'],
                         'sub': sub_slug,
                         'file': entry['file'],
@@ -511,11 +541,11 @@ class Build:
     # ---------- run ----------
     def run(self):
         self._check_layout()
-        nav = self.build_nav()
-        self.build_search(nav)
+        sources = self.build_nav()
+        self.build_search(sources)
         self.check_featured()
-        self.build_sitemap(nav)
-        self.check_unreferenced_md(nav)
+        self.build_sitemap(self.publish_nav(sources))
+        self.check_unreferenced_md(sources)
 
         for kind, items in self.removed.items():
             self.stats[f'removed_{kind}'] = len(items)
